@@ -4617,7 +4617,6 @@
         setTimeout(() => {
             addNotification('Welcome to Attendance System', 'Start taking attendance by selecting a class and session', 'info');
         }, 2000);
-
         // Simulate initial data loading
         setTimeout(() => {
             document.getElementById('presentCount').textContent = '24';
@@ -4642,7 +4641,6 @@
                     </ol>
                 </div>
             `;
-            
             const takeAttendanceTab = document.getElementById('takeAttendance');
             if (takeAttendanceTab) {
                 const existingContent = takeAttendanceTab.querySelector('.section-title');
