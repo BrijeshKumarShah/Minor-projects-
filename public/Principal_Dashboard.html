@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Dashboard - NRI Compass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1400px;
+            min-height: 800px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .welcome-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .welcome-text p {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #ecf0f1;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border: 3px solid #fff;
+        }
+
+        .user-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .user-details p {
+            font-size: 14px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Main Content */
+        .dashboard-content {
+            display: flex;
+            flex: 1;
+            min-height: 600px;
+        }
+
+        /* Sidebar */
+        .dashboard-sidebar {
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-section {
+            padding: 0 25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 16px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            border-radius: 10px;
+            margin: 5px 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Panel */
+        .dashboard-main {
+            flex: 1;
+            padding: 40px;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+
+        .dashboard-title {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .dashboard-title i {
+            color: #3498db;
+            font-size: 36px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid #3498db;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .stat-card:nth-child(1) .stat-icon { background: #3498db; }
+        .stat-card:nth-child(2) .stat-icon { background: #2ecc71; }
+        .stat-card:nth-child(3) .stat-icon { background: #e74c3c; }
+        .stat-card:nth-child(4) .stat-icon { background: #f39c12; }
+
+        .stat-info h3 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            background: #3498db;
+            color: white;
+        }
+
+        .action-btn:hover i {
+            color: white;
+        }
+
+        .action-btn i {
+            font-size: 28px;
+            color: #3498db;
+        }
+
+        .action-btn span {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .activity-list {
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #3498db;
+        }
+
+        .activity-details h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .activity-details p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .activity-time {
+            margin-left: auto;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #bdc3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-content {
+                flex-direction: column;
+            }
+            
+            .dashboard-sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 20px;
+                gap: 10px;
+            }
+            
+            .sidebar-section {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo-section">
+                <div class="logo">NRI</div>
+                <div class="welcome-text">
+                    <h1>Principal Dashboard</h1>
+                    <p>NRI Institute of Information Science & Technology</p>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-details">
+                    <h3 id="userFullName">Loading...</h3>
+                    <p><i class="fas fa-user-tag"></i> <span id="userType">Principal</span></p>
+                    <p><i class="fas fa-id-card"></i> <span id="fileNo">PRIN001</span></p>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Sidebar -->
+            <nav class="dashboard-sidebar">
+                <div class="sidebar-section">
+                    <h3>Navigation</h3>
+                    <a href="#" class="nav-item active" onclick="showSection('overview')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard Overview</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('students')">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Student Management</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('faculty')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty Management</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Administrative</h3>
+                    <a href="#" class="nav-item" onclick="showSection('approvals')">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Pending Approvals</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('announcements')">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Announcements</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Panel -->
+            <main class="dashboard-main">
+                <!-- Overview Section -->
+                <div id="overview-section" class="dashboard-section">
+                    <div class="dashboard-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Principal Dashboard Overview</span>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalFaculty">0</h3>
+                                <p>Faculty Members</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="recentRegistrations">0</h3>
+                                <p>Recent Registrations</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2 class="section-title">
+                            <i class="fas fa-bolt"></i>
+                            Quick Actions
+                        </h2>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="showSection('students')">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>View Students</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('faculty')">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>View Faculty</span>
+                            </button>
+                            <button class="action-btn" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Generate Report</span>
+                            </button>
+                            <button class="action-btn" onclick="sendAnnouncement()">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>Send Announcement</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h2 class="section-title">
+                            <i class="fas fa-history"></i>
+                            Recent Activity
+                        </h2>
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Section -->
+                <div id="students-section" class="dashboard-section" style="display: none;">
+                    <div class="dashboard-title">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Student Management</span>
+                    </div>
+                    <div id="studentsList">
+                        Loading students data...
+                    </div>
+                </div>
+
+                <!-- Faculty Section -->
+                <div id="faculty-section" class="dashboard-section" style="display: none;">
+                    <div class="dashboard-title">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty Management</span>
+                    </div>
+                    <div id="facultyList">
+                        Loading faculty data...
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reports-section" class="dashboard-section" style="display: none;">
+                    <div class="dashboard-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports & Analytics</span>
+                    </div>
+                    <div id="reportsContent">
+                        Reports content will be loaded here...
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-bullhorn"></i>
+                Send Announcement
+            </h2>
+            <div class="form-group">
+                <label for="announcementTitle">Title</label>
+                <input type="text" id="announcementTitle" placeholder="Enter announcement title">
+            </div>
+            <div class="form-group">
+                <label for="announcementMessage">Message</label>
+                <textarea id="announcementMessage" rows="5" placeholder="Enter announcement message" style="width: 100%; padding: 12px 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; resize: vertical;"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="announcementType">Recipients</label>
+                <select id="announcementType">
+                    <option value="all">All Users</option>
+                    <option value="students">Students Only</option>
+                    <option value="faculty">Faculty Only</option>
+                    <option value="both">Students & Faculty</option>
+                </select>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="sendAnnouncementNow()">
+                    <i class="fas fa-paper-plane"></i> Send Announcement
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('announcementModal')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load user data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadStatistics();
+            loadRecentActivity();
+            setActiveNav('overview');
+        });
+
+        // Load user data
+        async function loadUserData() {
+            try {
+                const response = await fetch('/api/auth/check');
+                const data = await response.json();
+                
+                if (data.authenticated && data.user) {
+                    document.getElementById('userFullName').textContent = data.user.fullName;
+                    document.getElementById('userType').textContent = data.user.userType.charAt(0).toUpperCase() + data.user.userType.slice(1);
+                    document.getElementById('fileNo').textContent = data.user.fileNo;
+                } else {
+                    // Redirect to login if not authenticated
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/statistics');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.statistics;
+                    document.getElementById('totalStudents').textContent = stats.totalStudents;
+                    document.getElementById('totalFaculty').textContent = stats.totalFaculty;
+                    document.getElementById('recentRegistrations').textContent = stats.recentRegistrations;
+                    document.getElementById('totalUsers').textContent = stats.totalUsers;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        // Load recent activity
+        async function loadRecentActivity() {
+            try {
+                // Simulate recent activity for now
+                const activities = [
+                    {
+                        icon: 'fas fa-user-plus',
+                        title: 'New Student Registration',
+                        description: 'A new student has been registered in the system',
+                        time: '10 minutes ago'
+                    },
+                    {
+                        icon: 'fas fa-chart-line',
+                        title: 'Monthly Report Generated',
+                        description: 'Monthly academic report has been generated',
+                        time: '2 hours ago'
+                    },
+                    {
+                        icon: 'fas fa-check-circle',
+                        title: 'Approval Completed',
+                        description: 'Faculty leave request has been approved',
+                        time: '1 day ago'
+                    },
+                    {
+                        icon: 'fas fa-bullhorn',
+                        title: 'Announcement Sent',
+                        description: 'New academic announcement sent to all students',
+                        time: '2 days ago'
+                    }
+                ];
+
+                const activityList = document.getElementById('activityList');
+                activityList.innerHTML = activities.map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="${activity.icon}"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>${activity.title}</h4>
+                            <p>${activity.description}</p>
+                        </div>
+                        <div class="activity-time">
+                            ${activity.time}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading activity:', error);
+            }
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(`${sectionId}-section`);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+
+            // Update active nav
+            setActiveNav(sectionId);
+
+            // Load section data if needed
+            switch(sectionId) {
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'faculty':
+                    loadFaculty();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+            }
+        }
+
+        // Set active navigation
+        function setActiveNav(sectionId) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.onclick && item.onclick.toString().includes(`'${sectionId}'`)) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Load students
+        async function loadStudents() {
+            try {
+                const response = await fetch('/api/students');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const studentsList = document.getElementById('studentsList');
+                    studentsList.innerHTML = `
+                        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                            <h3 style="margin-bottom: 20px; color: #2c3e50;">Total Students: ${data.count}</h3>
+                            <div style="overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr style="background: #f8f9fa; border-bottom: 2px solid #3498db;">
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">File No</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Name</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Session</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Email</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.students.map(student => `
+                                            <tr style="border-bottom: 1px solid #eee;">
+                                                <td style="padding: 15px;">${student.fileNo}</td>
+                                                <td style="padding: 15px;">${student.fullName}</td>
+                                                <td style="padding: 15px;">${student.session}</td>
+                                                <td style="padding: 15px;">${student.email}</td>
+                                                <td style="padding: 15px;">${student.phone || 'N/A'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading students:', error);
+                document.getElementById('studentsList').innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; border: 1px solid #f5c6cb;">
+                        Error loading students data. Please try again.
+                    </div>
+                `;
+            }
+        }
+
+        // Load faculty
+        async function loadFaculty() {
+            try {
+                const response = await fetch('/api/faculty');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const facultyList = document.getElementById('facultyList');
+                    facultyList.innerHTML = `
+                        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                            <h3 style="margin-bottom: 20px; color: #2c3e50;">Total Faculty: ${data.count}</h3>
+                            <div style="overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr style="background: #f8f9fa; border-bottom: 2px solid #3498db;">
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">File No</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Name</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Session</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Email</th>
+                                            <th style="padding: 15px; text-align: left; color: #2c3e50;">Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.faculty.map(faculty => `
+                                            <tr style="border-bottom: 1px solid #eee;">
+                                                <td style="padding: 15px;">${faculty.fileNo}</td>
+                                                <td style="padding: 15px;">${faculty.fullName}</td>
+                                                <td style="padding: 15px;">${faculty.session}</td>
+                                                <td style="padding: 15px;">${faculty.email}</td>
+                                                <td style="padding: 15px;">${faculty.phone || 'N/A'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading faculty:', error);
+                document.getElementById('facultyList').innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; border: 1px solid #f5c6cb;">
+                        Error loading faculty data. Please try again.
+                    </div>
+                `;
+            }
+        }
+
+        // Load reports
+        async function loadReports() {
+            try {
+                const response = await fetch('/api/statistics');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.statistics;
+                    const reportsContent = document.getElementById('reportsContent');
+                    
+                    reportsContent.innerHTML = `
+                        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                            <h3 style="margin-bottom: 20px; color: #2c3e50;">System Analytics</h3>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                                <!-- Students by Session -->
+                                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+                                    <h4 style="color: #3498db; margin-bottom: 15px;">Students by Session</h4>
+                                    ${stats.studentsBySession.map(session => `
+                                        <div style="margin-bottom: 10px;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                                <span>${session._id}</span>
+                                                <span style="font-weight: bold;">${session.count} students</span>
+                                            </div>
+                                            <div style="background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden;">
+                                                <div style="background: #3498db; width: ${(session.count / Math.max(...stats.studentsBySession.map(s => s.count))) * 100}%; height: 100%;"></div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                
+                                <!-- Faculty by Session -->
+                                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+                                    <h4 style="color: #2ecc71; margin-bottom: 15px;">Faculty by Session</h4>
+                                    ${stats.facultyBySession.map(session => `
+                                        <div style="margin-bottom: 10px;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                                <span>${session._id}</span>
+                                                <span style="font-weight: bold;">${session.count} faculty</span>
+                                            </div>
+                                            <div style="background: #e0e0e0; height: 10px; border-radius: 5px; overflow: hidden;">
+                                                <div style="background: #2ecc71; width: ${(session.count / Math.max(...stats.facultyBySession.map(s => s.count))) * 100}%; height: 100%;"></div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <!-- Summary -->
+                            <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                                <h4 style="margin-bottom: 15px;">Summary</h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 32px; font-weight: bold;">${stats.totalStudents}</div>
+                                        <div>Total Students</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 32px; font-weight: bold;">${stats.totalFaculty}</div>
+                                        <div>Total Faculty</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 32px; font-weight: bold;">${stats.recentRegistrations}</div>
+                                        <div>Recent Registrations</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 32px; font-weight: bold;">${stats.totalUsers}</div>
+                                        <div>Total Users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                document.getElementById('reportsContent').innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 20px; border-radius: 10px; border: 1px solid #f5c6cb;">
+                        Error loading reports data. Please try again.
+                    </div>
+                `;
+            }
+        }
+
+        // Show modal
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Generate report
+        function generateReport() {
+            alert('Report generation feature will be implemented soon!');
+        }
+
+        // Send announcement
+        function sendAnnouncement() {
+            showModal('announcementModal');
+        }
+
+        // Send announcement now
+        async function sendAnnouncementNow() {
+            const title = document.getElementById('announcementTitle').value;
+            const message = document.getElementById('announcementMessage').value;
+            const type = document.getElementById('announcementType').value;
+
+            if (!title || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            try {
+                // Simulate sending announcement
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                alert('Announcement sent successfully!');
+                closeModal('announcementModal');
+                
+                // Clear form
+                document.getElementById('announcementTitle').value = '';
+                document.getElementById('announcementMessage').value = '';
+                
+                // Add to activity
+                const activityList = document.getElementById('activityList');
+                const newActivity = `
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>New Announcement: ${title}</h4>
+                            <p>Sent to ${type === 'all' ? 'all users' : type}</p>
+                        </div>
+                        <div class="activity-time">
+                            Just now
+                        </div>
+                    </div>
+                `;
+                activityList.innerHTML = newActivity + activityList.innerHTML;
+                
+            } catch (error) {
+                console.error('Error sending announcement:', error);
+                alert('Error sending announcement. Please try again.');
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    alert('Error during logout. Please try again.');
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                alert('Error during logout. Please try again.');
+            }
+        }
+
+        // Auto logout on inactivity (30 minutes)
+        let inactivityTimer;
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                if (confirm('Your session has expired due to inactivity. Click OK to logout.')) {
+                    logout();
+                }
+            }, 30 * 60 * 1000); // 30 minutes
+        }
+
+        // Reset timer on user activity
+        document.addEventListener('mousemove', resetInactivityTimer);
+        document.addEventListener('keypress', resetInactivityTimer);
+        resetInactivityTimer();
+    </script>
+</body>
+</html>

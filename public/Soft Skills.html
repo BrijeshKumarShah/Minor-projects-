@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Skills | CollegeERP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/Soft Skills.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="Studentdues.html"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus/Hosted Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="Test Result.html"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="Book Search.html"><i class="fas fa-book"></i> Book Search</a></li>
+                <li class="active"><a href="#"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="Technical Stuff.html"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Soft Skills Development - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Soft Skills Content -->
+            <div class="softskills-container">
+                <div class="softskills-header">
+                    <h1>Soft Skills Development</h1>
+                    <p>Enhance your communication, leadership, and interpersonal skills for career success</p>
+                    <div class="softskills-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                </div>
+                
+                <div class="softskills-content">
+                    <div class="softskills-tabs">
+                        <div class="softskills-tab active" data-tab="communication">Communication</div>
+                        <div class="softskills-tab" data-tab="leadership">Leadership</div>
+                        <div class="softskills-tab" data-tab="teamwork">Teamwork</div>
+                        <div class="softskills-tab" data-tab="assessment">Self-Assessment</div>
+                    </div>
+                    
+                    <!-- Communication Skills Tab -->
+                    <div class="softskills-tab-content active" id="communication">
+                        <h2>Communication Skills</h2>
+                        <p>Master the art of effective communication in personal and professional settings.</p>
+                        
+                        <div class="softskills-grid">
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-microphone"></i> Public Speaking</h3>
+                                <p>Learn to deliver compelling presentations and speak confidently in front of audiences.</p>
+                                <button class="btn start-learning-btn" data-course="public-speaking">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-pen-fancy"></i> Business Writing</h3>
+                                <p>Develop professional writing skills for emails, reports, and business communication.</p>
+                                <button class="btn start-learning-btn" data-course="business-writing">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-comments"></i> Active Listening</h3>
+                                <p>Improve your listening skills to better understand others and build stronger relationships.</p>
+                                <button class="btn start-learning-btn" data-course="active-listening">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-handshake"></i> Negotiation Skills</h3>
+                                <p>Learn effective negotiation techniques for win-win outcomes in professional settings.</p>
+                                <button class="btn start-learning-btn" data-course="negotiation">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Effective Presentation Skills</h4>
+                                    <p>Learn how to structure and deliver engaging presentations</p>
+                                    <div class="video-duration">
+                                        <i class="fas fa-clock"></i>
+                                        <span>15:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Professional Email Writing</h4>
+                                    <p>Master the art of writing clear and professional emails</p>
+                                    <div class="video-duration">
+                                        <i class="fas fa-clock"></i>
+                                        <span>12:45</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Active Listening Techniques</h4>
+                                    <p>Improve your listening skills for better communication</p>
+                                    <div class="video-duration">
+                                        <i class="fas fa-clock"></i>
+                                        <span>18:20</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Leadership Skills Tab -->
+                    <div class="softskills-tab-content" id="leadership">
+                        <h2>Leadership Skills</h2>
+                        <p>Develop the qualities and skills needed to become an effective leader.</p>
+                        
+                        <div class="softskills-grid">
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-users"></i> Team Management</h3>
+                                <p>Learn how to effectively lead and manage teams for optimal performance.</p>
+                                <button class="btn start-learning-btn" data-course="team-management">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-bullseye"></i> Strategic Thinking</h3>
+                                <p>Develop strategic planning and decision-making skills for leadership roles.</p>
+                                <button class="btn start-learning-btn" data-course="strategic-thinking">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-lightbulb"></i> Innovation & Creativity</h3>
+                                <p>Foster creative thinking and innovation in yourself and your team.</p>
+                                <button class="btn start-learning-btn" data-course="innovation">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-chart-line"></i> Change Management</h3>
+                                <p>Learn to lead organizational change effectively and manage resistance.</p>
+                                <button class="btn start-learning-btn" data-course="change-management">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-text">
+                                <span>Leadership Skills Progress</span>
+                                <span id="leadershipProgressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="leadershipProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teamwork Skills Tab -->
+                    <div class="softskills-tab-content" id="teamwork">
+                        <h2>Teamwork & Collaboration</h2>
+                        <p>Learn to work effectively in teams and build productive collaborative relationships.</p>
+                        
+                        <div class="softskills-grid">
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-user-friends"></i> Conflict Resolution</h3>
+                                <p>Develop skills to resolve conflicts constructively in team settings.</p>
+                                <button class="btn start-learning-btn" data-course="conflict-resolution">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-tasks"></i> Project Collaboration</h3>
+                                <p>Learn effective collaboration techniques for successful project outcomes.</p>
+                                <button class="btn start-learning-btn" data-course="project-collaboration">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-brain"></i> Emotional Intelligence</h3>
+                                <p>Develop emotional awareness and empathy for better team relationships.</p>
+                                <button class="btn start-learning-btn" data-course="emotional-intelligence">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                            
+                            <div class="softskills-card">
+                                <h3><i class="fas fa-network-wired"></i> Cross-Cultural Communication</h3>
+                                <p>Learn to work effectively in diverse and multicultural teams.</p>
+                                <button class="btn start-learning-btn" data-course="cross-cultural">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Self-Assessment Tab -->
+                    <div class="softskills-tab-content" id="assessment">
+                        <h2>Soft Skills Self-Assessment</h2>
+                        <p>Evaluate your current soft skills level and identify areas for improvement.</p>
+                        
+                        <div class="assessment-container">
+                            <div class="assessment-question">
+                                <h4>1. How comfortable are you with public speaking?</h4>
+                                <div class="assessment-options">
+                                    <div class="assessment-option" data-value="1">
+                                        <i class="far fa-circle"></i>
+                                        <span>Very uncomfortable - I avoid it whenever possible</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="2">
+                                        <i class="far fa-circle"></i>
+                                        <span>Somewhat uncomfortable - I can do it but don't enjoy it</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="3">
+                                        <i class="far fa-circle"></i>
+                                        <span>Neutral - I can handle it when required</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="4">
+                                        <i class="far fa-circle"></i>
+                                        <span>Comfortable - I can speak confidently in most situations</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="5">
+                                        <i class="far fa-circle"></i>
+                                        <span>Very comfortable - I enjoy public speaking and seek opportunities</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-question">
+                                <h4>2. How would you rate your active listening skills?</h4>
+                                <div class="assessment-options">
+                                    <div class="assessment-option" data-value="1">
+                                        <i class="far fa-circle"></i>
+                                        <span>Poor - I often interrupt or get distracted</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="2">
+                                        <i class="far fa-circle"></i>
+                                        <span>Below average - I try to listen but often miss details</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="3">
+                                        <i class="far fa-circle"></i>
+                                        <span>Average - I listen but could improve my focus</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="4">
+                                        <i class="far fa-circle"></i>
+                                        <span>Good - I listen attentively and remember key points</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="5">
+                                        <i class="far fa-circle"></i>
+                                        <span>Excellent - I'm fully engaged and understand nuances</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-question">
+                                <h4>3. How do you handle conflicts in team settings?</h4>
+                                <div class="assessment-options">
+                                    <div class="assessment-option" data-value="1">
+                                        <i class="far fa-circle"></i>
+                                        <span>Avoid them completely</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="2">
+                                        <i class="far fa-circle"></i>
+                                        <span>Get defensive and confrontational</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="3">
+                                        <i class="far fa-circle"></i>
+                                        <span>Remain neutral but don't address issues</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="4">
+                                        <i class="far fa-circle"></i>
+                                        <span>Try to understand different perspectives</span>
+                                    </div>
+                                    <div class="assessment-option" data-value="5">
+                                        <i class="far fa-circle"></i>
+                                        <span>Facilitate constructive resolution for all parties</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn" id="submitAssessment">
+                                <i class="fas fa-chart-bar"></i> Get Assessment Results
+                            </button>
+                            
+                            <div class="assessment-result" id="assessmentResult">
+                                <h4><i class="fas fa-award"></i> Your Soft Skills Assessment Results</h4>
+                                <p>Based on your responses, here's your current soft skills profile:</p>
+                                <div class="progress-container">
+                                    <div class="progress-text">
+                                        <span>Communication Skills</span>
+                                        <span>70%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-text">
+                                        <span>Leadership Potential</span>
+                                        <span>60%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-text">
+                                        <span>Team Collaboration</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <p><strong>Recommendation:</strong> Focus on developing your leadership skills through the courses in the Leadership tab.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <h2>Additional Resources</h2>
+                        <ul class="resource-list">
+                            <li>
+                                <div class="resource-icon"><i class="fas fa-book"></i></div>
+                                <div class="resource-name">Recommended Books</div>
+                                <a href="#" class="resource-action">Browse <i class="fas fa-external-link-alt"></i></a>
+                            </li>
+                            <li>
+                                <div class="resource-icon"><i class="fas fa-video"></i></div>
+                                <div class="resource-name">Video Tutorials</div>
+                                <a href="#" class="resource-action">Watch <i class="fas fa-external-link-alt"></i></a>
+                            </li>
+                            <li>
+                                <div class="resource-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                                <div class="resource-name">Workshops & Webinars</div>
+                                <a href="#" class="resource-action">Register <i class="fas fa-external-link-alt"></i></a>
+                            </li>
+                            <li>
+                                <div class="resource-icon"><i class="fas fa-file-download"></i></div>
+                                <div class="resource-name">Downloadable Templates</div>
+                                <a href="#" class="resource-action">Download <i class="fas fa-external-link-alt"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quick-links">
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Upcoming Workshops</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-certificate"></i>
+                            <span>Get Certified</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Career Counseling</span>
+                        </a>
+                        <a href="#" class="quick-link">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Peer Mentoring</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation completed successfully!</span>
+    </div>
+
+    <!-- Course Start Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="courseModalTitle">Start Learning Course</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="courseModalMessage">Are you ready to start this course? Your progress will be saved automatically.</p>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="courseProgress"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress: <span id="progressPercent">0%</span></span>
+                        <span id="courseStatus">Not Started</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelCourseBtn">Cancel</button>
+                <button class="modal-btn primary" id="startCourseBtn">Start Course</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get user data from localStorage (set during login)
+        const userType = localStorage.getItem('userType') || 'student';
+        const session = localStorage.getItem('session') || '2023-24';
+        const username = localStorage.getItem('username') || 'Guest User';
+
+        // Course progress tracking
+        let courseProgress = JSON.parse(localStorage.getItem('courseProgress')) || {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = username;
+            document.getElementById('sessionDisplay').textContent = session;
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due": "Studentdues.html",
+                        "Bus/Hosted Opt": "Bus-Hosted Opt.html",
+                        "Student Profile": "Student Profile.html",
+                        "Question Paper": "Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText] && menuText !== "Soft Skills") {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Set active menu item
+            const currentPage = window.location.pathname.split('/').pop();
+            if (currentPage === 'Soft Skills.html') {
+                menuItems.forEach(item => {
+                    if (item.querySelector('a').textContent.trim() === 'Soft Skills') {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Tab functionality
+            const softskillsTabs = document.querySelectorAll('.softskills-tab');
+            const tabContents = document.querySelectorAll('.softskills-tab-content');
+            
+            softskillsTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    softskillsTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Toast notification function
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toastMessage');
+                
+                toastMessage.textContent = message;
+                toast.className = 'toast';
+                
+                if (type === 'error') {
+                    toast.classList.add('error');
+                } else if (type === 'info') {
+                    toast.classList.add('info');
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // Modal functionality
+            const courseModal = document.getElementById('courseModal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            // Close modal when clicking X or outside
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    courseModal.style.display = 'none';
+                });
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === courseModal) {
+                    courseModal.style.display = 'none';
+                }
+            });
+
+            // Course start functionality
+            const startLearningButtons = document.querySelectorAll('.start-learning-btn');
+            const courseModalTitle = document.getElementById('courseModalTitle');
+            const courseModalMessage = document.getElementById('courseModalMessage');
+            const courseProgressBar = document.getElementById('courseProgress');
+            const progressPercent = document.getElementById('progressPercent');
+            const courseStatus = document.getElementById('courseStatus');
+            const startCourseBtn = document.getElementById('startCourseBtn');
+            const cancelCourseBtn = document.getElementById('cancelCourseBtn');
+            
+            let currentCourse = '';
+            
+            startLearningButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    currentCourse = button.getAttribute('data-course');
+                    const courseName = button.parentElement.querySelector('h3').textContent;
+                    
+                    courseModalTitle.textContent = `Start Learning: ${courseName}`;
+                    courseModalMessage.textContent = `Are you ready to start "${courseName}"? Your progress will be saved automatically.`;
+                    
+                    // Load course progress
+                    const progress = courseProgress[currentCourse] || 0;
+                    courseProgressBar.style.width = `${progress}%`;
+                    progressPercent.textContent = `${progress}%`;
+                    courseStatus.textContent = progress === 0 ? 'Not Started' : `${progress}% Complete`;
+                    
+                    // Update button text based on progress
+                    startCourseBtn.textContent = progress === 0 ? 'Start Course' : 'Continue Course';
+                    
+                    courseModal.style.display = 'flex';
+                });
+            });
+            
+            startCourseBtn.addEventListener('click', () => {
+                // Simulate course progress
+                const progress = courseProgress[currentCourse] || 0;
+                if (progress === 0) {
+                    courseProgress[currentCourse] = 5;
+                    localStorage.setItem('courseProgress', JSON.stringify(courseProgress));
+                    showToast(`Course started successfully!`, 'success');
+                } else {
+                    showToast(`Continuing course...`, 'info');
+                }
+                
+                courseModal.style.display = 'none';
+                
+                // Update the button text to show progress
+                startLearningButtons.forEach(button => {
+                    if (button.getAttribute('data-course') === currentCourse) {
+                        const newProgress = courseProgress[currentCourse] || 0;
+                        if (newProgress > 0) {
+                            button.innerHTML = `<i class="fas fa-sync-alt"></i> Continue (${newProgress}%)`;
+                        }
+                    }
+                });
+            });
+            
+            cancelCourseBtn.addEventListener('click', () => {
+                courseModal.style.display = 'none';
+            });
+
+            // Assessment functionality
+            const assessmentOptions = document.querySelectorAll('.assessment-option');
+            const submitAssessmentBtn = document.getElementById('submitAssessment');
+            const assessmentResult = document.getElementById('assessmentResult');
+            
+            assessmentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options in this question
+                    const parentOptions = this.parentElement.querySelectorAll('.assessment-option');
+                    parentOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    this.querySelector('i').className = 'fas fa-check-circle';
+                });
+            });
+            
+            submitAssessmentBtn.addEventListener('click', () => {
+                const selectedOptions = document.querySelectorAll('.assessment-option.selected');
+                
+                if (selectedOptions.length < 3) {
+                    showToast('Please answer all questions before submitting', 'error');
+                    return;
+                }
+                
+                // Show assessment results
+                assessmentResult.classList.add('show');
+                showToast('Assessment completed! View your results below.', 'success');
+                
+                // Scroll to results
+                assessmentResult.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+
+            // Resource access functionality
+            const resourceLinks = document.querySelectorAll('.resource-action');
+            resourceLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const resourceName = link.parentElement.querySelector('.resource-name').textContent;
+                    
+                    showToast(`Opening ${resourceName}...`, 'info');
+                    
+                    // Simulate resource loading
+                    setTimeout(() => {
+                        showToast(`${resourceName} loaded successfully!`, 'success');
+                    }, 1000);
+                });
+            });
+
+            // Quick links functionality
+            const quickLinks = document.querySelectorAll('.quick-link');
+            quickLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const linkText = link.querySelector('span').textContent;
+                    
+                    showToast(`Opening ${linkText}...`, 'info');
+                    
+                    // Simulate page loading
+                    setTimeout(() => {
+                        showToast(`${linkText} loaded successfully!`, 'success');
+                    }, 1500);
+                });
+            });
+
+            // Video card functionality
+            const videoCards = document.querySelectorAll('.video-card');
+            videoCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const videoTitle = this.querySelector('h4').textContent;
+                    showToast(`Playing: ${videoTitle}`, 'info');
+                    
+                    // Simulate video loading
+                    setTimeout(() => {
+                        showToast(`${videoTitle} is now playing`, 'success');
+                    }, 1000);
+                });
+            });
+
+            // Update leadership progress
+            function updateLeadershipProgress() {
+                const leadershipProgress = document.getElementById('leadershipProgress');
+                const leadershipProgressPercent = document.getElementById('leadershipProgressPercent');
+                const progress = courseProgress['team-management'] || 0;
+                
+                leadershipProgress.style.width = `${progress}%`;
+                leadershipProgressPercent.textContent = `${progress}%`;
+            }
+            
+            // Initialize leadership progress
+            updateLeadershipProgress();
+
+            // Simulate loading data
+            console.log('Soft Skills page loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username/FileNo:', username);
+        });
+    </script>
+</body>
+</html>

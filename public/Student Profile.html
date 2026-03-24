@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Student Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="/css/Student Profile.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="#"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus-Hosted Opt</a></li>
+                <li class="active"><a href="#"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="#"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="#"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Student Profile - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Student Profile Content -->
+            <div class="profile-container" id="profileContent">
+                <!-- Left Column - Personal Info -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img src="1.jpg" alt="Student Photo" class="profile-picture" id="profilePicture">
+                        <div class="profile-info">
+                            <h2 id="studentName">BRIJESH KU SHAH</h2>
+                            <p>Computer Science & Engineering</p>
+                            <p>B.Tech, 3rd Year</p>
+                            <span class="student-id" id="studentId">NRI2023CS0036</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>
+                            <span><i class="fas fa-info-circle"></i> Personal Information</span>
+                            <button class="edit-section-btn" data-section="personal">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Date of Birth</div>
+                                <div class="info-value editable" data-field="dob" id="dob">15/08/2002</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Gender</div>
+                                <div class="info-value editable" data-field="gender" id="gender">Male</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Blood Group</div>
+                                <div class="info-value editable" data-field="bloodGroup" id="bloodGroup">B+</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Nationality</div>
+                                <div class="info-value editable" data-field="nationality" id="nationality">Indian</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Religion</div>
+                                <div class="info-value editable" data-field="religion" id="religion">Hindu</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Category</div>
+                                <div class="info-value editable" data-field="category" id="category">General</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>
+                            <span><i class="fas fa-phone-alt"></i> Contact Information</span>
+                            <button class="edit-section-btn" data-section="contact">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value editable" data-field="email" id="email">rahul.sharma@nri.edu.in</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Phone</div>
+                            <div class="info-value editable" data-field="phone" id="phone">+91 98765 43210</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Address</div>
+                            <div class="info-value editable" data-field="address" id="address">123, Green Park, Bhopal, Madhya Pradesh - 462039</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h3>
+                            <span><i class="fas fa-chart-line"></i> Academic Progress</span>
+                            <button class="edit-section-btn" data-section="progress">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>CGPA</span>
+                                <span id="cgpaValue">8.42/10</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 84.2%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Attendance</span>
+                                <span id="attendanceValue">78.5%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78.5%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Course Completion</span>
+                                <span id="courseCompletion">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Academic Details -->
+                <div class="profile-card">
+                    <div class="info-section">
+                        <h3>
+                            <span><i class="fas fa-graduation-cap"></i> Academic Details</span>
+                            <button class="edit-section-btn" data-section="academic">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Enrollment No.</div>
+                                <div class="info-value editable" data-field="enrollmentNo" id="enrollmentNo">NRI2021654321</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Roll No.</div>
+                                <div class="info-value editable" data-field="rollNo" id="rollNo">21CSE101</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Admission Date</div>
+                                <div class="info-value editable" data-field="admissionDate" id="admissionDate">15/08/2021</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Current Semester</div>
+                                <div class="info-value editable" data-field="currentSemester" id="currentSemester">6th</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Academic Year</div>
+                                <div class="info-value editable" data-field="academicYear" id="academicYear">2023-24</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Department</div>
+                                <div class="info-value editable" data-field="department" id="department">Computer Science & Engineering</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Program</div>
+                                <div class="info-value editable" data-field="program" id="program">B.Tech</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Batch</div>
+                                <div class="info-value editable" data-field="batch" id="batch">2021-25</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>
+                            <span><i class="fas fa-users"></i> Family Information</span>
+                            <button class="edit-section-btn" data-section="family">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Father's Name</div>
+                                <div class="info-value editable" data-field="fatherName" id="fatherName">Mr. Rajesh Sharma</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Mother's Name</div>
+                                <div class="info-value editable" data-field="motherName" id="motherName">Mrs. Sunita Sharma</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Father's Occupation</div>
+                                <div class="info-value editable" data-field="fatherOccupation" id="fatherOccupation">Business</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Mother's Occupation</div>
+                                <div class="info-value editable" data-field="motherOccupation" id="motherOccupation">Teacher</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Parent's Contact</div>
+                                <div class="info-value editable" data-field="parentContact" id="parentContact">+91 98765 43211</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Guardian Name</div>
+                                <div class="info-value editable" data-field="guardianName" id="guardianName">Mr. Rajesh Sharma</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="academic-details">
+                        <h3>
+                            <span><i class="fas fa-history"></i> Academic History</span>
+                            <button class="edit-section-btn" data-section="history">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </h3>
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>Semester</th>
+                                    <th>SGPA</th>
+                                    <th>Credits</th>
+                                    <th>Result</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="academicHistoryBody">
+                                <tr>
+                                    <td>Semester 1</td>
+                                    <td>8.1</td>
+                                    <td>22</td>
+                                    <td>Pass</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Semester 2</td>
+                                    <td>8.3</td>
+                                    <td>24</td>
+                                    <td>Pass</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Semester 3</td>
+                                    <td>8.5</td>
+                                    <td>26</td>
+                                    <td>Pass</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Semester 4</td>
+                                    <td>8.4</td>
+                                    <td>24</td>
+                                    <td>Pass</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Semester 5</td>
+                                    <td>8.7</td>
+                                    <td>26</td>
+                                    <td>Pass</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Semester 6</td>
+                                    <td>-</td>
+                                    <td>24</td>
+                                    <td>-</td>
+                                    <td><span class="status-badge status-active">In Progress</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="printProfileBtn"><i class="fas fa-print"></i> Print Profile</button>
+                        <button class="btn btn-secondary" id="downloadProfileBtn"><i class="fas fa-download"></i> Download Profile</button>
+                        <button class="btn btn-warning" id="editAllBtn"><i class="fas fa-edit"></i> Edit All Sections</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Edit Profile Information</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveModalBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation completed successfully!</span>
+    </div>
+
+    <script>
+        // Get user data from localStorage (set during login)
+        const userType = localStorage.getItem('userType') || 'student';
+        const session = localStorage.getItem('session') || '2023-24';
+        const username = localStorage.getItem('username') || 'Guest User';
+
+        // Enhanced JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = username;
+            document.getElementById('sessionDisplay').textContent = session;
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due": "Studentdues.html",
+                        "Bus/Hosted Opt": "bus-hostel.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Set active menu item
+            const currentPage = window.location.pathname.split('/').pop();
+            if (currentPage === 'Student Profile.html') {
+                menuItems.forEach(item => {
+                    if (item.querySelector('a').textContent.trim() === 'Student Profile') {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Profile functionality
+            const printProfileBtn = document.getElementById('printProfileBtn');
+            const downloadProfileBtn = document.getElementById('downloadProfileBtn');
+            const editAllBtn = document.getElementById('editAllBtn');
+            const editSectionBtns = document.querySelectorAll('.edit-section-btn');
+            const editProfileModal = document.getElementById('editProfileModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const saveModalBtn = document.getElementById('saveModalBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const toast = document.getElementById('toast');
+            
+            let currentEditingSection = '';
+            
+            // Edit Section Button Click
+            editSectionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentEditingSection = btn.getAttribute('data-section');
+                    openEditModal(currentEditingSection);
+                });
+            });
+            
+            // Edit All Button
+            editAllBtn.addEventListener('click', () => {
+                currentEditingSection = 'all';
+                openEditModal('all');
+            });
+            
+            // Open Edit Modal
+            function openEditModal(section) {
+                modalTitle.textContent = getModalTitle(section);
+                modalBody.innerHTML = getModalContent(section);
+                editProfileModal.style.display = 'flex';
+            }
+            
+            // Get Modal Title
+            function getModalTitle(section) {
+                const titles = {
+                    'personal': 'Edit Personal Information',
+                    'contact': 'Edit Contact Information',
+                    'academic': 'Edit Academic Details',
+                    'family': 'Edit Family Information',
+                    'progress': 'Edit Academic Progress',
+                    'history': 'Edit Academic History',
+                    'all': 'Edit All Profile Information'
+                };
+                return titles[section] || 'Edit Profile Information';
+            }
+            
+            // Get Modal Content
+            function getModalContent(section) {
+                if (section === 'all') {
+                    return getAllSectionsForm();
+                }
+                
+                const forms = {
+                    'personal': getPersonalForm(),
+                    'contact': getContactForm(),
+                    'academic': getAcademicForm(),
+                    'family': getFamilyForm(),
+                    'progress': getProgressForm(),
+                    'history': getHistoryForm()
+                };
+                return forms[section] || '';
+            }
+            
+            // Form Generators
+            function getPersonalForm() {
+                return `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editDob">Date of Birth</label>
+                            <input type="text" id="editDob" value="${document.getElementById('dob').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editGender">Gender</label>
+                            <select id="editGender">
+                                <option value="Male" ${document.getElementById('gender').textContent === 'Male' ? 'selected' : ''}>Male</option>
+                                <option value="Female" ${document.getElementById('gender').textContent === 'Female' ? 'selected' : ''}>Female</option>
+                                <option value="Other" ${document.getElementById('gender').textContent === 'Other' ? 'selected' : ''}>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editBloodGroup">Blood Group</label>
+                            <select id="editBloodGroup">
+                                <option value="A+" ${document.getElementById('bloodGroup').textContent === 'A+' ? 'selected' : ''}>A+</option>
+                                <option value="A-" ${document.getElementById('bloodGroup').textContent === 'A-' ? 'selected' : ''}>A-</option>
+                                <option value="B+" ${document.getElementById('bloodGroup').textContent === 'B+' ? 'selected' : ''}>B+</option>
+                                <option value="B-" ${document.getElementById('bloodGroup').textContent === 'B-' ? 'selected' : ''}>B-</option>
+                                <option value="O+" ${document.getElementById('bloodGroup').textContent === 'O+' ? 'selected' : ''}>O+</option>
+                                <option value="O-" ${document.getElementById('bloodGroup').textContent === 'O-' ? 'selected' : ''}>O-</option>
+                                <option value="AB+" ${document.getElementById('bloodGroup').textContent === 'AB+' ? 'selected' : ''}>AB+</option>
+                                <option value="AB-" ${document.getElementById('bloodGroup').textContent === 'AB-' ? 'selected' : ''}>AB-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editNationality">Nationality</label>
+                            <input type="text" id="editNationality" value="${document.getElementById('nationality').textContent}">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editReligion">Religion</label>
+                            <input type="text" id="editReligion" value="${document.getElementById('religion').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCategory">Category</label>
+                            <select id="editCategory">
+                                <option value="General" ${document.getElementById('category').textContent === 'General' ? 'selected' : ''}>General</option>
+                                <option value="OBC" ${document.getElementById('category').textContent === 'OBC' ? 'selected' : ''}>OBC</option>
+                                <option value="SC" ${document.getElementById('category').textContent === 'SC' ? 'selected' : ''}>SC</option>
+                                <option value="ST" ${document.getElementById('category').textContent === 'ST' ? 'selected' : ''}>ST</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function getContactForm() {
+                return `
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" value="${document.getElementById('email').textContent}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Phone</label>
+                        <input type="text" id="editPhone" value="${document.getElementById('phone').textContent}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAddress">Address</label>
+                        <textarea id="editAddress">${document.getElementById('address').textContent}</textarea>
+                    </div>
+                `;
+            }
+            
+            function getAcademicForm() {
+                return `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEnrollmentNo">Enrollment No.</label>
+                            <input type="text" id="editEnrollmentNo" value="${document.getElementById('enrollmentNo').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editRollNo">Roll No.</label>
+                            <input type="text" id="editRollNo" value="${document.getElementById('rollNo').textContent}">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editAdmissionDate">Admission Date</label>
+                            <input type="text" id="editAdmissionDate" value="${document.getElementById('admissionDate').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCurrentSemester">Current Semester</label>
+                            <select id="editCurrentSemester">
+                                ${[1,2,3,4,5,6,7,8].map(i => 
+                                    `<option value="${i}${getOrdinal(i)}" ${document.getElementById('currentSemester').textContent === `${i}${getOrdinal(i)}` ? 'selected' : ''}>${i}${getOrdinal(i)}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editAcademicYear">Academic Year</label>
+                            <input type="text" id="editAcademicYear" value="${document.getElementById('academicYear').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editDepartment">Department</label>
+                            <input type="text" id="editDepartment" value="${document.getElementById('department').textContent}">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProgram">Program</label>
+                            <input type="text" id="editProgram" value="${document.getElementById('program').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editBatch">Batch</label>
+                            <input type="text" id="editBatch" value="${document.getElementById('batch').textContent}">
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function getFamilyForm() {
+                return `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFatherName">Father's Name</label>
+                            <input type="text" id="editFatherName" value="${document.getElementById('fatherName').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMotherName">Mother's Name</label>
+                            <input type="text" id="editMotherName" value="${document.getElementById('motherName').textContent}">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFatherOccupation">Father's Occupation</label>
+                            <input type="text" id="editFatherOccupation" value="${document.getElementById('fatherOccupation').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editMotherOccupation">Mother's Occupation</label>
+                            <input type="text" id="editMotherOccupation" value="${document.getElementById('motherOccupation').textContent}">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editParentContact">Parent's Contact</label>
+                            <input type="text" id="editParentContact" value="${document.getElementById('parentContact').textContent}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editGuardianName">Guardian Name</label>
+                            <input type="text" id="editGuardianName" value="${document.getElementById('guardianName').textContent}">
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function getProgressForm() {
+                return `
+                    <div class="form-group">
+                        <label for="editCgpa">CGPA</label>
+                        <input type="text" id="editCgpa" value="${document.getElementById('cgpaValue').textContent}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAttendance">Attendance (%)</label>
+                        <input type="text" id="editAttendance" value="${document.getElementById('attendanceValue').textContent.replace('%', '')}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCourseCompletion">Course Completion (%)</label>
+                        <input type="text" id="editCourseCompletion" value="${document.getElementById('courseCompletion').textContent.replace('%', '')}">
+                    </div>
+                `;
+            }
+            
+            function getHistoryForm() {
+                return `
+                    <div class="form-group">
+                        <p>Academic history editing would require a more complex interface with table editing capabilities.</p>
+                        <p>For this demo, you can edit individual semester data by clicking on the values in the table.</p>
+                    </div>
+                `;
+            }
+            
+            function getAllSectionsForm() {
+                return `
+                    <div class="form-group">
+                        <label for="editStudentName">Full Name</label>
+                        <input type="text" id="editStudentName" value="${document.getElementById('studentName').textContent}">
+                    </div>
+                    ${getPersonalForm()}
+                    ${getContactForm()}
+                    ${getAcademicForm()}
+                    ${getFamilyForm()}
+                    ${getProgressForm()}
+                `;
+            }
+            
+            // Helper function for ordinal numbers
+            function getOrdinal(n) {
+                const s = ["th", "st", "nd", "rd"];
+                const v = n % 100;
+                return s[(v-20)%10] || s[v] || s[0];
+            }
+            
+            // Close Modal
+            closeModal.addEventListener('click', () => {
+                editProfileModal.style.display = 'none';
+            });
+            
+            cancelModalBtn.addEventListener('click', () => {
+                editProfileModal.style.display = 'none';
+            });
+            
+            // Save Modal Changes
+            saveModalBtn.addEventListener('click', () => {
+                if (currentEditingSection === 'all') {
+                    // Update all sections
+                    document.getElementById('studentName').textContent = document.getElementById('editStudentName').value;
+                }
+                
+                if (currentEditingSection === 'all' || currentEditingSection === 'personal') {
+                    document.getElementById('dob').textContent = document.getElementById('editDob').value;
+                    document.getElementById('gender').textContent = document.getElementById('editGender').value;
+                    document.getElementById('bloodGroup').textContent = document.getElementById('editBloodGroup').value;
+                    document.getElementById('nationality').textContent = document.getElementById('editNationality').value;
+                    document.getElementById('religion').textContent = document.getElementById('editReligion').value;
+                    document.getElementById('category').textContent = document.getElementById('editCategory').value;
+                }
+                
+                if (currentEditingSection === 'all' || currentEditingSection === 'contact') {
+                    document.getElementById('email').textContent = document.getElementById('editEmail').value;
+                    document.getElementById('phone').textContent = document.getElementById('editPhone').value;
+                    document.getElementById('address').textContent = document.getElementById('editAddress').value;
+                }
+                
+                if (currentEditingSection === 'all' || currentEditingSection === 'academic') {
+                    document.getElementById('enrollmentNo').textContent = document.getElementById('editEnrollmentNo').value;
+                    document.getElementById('rollNo').textContent = document.getElementById('editRollNo').value;
+                    document.getElementById('admissionDate').textContent = document.getElementById('editAdmissionDate').value;
+                    document.getElementById('currentSemester').textContent = document.getElementById('editCurrentSemester').value;
+                    document.getElementById('academicYear').textContent = document.getElementById('editAcademicYear').value;
+                    document.getElementById('department').textContent = document.getElementById('editDepartment').value;
+                    document.getElementById('program').textContent = document.getElementById('editProgram').value;
+                    document.getElementById('batch').textContent = document.getElementById('editBatch').value;
+                }
+                
+                if (currentEditingSection === 'all' || currentEditingSection === 'family') {
+                    document.getElementById('fatherName').textContent = document.getElementById('editFatherName').value;
+                    document.getElementById('motherName').textContent = document.getElementById('editMotherName').value;
+                    document.getElementById('fatherOccupation').textContent = document.getElementById('editFatherOccupation').value;
+                    document.getElementById('motherOccupation').textContent = document.getElementById('editMotherOccupation').value;
+                    document.getElementById('parentContact').textContent = document.getElementById('editParentContact').value;
+                    document.getElementById('guardianName').textContent = document.getElementById('editGuardianName').value;
+                }
+                
+                if (currentEditingSection === 'all' || currentEditingSection === 'progress') {
+                    document.getElementById('cgpaValue').textContent = document.getElementById('editCgpa').value;
+                    document.getElementById('attendanceValue').textContent = document.getElementById('editAttendance').value + '%';
+                    document.getElementById('courseCompletion').textContent = document.getElementById('editCourseCompletion').value + '%';
+                    
+                    // Update progress bars
+                    document.querySelector('.progress-fill:nth-child(1)').style.width = parseFloat(document.getElementById('editCgpa').value) * 10 + '%';
+                    document.querySelector('.progress-fill:nth-child(2)').style.width = document.getElementById('editAttendance').value + '%';
+                    document.querySelector('.progress-fill:nth-child(3)').style.width = document.getElementById('editCourseCompletion').value + '%';
+                }
+                
+                editProfileModal.style.display = 'none';
+                showToast('Profile updated successfully!');
+            });
+            
+            // Print Profile
+            printProfileBtn.addEventListener('click', () => {
+                window.print();
+            });
+            
+            // Download Profile as PDF
+            downloadProfileBtn.addEventListener('click', () => {
+                const element = document.getElementById('profileContent');
+                const opt = {
+                    margin: 10,
+                    filename: 'student-profile.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                
+                html2pdf().set(opt).from(element).save().then(() => {
+                    showToast('Profile downloaded successfully!');
+                });
+            });
+            
+            // Show Toast Notification
+            function showToast(message, isError = false) {
+                const toastMessage = document.getElementById('toastMessage');
+                toastMessage.textContent = message;
+                
+                if (isError) {
+                    toast.classList.add('error');
+                } else {
+                    toast.classList.remove('error');
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Simulate loading data
+            console.log('Student Profile page loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username/FileNo:', username);
+        });
+    </script>
+</body>
+</html>

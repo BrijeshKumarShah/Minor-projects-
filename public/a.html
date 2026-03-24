@@ -1,0 +1,4656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eef2f7;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card .count {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .trend {
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend.up {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+
+        .trend.down {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+        }
+
+        .card-footer {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .breakdown {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.medical {
+            background: #ffeaa7;
+            color: #d35400;
+        }
+
+        .badge.leave {
+            background: #a29bfe;
+            color: #2d3436;
+        }
+
+        .badge.unexplained {
+            background: #fab1a0;
+            color: #d63031;
+        }
+
+        /* Mini Cards */
+        .mini-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3498db;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .mini-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .mini-card.warning {
+            border-left-color: #e74c3c;
+        }
+
+        .mini-card i {
+            font-size: 28px;
+            color: #3498db;
+            margin-bottom: 12px;
+        }
+
+        .mini-card.warning i {
+            color: #e74c3c;
+        }
+
+        .mini-card strong {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+
+        .mini-card span {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            overflow-x: auto;
+            margin-bottom: 0;
+            border-bottom: 2px solid #f1f1f1;
+        }
+
+        .tab {
+            padding: 18px 30px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #3498db;
+            background-color: #f8fafc;
+        }
+
+        .tab.active {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            background-color: #f8fafc;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f1f1;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .primary-btn, .secondary-btn, .action-btn, .bulk-btn, .status-btn, .export-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .secondary-btn {
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+        }
+
+        .secondary-btn:hover {
+            background: #e9ecef;
+        }
+
+        .export-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .export-btn:hover {
+            background: #219653;
+            transform: translateY(-2px);
+        }
+
+        /* Attendance Controls */
+        .attendance-controls {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #eef2f7;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 220px;
+            font-size: 15px;
+            background-color: white;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .bulk-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: white;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+            padding: 10px 18px;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+            border-color: #3498db;
+        }
+
+        /* Attendance Method Selector */
+        .attendance-method-selector {
+            display: flex;
+            gap: 10px;
+            margin-right: 20px;
+            flex-wrap: wrap;
+        }
+
+        .method-btn {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .method-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .method-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .table-header-info {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            gap: 25px;
+            font-size: 15px;
+            color: #2c3e50;
+            font-weight: 500;
+            border-bottom: 1px solid #eef2f7;
+            flex-wrap: wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 1000px;
+        }
+
+        thead {
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 18px 16px;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eef2f7;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 16px;
+            color: #2c3e50;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .status-badge.present {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-badge.absent {
+            background: rgba(231, 76, 60, 0.15);
+            color: #c0392b;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .status-badge.late {
+            background: rgba(241, 196, 15, 0.15);
+            color: #d35400;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .status-badge.leave {
+            background: rgba(52, 152, 219, 0.15);
+            color: #2980b9;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .status-badge.halfday {
+            background: rgba(155, 89, 182, 0.15);
+            color: #8e44ad;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        /* Attendance Legend */
+        .attendance-legend {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .legend-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-present .legend-color { background: #2ecc71; }
+        .legend-absent .legend-color { background: #e74c3c; }
+        .legend-late .legend-color { background: #f39c12; }
+        .legend-leave .legend-color { background: #3498db; }
+        .legend-halfday .legend-color { background: #9b59b6; }
+
+        /* Quick Status Buttons */
+        .quick-status-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 12px;
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            flex-wrap: wrap;
+            max-width: 400px;
+        }
+
+        .status-btn {
+            padding: 12px 20px;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .status-btn.present { background: #2ecc71; }
+        .status-btn.absent { background: #e74c3c; }
+        .status-btn.late { background: #f39c12; }
+        .status-btn.leave { background: #3498db; }
+        .status-btn.halfday { background: #9b59b6; }
+
+        .status-btn:hover {
+            filter: brightness(110%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Analytics Dashboard */
+        .analytics-dashboard {
+            margin-top: 25px;
+        }
+
+        .analytics-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f7;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-container.large {
+            grid-column: span 2;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-header h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chart-legend span {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .legend-present { background: rgba(46, 204, 113, 0.15); color: #27ae60; }
+        .legend-absent { background: rgba(231, 76, 60, 0.15); color: #c0392b; }
+        .legend-late { background: rgba(241, 196, 15, 0.15); color: #d35400; }
+
+        /* Report Cards */
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #eef2f7;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .report-icon {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .report-card h4 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .report-count {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .report-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .view-report-btn {
+            background: #f8f9fa;
+            color: #3498db;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .view-report-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        /* Bulk Operations */
+        .bulk-operations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .bulk-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #eef2f7;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .bulk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .bulk-icon {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .bulk-card h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .bulk-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .bulk-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bulk-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Notification Center */
+        .notification-center {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 320px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            overflow: hidden;
+            display: none;
+        }
+
+        .notification-center.show {
+            display: block;
+            animation: slideInLeft 0.3s ease;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification-header {
+            background: #2c3e50;
+            color: white;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .notification-header h3 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .notification-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 18px;
+            border-bottom: 1px solid #eef2f7;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-item i {
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .notification-item.warning i { color: #f39c12; }
+        .notification-item.info i { color: #3498db; }
+        .notification-item.urgent i { color: #e74c3c; }
+
+        .notification-content strong {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .notification-content p {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .notification-content small {
+            color: #95a5a6;
+            font-size: 12px;
+        }
+
+        /* Settings */
+        .settings-container {
+            margin-top: 20px;
+        }
+
+        .settings-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .settings-tab {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .settings-tab.active {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .settings-content {
+            display: none;
+        }
+
+        .settings-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .settings-form {
+            max-width: 700px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .time-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .page-size {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+        }
+
+        /* Scanner Container */
+        .scanner-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #eef2f7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .scanner-view {
+            width: 100%;
+            height: 300px;
+            background: #2c3e50;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanner-view:before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            border: 2px dashed rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        .scanner-placeholder {
+            text-align: center;
+        }
+
+        .scanner-placeholder i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #2ecc71;
+        }
+
+        .toast.warning {
+            border-left: 4px solid #f39c12;
+        }
+
+        .toast.error {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toast.info {
+            border-left: 4px solid #3498db;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+        }
+
+        .toast.success .toast-icon { color: #2ecc71; }
+        .toast.warning .toast-icon { color: #f39c12; }
+        .toast.error .toast-icon { color: #e74c3c; }
+        .toast.info .toast-icon { color: #3498db; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            font-size: 22px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .analytics-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container.large {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-group {
+                flex-direction: column;
+            }
+            
+            .form-control {
+                min-width: 100%;
+            }
+            
+            .section-title {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .quick-status-buttons {
+                bottom: 20px;
+                right: 20px;
+                flex-direction: column;
+                padding: 15px;
+                max-width: 200px;
+            }
+            
+            .notification-center {
+                left: 20px;
+                bottom: 20px;
+                width: calc(100% - 40px);
+            }
+            
+            .analytics-row {
+                gap: 15px;
+            }
+            
+            .chart-container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tabs {
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+            
+            .tab {
+                padding: 15px 20px;
+                font-size: 14px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .card .count {
+                font-size: 30px;
+            }
+            
+            .method-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .status-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Animation for status changes */
+        .status-change {
+            animation: statusPulse 0.5s ease;
+        }
+
+        @keyframes statusPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* File Upload Styling */
+        .file-upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .file-upload-area:hover {
+            background: rgba(52, 152, 219, 0.05);
+            border-color: #2980b9;
+        }
+
+        .file-upload-area i {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        /* Heatmap Styling */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin: 20px 0;
+        }
+
+        .heatmap-cell {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Attendance System Content -->
+        <div id="attendanceSystemContent" class="content-section">
+            <div class="header">
+                <h1><i class="fas fa-calendar-check"></i> Attendance Management System</h1>
+                <p>Comprehensive attendance tracking, analytics, and reporting</p>
+            </div>
+            
+            <!-- Quick Stats Dashboard -->
+            <div class="dashboard-cards">
+                <!-- Live Today's Attendance -->
+                <div class="card" id="presentCard">
+                    <div class="card-icon" style="background-color: #2ecc71;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Present Today</h3>
+                    <div class="count" id="presentCount">0</div>
+                    <div class="trend up" id="presentTrend">
+                        <i class="fas fa-arrow-up"></i> <span id="presentTrendValue">0%</span> from yesterday
+                    </div>
+                    <div class="card-footer">
+                        <span id="attendanceRate">0% Attendance Rate</span>
+                    </div>
+                </div>
+                
+                <!-- Absent with Reasons -->
+                <div class="card" id="absentCard">
+                    <div class="card-icon" style="background-color: #e74c3c;">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <h3>Absent Today</h3>
+                    <div class="count" id="absentCount">0</div>
+                    <div class="breakdown" id="absentBreakdown">
+                        <span class="badge medical">Medical: 0</span>
+                        <span class="badge leave">Leave: 0</span>
+                        <span class="badge unexplained">Unexplained: 0</span>
+                    </div>
+                </div>
+                
+                <!-- Late Arrivals -->
+                <div class="card" id="lateCard">
+                    <div class="card-icon" style="background-color: #f39c12;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Late Today</h3>
+                    <div class="count" id="lateCount">0</div>
+                    <div class="trend up" id="lateTrend">
+                        <i class="fas fa-arrow-up"></i> <span id="lateTrendValue">0%</span> from yesterday
+                    </div>
+                    <div class="late-breakdown">
+                        <small id="lateBreakdown">1-15 min: 0 | 15-30 min: 0 | 30+ min: 0</small>
+                    </div>
+                </div>
+                
+                <!-- Overall Analytics -->
+                <div class="card" id="analyticsCard">
+                    <div class="card-icon" style="background-color: #3498db;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Monthly Analytics</h3>
+                    <div class="count" id="monthlyAttendance">0%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="attendanceProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="card-footer">
+                        <small>Target: <span id="attendanceTarget">85%</span> | Variance: <span id="attendanceVariance">0%</span></small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Mini Cards -->
+            <div class="mini-cards">
+                <div class="mini-card" id="qrCard">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QR Check-ins Today</span>
+                    <strong id="qrCheckins">0</strong>
+                </div>
+                <div class="mini-card" id="bioCard">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Biometric Logins</span>
+                    <strong id="bioLogins">0</strong>
+                </div>
+                <div class="mini-card" id="mobileCard">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile App Logins</span>
+                    <strong id="mobileLogins">0</strong>
+                </div>
+                <div class="mini-card warning" id="warningCard">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Low Attendance Classes</span>
+                    <strong id="lowAttendanceClasses">0</strong>
+                </div>
+            </div>
+            
+            <!-- Main Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab active" data-tab="takeAttendance">
+                    <i class="fas fa-clipboard-check"></i> Take Attendance
+                </button>
+                <button class="tab" data-tab="attendanceRecords">
+                    <i class="fas fa-history"></i> Records
+                </button>
+                <button class="tab" data-tab="attendanceReports">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </button>
+                <button class="tab" data-tab="bulkOperations">
+                    <i class="fas fa-tasks"></i> Bulk Operations
+                </button>
+                <button class="tab" data-tab="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+            
+            <!-- Take Attendance Tab -->
+            <div class="tab-content active" id="takeAttendance">
+                <div class="section-title">
+                    <h2><i class="fas fa-clipboard-list"></i> Take Attendance</h2>
+                    <div class="action-buttons">
+                        <div class="attendance-method-selector">
+                            <button class="method-btn active" data-method="manual">
+                                <i class="fas fa-edit"></i> Manual
+                            </button>
+                            <button class="method-btn" data-method="qr">
+                                <i class="fas fa-qrcode"></i> QR Code
+                            </button>
+                            <button class="method-btn" data-method="nfc">
+                                <i class="fas fa-id-card"></i> NFC/RFID
+                            </button>
+                            <button class="method-btn" data-method="biometric">
+                                <i class="fas fa-fingerprint"></i> Biometric
+                            </button>
+                        </div>
+                        <button class="primary-btn" id="takeAttendanceBtn">
+                            <i class="fas fa-save"></i> Save Attendance
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Attendance Controls -->
+                <div class="attendance-controls">
+                    <div class="control-group">
+                        <select id="classSelector" class="form-control">
+                            <option value="">Select Class</option>
+                            <option value="cs101">CS 101 - Introduction to Programming</option>
+                            <option value="mat202">MAT 202 - Advanced Mathematics</option>
+                            <option value="phy301">PHY 301 - Modern Physics</option>
+                            <option value="eng101">ENG 101 - English Literature</option>
+                            <option value="bio201">BIO 201 - Biology Fundamentals</option>
+                        </select>
+                        
+                        <select id="sessionSelector" class="form-control">
+                            <option value="">Select Session</option>
+                            <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                            <option value="afternoon">Afternoon (1:00 PM - 5:00 PM)</option>
+                            <option value="evening">Evening (6:00 PM - 9:00 PM)</option>
+                        </select>
+                        
+                        <input type="date" id="attendanceDatePicker" class="form-control" value="">
+                        
+                        <button class="primary-btn" id="loadClassBtn">
+                            <i class="fas fa-sync"></i> Load Class
+                        </button>
+                    </div>
+                    
+                    <!-- Bulk Actions -->
+                    <div class="bulk-actions">
+                        <button class="action-btn" id="markAllPresent">
+                            <i class="fas fa-check-circle"></i> Mark All Present
+                        </button>
+                        <button class="action-btn" id="markAllAbsent">
+                            <i class="fas fa-times-circle"></i> Mark All Absent
+                        </button>
+                        <button class="action-btn" id="clearAll">
+                            <i class="fas fa-eraser"></i> Clear All
+                        </button>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search student..." id="studentSearch" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- QR Scanner Interface -->
+                <div id="qrScannerContainer" class="scanner-container" style="display: none;">
+                    <div class="scanner-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-qrcode"></i> QR Code Scanner</h3>
+                        <button class="secondary-btn" id="closeScanner"><i class="fas fa-times"></i> Close</button>
+                    </div>
+                    <div class="scanner-view">
+                        <div class="scanner-placeholder">
+                            <i class="fas fa-camera"></i>
+                            <h3>QR Scanner Active</h3>
+                            <p>Point camera at QR code to scan</p>
+                            <div class="spinner" style="margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                    <div class="scanner-results">
+                        <h4><i class="fas fa-history"></i> Recent Scans</h4>
+                        <div class="scan-log" id="scanLog" style="margin-top: 15px; max-height: 150px; overflow-y: auto;">
+                            <!-- Scanned QR results will appear here -->
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-qrcode"></i>
+                                <p>No scans yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Student Attendance Table -->
+                <div class="table-container attendance-table-container">
+                    <div class="table-header-info">
+                        <span id="classInfo">Class: Not Selected</span>
+                        <span id="totalStudents">Total Students: 0</span>
+                        <span id="presentCountLive">Present: 0</span>
+                        <span id="absentCountLive">Absent: 0</span>
+                        <span id="lateCountLive">Late: 0</span>
+                    </div>
+                    
+                    <table id="attendanceTable" class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th width="50px">
+                                    <input type="checkbox" id="selectAll">
+                                </th>
+                                <th width="60px">ID</th>
+                                <th>Student Name</th>
+                                <th width="150px">Status</th>
+                                <th width="150px">Time In</th>
+                                <th width="150px">Time Out</th>
+                                <th width="200px">Remarks/Reason</th>
+                                <th width="120px">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Dynamic content will be loaded -->
+                            <tr class="no-data">
+                                <td colspan="8">
+                                    <div class="empty-state">
+                                        <i class="fas fa-users"></i>
+                                        <h3>No Class Selected</h3>
+                                        <p>Please select a class and session to start taking attendance</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- Status Legend -->
+                    <div class="attendance-legend">
+                        <div class="legend-item legend-present" data-status="present">
+                            <span class="legend-color"></span>
+                            <span>Present</span>
+                        </div>
+                        <div class="legend-item legend-absent" data-status="absent">
+                            <span class="legend-color"></span>
+                            <span>Absent</span>
+                        </div>
+                        <div class="legend-item legend-late" data-status="late">
+                            <span class="legend-color"></span>
+                            <span>Late</span>
+                        </div>
+                        <div class="legend-item legend-leave" data-status="leave">
+                            <span class="legend-color"></span>
+                            <span>On Leave</span>
+                        </div>
+                        <div class="legend-item legend-halfday" data-status="halfday">
+                            <span class="legend-color"></span>
+                            <span>Half Day</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Status Buttons -->
+                <div class="quick-status-buttons">
+                    <button class="status-btn present" data-status="present">
+                        <i class="fas fa-check"></i> Present
+                    </button>
+                    <button class="status-btn absent" data-status="absent">
+                        <i class="fas fa-times"></i> Absent
+                    </button>
+                    <button class="status-btn late" data-status="late">
+                        <i class="fas fa-clock"></i> Late
+                    </button>
+                    <button class="status-btn leave" data-status="leave">
+                        <i class="fas fa-umbrella-beach"></i> On Leave
+                    </button>
+                    <button class="status-btn halfday" data-status="halfday">
+                        <i class="fas fa-sun"></i> Half Day
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Attendance Records Tab -->
+            <div class="tab-content" id="attendanceRecords">
+                <div class="section-title">
+                    <h2><i class="fas fa-archive"></i> Attendance Records</h2>
+                    <div class="action-buttons">
+                        <div class="filter-group" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="date" id="attendanceDate" class="form-control">
+                            <select id="classFilter" class="form-control">
+                                <option value="">All Classes</option>
+                                <option value="cs101">CS 101</option>
+                                <option value="mat202">MAT 202</option>
+                                <option value="phy301">PHY 301</option>
+                            </select>
+                            <select id="statusFilter" class="form-control">
+                                <option value="">All Status</option>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                            </select>
+                            <button class="secondary-btn" id="filterAttendanceBtn">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                            <button class="export-btn" id="exportRecordsBtn">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Filters -->
+                <div class="advanced-filters" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <div class="filter-expandable">
+                        <h4 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-sliders-h"></i> Advanced Filters</h4>
+                        <div class="filter-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div class="filter-option">
+                                <label style="display: block; margin-bottom: 8px;">Date Range:</label>
+                                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                    <input type="date" id="startDate" class="form-control"> 
+                                    <span>to</span>
+                                    <input type="date" id="endDate" class="form-control">
+                                </div>
+                            </div>
+                            <div class="filter-option">
+                                <label style="display: block; margin-bottom: 8px;">Attendance %:</label>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <input type="range" id="attendanceRange" min="0" max="100" value="0" style="flex: 1;">
+                                    <span id="rangeValue" style="min-width: 50px; text-align: center;">0%</span>
+                                </div>
+                            </div>
+                            <div class="filter-option">
+                                <label style="display: block; margin-bottom: 8px;">Show Only:</label>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <label><input type="checkbox" name="filterFlags" value="irregular"> Irregular Attendance</label>
+                                    <label><input type="checkbox" name="filterFlags" value="low"> Low Attendance</label>
+                                    <label><input type="checkbox" name="filterFlags" value="perfect"> Perfect Attendance</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="attendanceRecordsTable" class="records-table">
+                        <thead>
+                            <tr>
+                                <th width="100px">Date</th>
+                                <th>Class</th>
+                                <th>Session</th>
+                                <th width="80px">Total</th>
+                                <th width="80px">Present</th>
+                                <th width="80px">Absent</th>
+                                <th width="80px">Late</th>
+                                <th width="100px">%</th>
+                                <th width="150px">Faculty</th>
+                                <th width="120px">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceRecordsBody">
+                            <!-- Records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn" id="prevPageBtn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                    <button class="page-btn" id="nextPageBtn" disabled>Next <i class="fas fa-chevron-right"></i></button>
+                    <select class="page-size" id="pageSize">
+                        <option value="10">10 per page</option>
+                        <option value="25">25 per page</option>
+                        <option value="50">50 per page</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Attendance Reports & Analytics Tab -->
+            <div class="tab-content" id="attendanceReports">
+                <div class="section-title">
+                    <h2><i class="fas fa-chart-pie"></i> Attendance Analytics</h2>
+                    <div class="action-buttons">
+                        <select id="reportPeriod" class="form-control">
+                            <option value="daily">Daily Report</option>
+                            <option value="weekly">Weekly Report</option>
+                            <option value="monthly">Monthly Report</option>
+                            <option value="quarterly">Quarterly Report</option>
+                            <option value="yearly">Yearly Report</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                        <button class="primary-btn" id="generateReportBtn">
+                            <i class="fas fa-file-pdf"></i> Generate PDF
+                        </button>
+                        <button class="export-btn" id="exportExcelBtn">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </button>
+                        <button class="secondary-btn" id="refreshAnalyticsBtn">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Analytics Dashboard -->
+                <div class="analytics-dashboard">
+                    <div class="analytics-row">
+                        <div class="chart-container large">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-bar"></i> Attendance Trend (Last 30 Days)</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-present">Present</span>
+                                    <span class="legend-absent">Absent</span>
+                                    <span class="legend-late">Late</span>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder" style="flex: 1; position: relative;">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-pie"></i> Overall Distribution</h3>
+                            </div>
+                            <div class="chart-placeholder" style="flex: 1; position: relative;">
+                                <canvas id="distributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-row">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-chart-line"></i> Monthly Comparison</h3>
+                            </div>
+                            <div class="chart-placeholder" style="flex: 1; position: relative;">
+                                <canvas id="comparisonChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3><i class="fas fa-calendar-alt"></i> Heat Map</h3>
+                            </div>
+                            <div class="heatmap-container" id="attendanceHeatmap" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                                <div class="heatmap-placeholder" style="text-align: center;">
+                                    <i class="fas fa-calendar" style="font-size: 60px; color: #ddd; margin-bottom: 15px;"></i>
+                                    <p>Attendance heatmap visualization</p>
+                                    <button class="secondary-btn" id="generateHeatmap" style="margin-top: 15px;">
+                                        <i class="fas fa-play"></i> Generate Heatmap
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Reports -->
+                <div class="detailed-reports">
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-file-alt"></i> Detailed Reports</h3>
+                    <div class="report-cards">
+                        <div class="report-card" id="lowAttendanceReport">
+                            <div class="report-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h4>Low Attendance Alerts</h4>
+                            <div class="report-count" id="lowAttendanceCount">0</div>
+                            <p>Below 75% attendance</p>
+                            <button class="view-report-btn" data-report="lowAttendance">View Details</button>
+                        </div>
+                        
+                        <div class="report-card" id="perfectAttendanceReport">
+                            <div class="report-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>Perfect Attendance</h4>
+                            <div class="report-count" id="perfectAttendanceCount">0</div>
+                            <p>100% attendance this month</p>
+                            <button class="view-report-btn" data-report="perfectAttendance">View Details</button>
+                        </div>
+                        
+                        <div class="report-card" id="lateComersReport">
+                            <div class="report-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>Frequent Late Comers</h4>
+                            <div class="report-count" id="lateComersCount">0</div>
+                            <p>Late more than 5 times this month</p>
+                            <button class="view-report-btn" data-report="lateComers">View Details</button>
+                        </div>
+                        
+                        <div class="report-card" id="chronicAbsenteesReport">
+                            <div class="report-icon">
+                                <i class="fas fa-user-slash"></i>
+                            </div>
+                            <h4>Chronic Absentees</h4>
+                            <div class="report-count" id="chronicAbsenteesCount">0</div>
+                            <p>Absent more than 30% of time</p>
+                            <button class="view-report-btn" data-report="chronicAbsentees">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bulk Operations Tab -->
+            <div class="tab-content" id="bulkOperations">
+                <div class="section-title">
+                    <h2><i class="fas fa-tasks"></i> Bulk Operations</h2>
+                    <p>Perform attendance operations on multiple records at once</p>
+                </div>
+                
+                <div class="bulk-operations-container">
+                    <div class="bulk-card" id="bulkImportCard">
+                        <div class="bulk-icon">
+                            <i class="fas fa-file-import"></i>
+                        </div>
+                        <h3>Bulk Import</h3>
+                        <p>Import attendance from CSV/Excel files</p>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Drop files here or click to upload</h4>
+                            <p>Supports .csv, .xlsx, .xls files</p>
+                            <input type="file" id="bulkImportFile" accept=".csv,.xlsx,.xls" hidden>
+                        </div>
+                        <button class="bulk-btn" id="uploadFileBtn" style="margin-top: 15px;">
+                            <i class="fas fa-upload"></i> Browse Files
+                        </button>
+                        <small style="margin-top: 15px;">Download <a href="#" id="templateDownload">template file</a></small>
+                    </div>
+                    
+                    <div class="bulk-card" id="bulkUpdateCard">
+                        <div class="bulk-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>Bulk Update</h3>
+                        <p>Update attendance for date range</p>
+                        <button class="bulk-btn" id="bulkUpdateBtn">
+                            <i class="fas fa-edit"></i> Update Multiple
+                        </button>
+                    </div>
+                    
+                    <div class="bulk-card" id="notificationCard">
+                        <div class="bulk-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Notification</h3>
+                        <p>Send notifications to absentees</p>
+                        <button class="bulk-btn" id="sendNotificationsBtn">
+                            <i class="fas fa-paper-plane"></i> Send Alerts
+                        </button>
+                    </div>
+                    
+                    <div class="bulk-card" id="correctionCard">
+                        <div class="bulk-icon">
+                            <i class="fas fa-trash-restore"></i>
+                        </div>
+                        <h3>Bulk Correction</h3>
+                        <p>Correct multiple attendance records</p>
+                        <button class="bulk-btn" id="bulkCorrectionBtn">
+                            <i class="fas fa-wrench"></i> Correct Records
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Bulk Edit Interface -->
+                <div class="bulk-edit-interface" style="display: none; margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 12px;" id="bulkEditInterface">
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-edit"></i> Bulk Edit Attendance</h3>
+                    <div class="bulk-edit-controls">
+                        <div class="form-group">
+                            <label>Select Date Range:</label>
+                            <div class="time-inputs">
+                                <input type="date" id="bulkStartDate" class="form-control"> 
+                                <span>to</span>
+                                <input type="date" id="bulkEndDate" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Classes:</label>
+                            <div class="class-checklist" id="bulkClassesChecklist" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;">
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="cs101"> CS 101
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="mat202"> MAT 202
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="checkbox" value="phy301"> PHY 301
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Update Status To:</label>
+                            <select id="bulkStatusUpdate" class="form-control">
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                                <option value="leave">On Leave</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 15px; margin-top: 25px;">
+                            <button class="primary-btn" id="applyBulkUpdate">Apply Changes</button>
+                            <button class="secondary-btn" id="cancelBulkUpdate">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings">
+                <div class="section-title">
+                    <h2><i class="fas fa-cogs"></i> Attendance Settings</h2>
+                    <button class="primary-btn" id="saveSettingsBtn">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-settings="general">General</button>
+                        <button class="settings-tab" data-settings="rules">Rules & Policies</button>
+                        <button class="settings-tab" data-settings="integration">Integrations</button>
+                        <button class="settings-tab" data-settings="notifications">Notifications</button>
+                    </div>
+                    
+                    <div class="settings-content active" id="generalSettings">
+                        <h3 style="margin-bottom: 20px;">General Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Default Attendance Method:</label>
+                                <select id="defaultAttendanceMethod" class="form-control">
+                                    <option value="manual">Manual Entry</option>
+                                    <option value="qr">QR Code</option>
+                                    <option value="biometric">Biometric</option>
+                                    <option value="nfc">NFC/RFID</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Auto-save Interval (minutes):</label>
+                                <input type="number" id="autosaveInterval" class="form-control" min="1" max="60" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label>Allow Late Marking Until (minutes after session start):</label>
+                                <input type="number" id="lateThreshold" class="form-control" min="1" value="15">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Session Times:</label>
+                                <div class="time-inputs">
+                                    <input type="time" id="morningStart" class="form-control" value="08:00">
+                                    <span>to</span>
+                                    <input type="time" id="morningEnd" class="form-control" value="12:00">
+                                    <label>Morning</label>
+                                </div>
+                                <div class="time-inputs">
+                                    <input type="time" id="afternoonStart" class="form-control" value="13:00">
+                                    <span>to</span>
+                                    <input type="time" id="afternoonEnd" class="form-control" value="17:00">
+                                    <label>Afternoon</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-content" id="rulesSettings">
+                        <h3 style="margin-bottom: 20px;">Attendance Rules & Policies</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>Minimum Attendance Required (%):</label>
+                                <input type="number" id="minAttendanceRequired" class="form-control" min="0" max="100" value="75">
+                            </div>
+                            <div class="form-group">
+                                <label>Send Alert When Below (%):</label>
+                                <input type="number" id="alertThreshold" class="form-control" min="0" max="100" value="80">
+                            </div>
+                            <div class="form-group">
+                                <label>Maximum Absences Allowed:</label>
+                                <input type="number" id="maxAbsences" class="form-control" min="1" value="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Grace Period for Late Arrival (minutes):</label>
+                                <input type="number" id="gracePeriod" class="form-control" min="0" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label>Attendance Calculation Method:</label>
+                                <select id="calculationMethod" class="form-control">
+                                    <option value="session">Per Session</option>
+                                    <option value="daily">Daily</option>
+                                    <option value="subject">Per Subject</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-content" id="integrationSettings">
+                        <h3 style="margin-bottom: 20px;">Integration Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="enableApi" checked>
+                                    Enable API Access
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>API Key:</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="text" id="apiKey" class="form-control" value="sk_********" readonly style="flex: 1;">
+                                    <button class="secondary-btn" id="generateApiKey">Generate New</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Webhook URL:</label>
+                                <input type="url" id="webhookUrl" class="form-control" placeholder="https://example.com/webhook">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-content" id="notificationsSettings">
+                        <h3 style="margin-bottom: 20px;">Notification Settings</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="enableEmailNotifications" checked>
+                                    Send Email Notifications
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="enableSmsNotifications">
+                                    Send SMS Notifications
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>Notification Schedule:</label>
+                                <select id="notificationSchedule" class="form-control">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="immediate">Immediate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Notify Parents When Attendance Below:</label>
+                                <input type="number" id="parentNotificationThreshold" class="form-control" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notification Center -->
+            <div class="notification-center" id="notificationCenter">
+                <div class="notification-header" id="toggleNotifications">
+                    <h3><i class="fas fa-bell"></i> Attendance Alerts</h3>
+                    <span class="notification-badge" id="notificationCount">3</span>
+                </div>
+                <div class="notification-list" id="notificationList">
+                    <div class="notification-item warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div class="notification-content">
+                            <strong>Low Attendance Alert</strong>
+                            <p>CS 101 has 65% attendance this week</p>
+                            <small>2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="notification-item info">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="notification-content">
+                            <strong>Attendance Submitted</strong>
+                            <p>MAT 202 attendance recorded successfully</p>
+                            <small>4 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="notification-item urgent">
+                        <i class="fas fa-clock"></i>
+                        <div class="notification-content">
+                            <strong>Late Submission</strong>
+                            <p>PHY 301 attendance pending submission</p>
+                            <small>1 day ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <strong id="toastTitle">Success</strong>
+            <p id="toastMessage">Operation completed successfully</p>
+        </div>
+    </div>
+
+    <!-- Modal for Details -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fas fa-info-circle"></i> Details</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======================
+        // APPLICATION DATA MODELS
+        // ======================
+        
+        // Sample Students Data
+        const sampleStudents = {
+            'cs101': [
+                { id: 'S001', name: 'John Doe', email: 'john@example.com', phone: '+1234567890' },
+                { id: 'S002', name: 'Jane Smith', email: 'jane@example.com', phone: '+1234567891' },
+                { id: 'S003', name: 'Bob Johnson', email: 'bob@example.com', phone: '+1234567892' },
+                { id: 'S004', name: 'Alice Brown', email: 'alice@example.com', phone: '+1234567893' },
+                { id: 'S005', name: 'Charlie Wilson', email: 'charlie@example.com', phone: '+1234567894' }
+            ],
+            'mat202': [
+                { id: 'M001', name: 'David Miller', email: 'david@example.com', phone: '+1234567895' },
+                { id: 'M002', name: 'Emma Davis', email: 'emma@example.com', phone: '+1234567896' },
+                { id: 'M003', name: 'Frank Garcia', email: 'frank@example.com', phone: '+1234567897' },
+                { id: 'M004', name: 'Grace Martinez', email: 'grace@example.com', phone: '+1234567898' }
+            ],
+            'phy301': [
+                { id: 'P001', name: 'Henry Taylor', email: 'henry@example.com', phone: '+1234567899' },
+                { id: 'P002', name: 'Ivy Anderson', email: 'ivy@example.com', phone: '+1234567800' },
+                { id: 'P003', name: 'Jack Thomas', email: 'jack@example.com', phone: '+1234567801' }
+            ]
+        };
+
+        // Attendance Records Data
+        let attendanceRecords = [
+            { 
+                id: '1', 
+                date: '2024-01-15', 
+                class: 'CS 101', 
+                classId: 'cs101',
+                session: 'Morning', 
+                total: 5, 
+                present: 4, 
+                absent: 1, 
+                late: 0, 
+                percentage: 80, 
+                faculty: 'Dr. Smith',
+                students: [
+                    { id: 'S001', name: 'John Doe', status: 'present', timeIn: '08:15', remarks: '' },
+                    { id: 'S002', name: 'Jane Smith', status: 'present', timeIn: '08:10', remarks: '' },
+                    { id: 'S003', name: 'Bob Johnson', status: 'absent', timeIn: '-', remarks: 'Sick' },
+                    { id: 'S004', name: 'Alice Brown', status: 'present', timeIn: '08:05', remarks: '' },
+                    { id: 'S005', name: 'Charlie Wilson', status: 'present', timeIn: '08:20', remarks: '' }
+                ]
+            },
+            { 
+                id: '2', 
+                date: '2024-01-15', 
+                class: 'MAT 202', 
+                classId: 'mat202',
+                session: 'Afternoon', 
+                total: 4, 
+                present: 3, 
+                absent: 0, 
+                late: 1, 
+                percentage: 75, 
+                faculty: 'Prof. Johnson',
+                students: [
+                    { id: 'M001', name: 'David Miller', status: 'present', timeIn: '13:05', remarks: '' },
+                    { id: 'M002', name: 'Emma Davis', status: 'late', timeIn: '13:25', remarks: 'Traffic' },
+                    { id: 'M003', name: 'Frank Garcia', status: 'present', timeIn: '13:10', remarks: '' },
+                    { id: 'M004', name: 'Grace Martinez', status: 'present', timeIn: '13:00', remarks: '' }
+                ]
+            }
+        ];
+
+        // Application State
+        const state = {
+            currentClass: '',
+            currentSession: '',
+            currentDate: '',
+            selectedStudents: new Set(),
+            attendanceData: [],
+            settings: {
+                defaultMethod: 'manual',
+                autoSaveInterval: 5,
+                lateThreshold: 15,
+                minAttendance: 75,
+                alertThreshold: 80,
+                maxAbsences: 10,
+                gracePeriod: 5,
+                calculationMethod: 'session',
+                enableApi: true,
+                enableEmailNotifications: true,
+                enableSmsNotifications: false,
+                notificationSchedule: 'daily',
+                parentNotificationThreshold: 70
+            },
+            notifications: [
+                { id: 1, type: 'warning', title: 'Low Attendance Alert', message: 'CS 101 has 65% attendance this week', time: '2 hours ago', read: false },
+                { id: 2, type: 'info', title: 'Attendance Submitted', message: 'MAT 202 attendance recorded successfully', time: '4 hours ago', read: false },
+                { id: 3, type: 'urgent', title: 'Late Submission', message: 'PHY 301 attendance pending submission', time: '1 day ago', read: false }
+            ],
+            analytics: {
+                present: 0,
+                absent: 0,
+                late: 0,
+                total: 0,
+                monthlyAttendance: 78.5
+            },
+            currentPage: 1,
+            pageSize: 10,
+            totalPages: 1
+        };
+
+        // Charts instances
+        let trendChart = null;
+        let distributionChart = null;
+        let comparisonChart = null;
+
+        // ======================
+        // INITIALIZATION
+        // ======================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadInitialData();
+            
+            // Add demo notifications on load
+            setTimeout(() => {
+                addNotification('System Ready', 'Attendance Management System is fully operational', 'info');
+            }, 1000);
+        });
+
+        function initializeApp() {
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceDatePicker').value = today;
+            document.getElementById('attendanceDate').value = today;
+            document.getElementById('startDate').value = today;
+            document.getElementById('endDate').value = today;
+            document.getElementById('bulkStartDate').value = today;
+            document.getElementById('bulkEndDate').value = today;
+            
+            // Set date limits
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                input.min = '2024-01-01';
+                input.max = '2024-12-31';
+            });
+            
+            // Initialize stats
+            updateDashboardStats();
+            updateNotificationCount();
+            
+            // Start auto-save
+            startAutoSave();
+            
+            // Load any existing data from localStorage
+            loadFromLocalStorage();
+        }
+
+        function setupEventListeners() {
+            // Tab Switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+
+            // Settings Tabs
+            document.querySelectorAll('.settings-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const settingsId = this.dataset.settings;
+                    document.querySelectorAll('.settings-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(settingsId + 'Settings').classList.add('active');
+                });
+            });
+
+            // Attendance Method Selector
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const method = this.dataset.method;
+                    switchAttendanceMethod(method);
+                });
+            });
+
+            // Load Class Button
+            document.getElementById('loadClassBtn').addEventListener('click', loadClassData);
+
+            // Save Attendance Button
+            document.getElementById('takeAttendanceBtn').addEventListener('click', saveAttendance);
+
+            // Bulk Actions
+            document.getElementById('markAllPresent').addEventListener('click', () => markAll('present'));
+            document.getElementById('markAllAbsent').addEventListener('click', () => markAll('absent'));
+            document.getElementById('clearAll').addEventListener('click', clearAllAttendance);
+
+            // Select All Checkbox
+            document.getElementById('selectAll').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('#attendanceTableBody input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    cb.checked = this.checked;
+                    const studentId = cb.closest('tr').dataset.studentId;
+                    if (this.checked) {
+                        state.selectedStudents.add(studentId);
+                    } else {
+                        state.selectedStudents.delete(studentId);
+                    }
+                });
+                updateSelectedCount();
+            });
+
+            // Quick Status Buttons
+            document.querySelectorAll('.status-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    applyStatusToSelected(this.dataset.status);
+                });
+            });
+
+            // Status Legend Click
+            document.querySelectorAll('.legend-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const status = this.dataset.status;
+                    filterTableByStatus(status);
+                });
+            });
+
+            // Search Functionality
+            document.getElementById('studentSearch').addEventListener('input', function() {
+                searchStudents(this.value);
+            });
+
+            // Filter Attendance Button
+            document.getElementById('filterAttendanceBtn').addEventListener('click', filterAttendanceRecords);
+
+            // Export Records Button
+            document.getElementById('exportRecordsBtn').addEventListener('click', exportToExcel);
+
+            // Generate Report Button
+            document.getElementById('generateReportBtn').addEventListener('click', generatePDFReport);
+
+            // Export Excel Button
+            document.getElementById('exportExcelBtn').addEventListener('click', exportAnalyticsToExcel);
+
+            // Refresh Analytics Button
+            document.getElementById('refreshAnalyticsBtn').addEventListener('click', refreshAnalytics);
+
+            // Generate Heatmap Button
+            document.getElementById('generateHeatmap').addEventListener('click', generateHeatmap);
+
+            // View Report Buttons
+            document.querySelectorAll('.view-report-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    viewReport(this.dataset.report);
+                });
+            });
+
+            // Bulk Operations
+            document.getElementById('uploadFileBtn').addEventListener('click', () => {
+                document.getElementById('bulkImportFile').click();
+            });
+
+            document.getElementById('bulkUpdateBtn').addEventListener('click', showBulkEditInterface);
+            document.getElementById('sendNotificationsBtn').addEventListener('click', sendBulkNotifications);
+            document.getElementById('bulkCorrectionBtn').addEventListener('click', showBulkCorrectionInterface);
+
+            // Bulk Edit Interface
+            document.getElementById('applyBulkUpdate').addEventListener('click', applyBulkUpdate);
+            document.getElementById('cancelBulkUpdate').addEventListener('click', hideBulkEditInterface);
+
+            // Save Settings Button
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+
+            // Generate API Key Button
+            document.getElementById('generateApiKey').addEventListener('click', generateApiKey);
+
+            // Template Download
+            document.getElementById('templateDownload').addEventListener('click', downloadTemplate);
+
+            // Attendance Range Slider
+            const attendanceRange = document.getElementById('attendanceRange');
+            const rangeValue = document.getElementById('rangeValue');
+            attendanceRange.addEventListener('input', function() {
+                rangeValue.textContent = this.value + '%';
+            });
+
+            // Close Scanner
+            document.getElementById('closeScanner').addEventListener('click', () => {
+                document.getElementById('qrScannerContainer').style.display = 'none';
+                document.querySelector('.method-btn[data-method="manual"]').click();
+            });
+
+            // Toggle Notifications
+            document.getElementById('toggleNotifications').addEventListener('click', toggleNotifications);
+
+            // Close Modal
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.getElementById('detailsModal').classList.remove('show');
+            });
+
+            // File Upload Area
+            document.getElementById('fileUploadArea').addEventListener('click', () => {
+                document.getElementById('bulkImportFile').click();
+            });
+
+            document.getElementById('bulkImportFile').addEventListener('change', handleFileUpload);
+
+            // Pagination
+            document.getElementById('prevPageBtn').addEventListener('click', goToPreviousPage);
+            document.getElementById('nextPageBtn').addEventListener('click', goToNextPage);
+            document.getElementById('pageSize').addEventListener('change', changePageSize);
+
+            // Card Click Events
+            setupCardClickEvents();
+
+            // Keyboard Shortcuts
+            setupKeyboardShortcuts();
+        }
+
+        function setupCardClickEvents() {
+            // Dashboard Cards
+            document.getElementById('presentCard').addEventListener('click', () => {
+                showToast(`Present today: ${state.analytics.present} students`, 'info');
+            });
+            
+            document.getElementById('absentCard').addEventListener('click', () => {
+                showToast(`Absent today: ${state.analytics.absent} students`, 'warning');
+            });
+            
+            document.getElementById('lateCard').addEventListener('click', () => {
+                showToast(`Late today: ${state.analytics.late} students`, 'warning');
+            });
+            
+            document.getElementById('analyticsCard').addEventListener('click', () => {
+                showToast(`Monthly attendance: ${state.analytics.monthlyAttendance}%`, 'info');
+            });
+
+            // Mini Cards
+            document.getElementById('qrCard').addEventListener('click', () => {
+                document.querySelector('.method-btn[data-method="qr"]').click();
+                showToast('QR Scanner activated', 'info');
+            });
+            
+            document.getElementById('bioCard').addEventListener('click', () => {
+                document.querySelector('.method-btn[data-method="biometric"]').click();
+                showToast('Biometric scanner activated', 'info');
+            });
+            
+            document.getElementById('warningCard').addEventListener('click', () => {
+                switchTab('attendanceReports');
+                showToast(`${document.getElementById('lowAttendanceClasses').textContent} classes have low attendance`, 'warning');
+            });
+
+            // Report Cards
+            document.getElementById('lowAttendanceReport').addEventListener('click', () => viewReport('lowAttendance'));
+            document.getElementById('perfectAttendanceReport').addEventListener('click', () => viewReport('perfectAttendance'));
+            document.getElementById('lateComersReport').addEventListener('click', () => viewReport('lateComers'));
+            document.getElementById('chronicAbsenteesReport').addEventListener('click', () => viewReport('chronicAbsentees'));
+
+            // Bulk Cards
+            document.getElementById('bulkImportCard').addEventListener('click', () => document.getElementById('bulkImportFile').click());
+            document.getElementById('bulkUpdateCard').addEventListener('click', showBulkEditInterface);
+            document.getElementById('notificationCard').addEventListener('click', sendBulkNotifications);
+            document.getElementById('correctionCard').addEventListener('click', showBulkCorrectionInterface);
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                // Ctrl+S to save
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    saveAttendance();
+                }
+                
+                // Ctrl+F to search
+                if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                    e.preventDefault();
+                    document.getElementById('studentSearch').focus();
+                }
+                
+                // Ctrl+1 through Ctrl+5 for tabs
+                if (e.ctrlKey || e.metaKey) {
+                    const key = parseInt(e.key);
+                    if (key >= 1 && key <= 5) {
+                        e.preventDefault();
+                        const tabs = document.querySelectorAll('.tab');
+                        if (tabs[key - 1]) {
+                            tabs[key - 1].click();
+                        }
+                    }
+                }
+                
+                // Escape to close modals
+                if (e.key === 'Escape') {
+                    document.getElementById('detailsModal').classList.remove('show');
+                    document.getElementById('notificationCenter').classList.remove('show');
+                }
+            });
+        }
+
+        function loadInitialData() {
+            // Load attendance records
+            loadAttendanceRecords();
+            
+            // Initialize charts
+            initializeCharts();
+            
+            // Load settings from localStorage
+            loadSettings();
+            
+            // Start periodic updates
+            startPeriodicUpdates();
+        }
+
+        // ======================
+        // CORE FUNCTIONS
+        // ======================
+
+        function switchTab(tabId) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Show active content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            // Hide/show quick status buttons
+            const quickButtons = document.querySelector('.quick-status-buttons');
+            if (tabId === 'takeAttendance') {
+                quickButtons.style.display = 'flex';
+            } else {
+                quickButtons.style.display = 'none';
+            }
+            
+            // Refresh data if needed
+            if (tabId === 'attendanceReports') {
+                refreshAnalytics();
+            }
+        }
+
+        function switchAttendanceMethod(method) {
+            const scanner = document.getElementById('qrScannerContainer');
+            
+            switch(method) {
+                case 'qr':
+                    scanner.style.display = 'block';
+                    simulateQRScanning();
+                    break;
+                case 'nfc':
+                    showToast('NFC Scanner activated. Tap NFC card to register attendance.', 'info');
+                    simulateNFCS();
+                    break;
+                case 'biometric':
+                    showToast('Biometric scanner activated. Place finger on scanner.', 'info');
+                    simulateBiometricScan();
+                    break;
+                default:
+                    scanner.style.display = 'none';
+                    showToast('Manual attendance mode', 'info');
+            }
+        }
+
+        function loadClassData() {
+            const classId = document.getElementById('classSelector').value;
+            const session = document.getElementById('sessionSelector').value;
+            const date = document.getElementById('attendanceDatePicker').value;
+            
+            if (!classId || !session || !date) {
+                showToast('Please select class, session, and date', 'warning');
+                return;
+            }
+            
+            state.currentClass = classId;
+            state.currentSession = session;
+            state.currentDate = date;
+            
+            // Update UI
+            document.getElementById('classInfo').textContent = `Class: ${getClassName(classId)}`;
+            
+            // Load students for this class
+            const students = sampleStudents[classId] || [];
+            document.getElementById('totalStudents').textContent = `Total Students: ${students.length}`;
+            
+            // Clear previous attendance data for this class/session/date
+            state.attendanceData = state.attendanceData.filter(record => 
+                !(record.classId === classId && 
+                  record.session === session && 
+                  record.date === date)
+            );
+            
+            // Render table
+            renderAttendanceTable(students);
+            
+            // Update live counts
+            updateLiveCounts();
+            
+            // Check if there's existing attendance data
+            checkExistingAttendance(classId, session, date);
+            
+            showToast(`Loaded ${students.length} students for ${getClassName(classId)}`, 'success');
+        }
+
+        function renderAttendanceTable(students) {
+            const tbody = document.getElementById('attendanceTableBody');
+            tbody.innerHTML = '';
+            
+            if (!students || students.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="no-data">
+                        <td colspan="8">
+                            <div class="empty-state">
+                                <i class="fas fa-users"></i>
+                                <h3>No Students Found</h3>
+                                <p>No students enrolled in this class</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            students.forEach((student, index) => {
+                // Check if we have existing attendance data for this student
+                const existingRecord = getExistingAttendance(student.id);
+                
+                const row = document.createElement('tr');
+                row.dataset.studentId = student.id;
+                row.dataset.studentName = student.name;
+                
+                row.innerHTML = `
+                    <td>
+                        <input type="checkbox" class="student-select">
+                    </td>
+                    <td>${student.id}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #3498db, #2c3e50); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                ${student.name.charAt(0)}
+                            </div>
+                            <div>
+                                <strong>${student.name}</strong><br>
+                                <small style="color: #7f8c8d;">${student.email}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="status-selector">
+                            <select class="status-dropdown form-control" data-student-id="${student.id}">
+                                <option value="present" ${existingRecord?.status === 'present' ? 'selected' : ''}>Present</option>
+                                <option value="absent" ${existingRecord?.status === 'absent' ? 'selected' : ''}>Absent</option>
+                                <option value="late" ${existingRecord?.status === 'late' ? 'selected' : ''}>Late</option>
+                                <option value="leave" ${existingRecord?.status === 'leave' ? 'selected' : ''}>On Leave</option>
+                                <option value="halfday" ${existingRecord?.status === 'halfday' ? 'selected' : ''}>Half Day</option>
+                            </select>
+                            <div class="status-badge ${existingRecord?.status || 'present'}">
+                                ${(existingRecord?.status || 'Present').charAt(0).toUpperCase() + (existingRecord?.status || 'Present').slice(1)}
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <input type="time" class="time-in form-control" value="${existingRecord?.timeIn || getDefaultTimeIn()}" data-student-id="${student.id}">
+                    </td>
+                    <td>
+                        <input type="time" class="time-out form-control" value="${existingRecord?.timeOut || ''}" data-student-id="${student.id}">
+                    </td>
+                    <td>
+                        <input type="text" class="remarks form-control" placeholder="Enter remarks..." value="${existingRecord?.remarks || ''}" data-student-id="${student.id}">
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="action-btn quick-present" data-student-id="${student.id}" title="Mark Present">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="action-btn quick-absent" data-student-id="${student.id}" title="Mark Absent">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="action-btn info-btn" data-student-id="${student.id}" title="Student Info">
+                                <i class="fas fa-info"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add event listeners to new elements
+            setupTableEventListeners();
+        }
+
+        function setupTableEventListeners() {
+            // Status dropdown changes
+            document.querySelectorAll('.status-dropdown').forEach(dropdown => {
+                dropdown.addEventListener('change', function() {
+                    const studentId = this.dataset.studentId;
+                    const status = this.value;
+                    updateStudentStatus(studentId, status);
+                });
+            });
+            
+            // Time input changes
+            document.querySelectorAll('.time-in, .time-out').forEach(input => {
+                input.addEventListener('change', function() {
+                    const studentId = this.dataset.studentId;
+                    saveAttendanceData();
+                });
+            });
+            
+            // Remarks input changes
+            document.querySelectorAll('.remarks').forEach(input => {
+                input.addEventListener('input', function() {
+                    const studentId = this.dataset.studentId;
+                    saveAttendanceData();
+                });
+            });
+            
+            // Quick action buttons
+            document.querySelectorAll('.quick-present').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const studentId = this.dataset.studentId;
+                    updateStudentStatus(studentId, 'present');
+                });
+            });
+            
+            document.querySelectorAll('.quick-absent').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const studentId = this.dataset.studentId;
+                    updateStudentStatus(studentId, 'absent');
+                });
+            });
+            
+            // Student info buttons
+            document.querySelectorAll('.info-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const studentId = this.dataset.studentId;
+                    showStudentInfo(studentId);
+                });
+            });
+            
+            // Student selection checkboxes
+            document.querySelectorAll('.student-select').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const row = this.closest('tr');
+                    const studentId = row.dataset.studentId;
+                    
+                    if (this.checked) {
+                        state.selectedStudents.add(studentId);
+                    } else {
+                        state.selectedStudents.delete(studentId);
+                        document.getElementById('selectAll').checked = false;
+                    }
+                    
+                    updateSelectedCount();
+                });
+            });
+        }
+
+        function updateStudentStatus(studentId, status) {
+            // Update the badge
+            const row = document.querySelector(`tr[data-student-id="${studentId}"]`);
+            if (row) {
+                const badge = row.querySelector('.status-badge');
+                const dropdown = row.querySelector('.status-dropdown');
+                
+                // Update classes
+                badge.className = `status-badge ${status}`;
+                badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+                
+                // Update dropdown value
+                dropdown.value = status;
+                
+                // Add animation
+                badge.classList.add('status-change');
+                setTimeout(() => {
+                    badge.classList.remove('status-change');
+                }, 500);
+                
+                // Update live counts
+                updateLiveCounts();
+                
+                // Auto-save
+                saveAttendanceData();
+            }
+        }
+
+        function updateLiveCounts() {
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            let present = 0, absent = 0, late = 0, leave = 0, halfday = 0;
+            
+            rows.forEach(row => {
+                const status = row.querySelector('.status-dropdown').value;
+                switch(status) {
+                    case 'present': present++; break;
+                    case 'absent': absent++; break;
+                    case 'late': late++; break;
+                    case 'leave': leave++; break;
+                    case 'halfday': halfday++; break;
+                }
+            });
+            
+            document.getElementById('presentCountLive').textContent = `Present: ${present}`;
+            document.getElementById('absentCountLive').textContent = `Absent: ${absent}`;
+            document.getElementById('lateCountLive').textContent = `Late: ${late}`;
+            
+            // Update dashboard
+            updateDashboardStats();
+        }
+
+        function saveAttendance() {
+            if (!state.currentClass || !state.currentSession || !state.currentDate) {
+                showToast('Please select class, session, and date first', 'warning');
+                return;
+            }
+            
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            if (rows.length === 0) {
+                showToast('No students to save', 'warning');
+                return;
+            }
+            
+            const attendanceRecord = {
+                id: generateId(),
+                date: state.currentDate,
+                class: getClassName(state.currentClass),
+                classId: state.currentClass,
+                session: state.currentSession,
+                total: rows.length,
+                present: 0,
+                absent: 0,
+                late: 0,
+                percentage: 0,
+                faculty: 'Current User', // In real app, get from auth
+                students: [],
+                timestamp: new Date().toISOString()
+            };
+            
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                const studentName = row.dataset.studentName;
+                const status = row.querySelector('.status-dropdown').value;
+                const timeIn = row.querySelector('.time-in').value;
+                const timeOut = row.querySelector('.time-out').value;
+                const remarks = row.querySelector('.remarks').value;
+                
+                // Update counts
+                switch(status) {
+                    case 'present': attendanceRecord.present++; break;
+                    case 'absent': attendanceRecord.absent++; break;
+                    case 'late': attendanceRecord.late++; break;
+                }
+                
+                attendanceRecord.students.push({
+                    id: studentId,
+                    name: studentName,
+                    status: status,
+                    timeIn: timeIn,
+                    timeOut: timeOut,
+                    remarks: remarks
+                });
+            });
+            
+            // Calculate percentage
+            attendanceRecord.percentage = Math.round((attendanceRecord.present / attendanceRecord.total) * 100);
+            
+            // Add to records
+            attendanceRecords.push(attendanceRecord);
+            
+            // Save to localStorage
+            saveToLocalStorage();
+            
+            // Update UI
+            showToast(`Attendance saved for ${getClassName(state.currentClass)}`, 'success');
+            
+            // Add notification
+            addNotification('Attendance Submitted', 
+                `${getClassName(state.currentClass)} attendance recorded (${attendanceRecord.percentage}%)`, 
+                'info');
+            
+            // Update analytics
+            updateDashboardStats();
+            
+            // Refresh records table if visible
+            if (document.getElementById('attendanceRecords').classList.contains('active')) {
+                loadAttendanceRecords();
+            }
+        }
+
+        function saveAttendanceData() {
+            // Save individual student data to state
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                const status = row.querySelector('.status-dropdown').value;
+                const timeIn = row.querySelector('.time-in').value;
+                const timeOut = row.querySelector('.time-out').value;
+                const remarks = row.querySelector('.remarks').value;
+                
+                // Update state
+                const existingIndex = state.attendanceData.findIndex(item => 
+                    item.studentId === studentId && 
+                    item.classId === state.currentClass &&
+                    item.session === state.currentSession &&
+                    item.date === state.currentDate
+                );
+                
+                const data = {
+                    studentId: studentId,
+                    classId: state.currentClass,
+                    session: state.currentSession,
+                    date: state.currentDate,
+                    status: status,
+                    timeIn: timeIn,
+                    timeOut: timeOut,
+                    remarks: remarks,
+                    updatedAt: new Date().toISOString()
+                };
+                
+                if (existingIndex >= 0) {
+                    state.attendanceData[existingIndex] = data;
+                } else {
+                    state.attendanceData.push(data);
+                }
+            });
+            
+            // Auto-save to localStorage
+            localStorage.setItem('attendanceDraft', JSON.stringify(state.attendanceData));
+        }
+
+        function markAll(status) {
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                updateStudentStatus(studentId, status);
+            });
+            
+            showToast(`Marked all students as ${status}`, 'info');
+        }
+
+        function clearAllAttendance() {
+            if (!confirm('Clear all attendance data for this class?')) return;
+            
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId;
+                updateStudentStatus(studentId, 'present'); // Default to present
+                row.querySelector('.time-in').value = getDefaultTimeIn();
+                row.querySelector('.time-out').value = '';
+                row.querySelector('.remarks').value = '';
+            });
+            
+            // Clear from state
+            state.attendanceData = state.attendanceData.filter(item => 
+                !(item.classId === state.currentClass && 
+                  item.session === state.currentSession &&
+                  item.date === state.currentDate)
+            );
+            
+            showToast('Cleared all attendance data', 'success');
+        }
+
+        function applyStatusToSelected(status) {
+            if (state.selectedStudents.size === 0) {
+                showToast('Please select students first', 'warning');
+                return;
+            }
+            
+            state.selectedStudents.forEach(studentId => {
+                updateStudentStatus(studentId, status);
+            });
+            
+            showToast(`Applied ${status} to ${state.selectedStudents.size} students`, 'success');
+        }
+
+        function filterTableByStatus(status) {
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            
+            rows.forEach(row => {
+                const rowStatus = row.querySelector('.status-dropdown').value;
+                if (status === 'all' || rowStatus === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            showToast(`Filtered by: ${status}`, 'info');
+        }
+
+        function searchStudents(query) {
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-student-id]');
+            query = query.toLowerCase().trim();
+            
+            if (!query) {
+                rows.forEach(row => row.style.display = '');
+                return;
+            }
+            
+            let found = 0;
+            rows.forEach(row => {
+                const studentId = row.dataset.studentId.toLowerCase();
+                const studentName = row.dataset.studentName.toLowerCase();
+                
+                if (studentId.includes(query) || studentName.includes(query)) {
+                    row.style.display = '';
+                    found++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            if (found === 0) {
+                showToast('No students found', 'warning');
+            }
+        }
+
+        // ======================
+        // RECORDS MANAGEMENT
+        // ======================
+
+        function loadAttendanceRecords() {
+            const tbody = document.getElementById('attendanceRecordsBody');
+            tbody.innerHTML = '';
+            
+            if (attendanceRecords.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10">
+                            <div class="empty-state" style="padding: 40px;">
+                                <i class="fas fa-history"></i>
+                                <h3>No Attendance Records</h3>
+                                <p>Take attendance to see records here</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Apply filters
+            let filteredRecords = [...attendanceRecords];
+            const dateFilter = document.getElementById('attendanceDate').value;
+            const classFilter = document.getElementById('classFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const attendanceRange = parseInt(document.getElementById('attendanceRange').value);
+            
+            if (dateFilter) {
+                filteredRecords = filteredRecords.filter(record => record.date === dateFilter);
+            }
+            
+            if (classFilter) {
+                filteredRecords = filteredRecords.filter(record => record.classId === classFilter);
+            }
+            
+            if (startDate && endDate) {
+                filteredRecords = filteredRecords.filter(record => 
+                    record.date >= startDate && record.date <= endDate
+                );
+            }
+            
+            if (attendanceRange > 0) {
+                filteredRecords = filteredRecords.filter(record => record.percentage >= attendanceRange);
+            }
+            
+            // Apply status filter
+            if (statusFilter) {
+                filteredRecords = filteredRecords.filter(record => {
+                    if (statusFilter === 'present') return record.percentage >= 90;
+                    if (statusFilter === 'absent') return record.percentage < 70;
+                    if (statusFilter === 'late') return record.late > 0;
+                    return true;
+                });
+            }
+            
+            // Apply checkboxes filters
+            const flags = Array.from(document.querySelectorAll('input[name="filterFlags"]:checked'))
+                .map(cb => cb.value);
+            
+            if (flags.includes('irregular')) {
+                filteredRecords = filteredRecords.filter(record => 
+                    record.present > 0 && record.absent > 0 && record.late > 0
+                );
+            }
+            
+            if (flags.includes('low')) {
+                filteredRecords = filteredRecords.filter(record => record.percentage < 70);
+            }
+            
+            if (flags.includes('perfect')) {
+                filteredRecords = filteredRecords.filter(record => record.percentage === 100);
+            }
+            
+            // Pagination
+            const pageSize = state.pageSize;
+            const totalItems = filteredRecords.length;
+            state.totalPages = Math.ceil(totalItems / pageSize);
+            const startIndex = (state.currentPage - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            const paginatedRecords = filteredRecords.slice(startIndex, endIndex);
+            
+            // Render records
+            paginatedRecords.forEach(record => {
+                const row = document.createElement('tr');
+                row.dataset.recordId = record.id;
+                
+                const percentageClass = record.percentage >= 90 ? 'present' : 
+                                      record.percentage >= 70 ? 'late' : 'absent';
+                
+                row.innerHTML = `
+                    <td>${formatDate(record.date)}</td>
+                    <td>
+                        <strong>${record.class}</strong><br>
+                        <small style="color: #7f8c8d;">${record.classId}</small>
+                    </td>
+                    <td>${record.session}</td>
+                    <td>${record.total}</td>
+                    <td><span class="status-badge present">${record.present}</span></td>
+                    <td><span class="status-badge absent">${record.absent}</span></td>
+                    <td><span class="status-badge late">${record.late}</span></td>
+                    <td>
+                        <div class="progress-bar" style="width: 100px; margin: 0 auto;">
+                            <div class="progress-fill" style="width: ${record.percentage}%"></div>
+                        </div>
+                        <div style="text-align: center; margin-top: 5px;">
+                            <strong>${record.percentage}%</strong>
+                        </div>
+                    </td>
+                    <td>${record.faculty}</td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="action-btn view-record" data-record-id="${record.id}" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn edit-record" data-record-id="${record.id}" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-record" data-record-id="${record.id}" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Update pagination controls
+            updatePaginationControls(totalItems);
+            
+            // Add event listeners
+            setupRecordsEventListeners();
+        }
+
+        function setupRecordsEventListeners() {
+            // View record
+            document.querySelectorAll('.view-record').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recordId = this.dataset.recordId;
+                    viewAttendanceRecord(recordId);
+                });
+            });
+            
+            // Edit record
+            document.querySelectorAll('.edit-record').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recordId = this.dataset.recordId;
+                    editAttendanceRecord(recordId);
+                });
+            });
+            
+            // Delete record
+            document.querySelectorAll('.delete-record').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recordId = this.dataset.recordId;
+                    deleteAttendanceRecord(recordId);
+                });
+            });
+        }
+
+        function viewAttendanceRecord(recordId) {
+            const record = attendanceRecords.find(r => r.id === recordId);
+            if (!record) return;
+            
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <h4>${record.class} - ${formatDate(record.date)}</h4>
+                    <p>Session: ${record.session} | Faculty: ${record.faculty}</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <strong>Total Students</strong><br>
+                        <span style="font-size: 24px; font-weight: bold;">${record.total}</span>
+                    </div>
+                    <div style="background: #e8f5e8; padding: 15px; border-radius: 8px;">
+                        <strong>Present</strong><br>
+                        <span style="font-size: 24px; font-weight: bold; color: #27ae60;">${record.present}</span>
+                    </div>
+                    <div style="background: #fee; padding: 15px; border-radius: 8px;">
+                        <strong>Absent</strong><br>
+                        <span style="font-size: 24px; font-weight: bold; color: #e74c3c;">${record.absent}</span>
+                    </div>
+                    <div style="background: #fef9e7; padding: 15px; border-radius: 8px;">
+                        <strong>Late</strong><br>
+                        <span style="font-size: 24px; font-weight: bold; color: #f39c12;">${record.late}</span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong>Attendance Percentage:</strong>
+                    <div class="progress-bar" style="width: 100%; height: 20px; margin: 10px 0;">
+                        <div class="progress-fill" style="width: ${record.percentage}%"></div>
+                    </div>
+                    <div style="text-align: center; font-size: 24px; font-weight: bold;">
+                        ${record.percentage}%
+                    </div>
+                </div>
+                
+                <h5>Student Details:</h5>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa;">
+                                <th style="padding: 10px; text-align: left;">Student</th>
+                                <th style="padding: 10px; text-align: left;">Status</th>
+                                <th style="padding: 10px; text-align: left;">Time In</th>
+                                <th style="padding: 10px; text-align: left;">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            record.students.forEach(student => {
+                html += `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 10px;">
+                            <strong>${student.name}</strong><br>
+                            <small>${student.id}</small>
+                        </td>
+                        <td style="padding: 10px;">
+                            <span class="status-badge ${student.status}">${student.status}</span>
+                        </td>
+                        <td style="padding: 10px;">${student.timeIn}</td>
+                        <td style="padding: 10px;">${student.remarks || '-'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').innerHTML = `<i class="fas fa-eye"></i> Attendance Details`;
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('detailsModal').classList.add('show');
+        }
+
+        function editAttendanceRecord(recordId) {
+            const record = attendanceRecords.find(r => r.id === recordId);
+            if (!record) return;
+            
+            // Switch to take attendance tab
+            switchTab('takeAttendance');
+            
+            // Set the form values
+            document.getElementById('classSelector').value = record.classId;
+            document.getElementById('sessionSelector').value = record.session;
+            document.getElementById('attendanceDatePicker').value = record.date;
+            
+            // Load the class
+            setTimeout(() => {
+                loadClassData();
+                
+                // Apply the saved attendance data
+                setTimeout(() => {
+                    record.students.forEach(student => {
+                        const row = document.querySelector(`tr[data-student-id="${student.id}"]`);
+                        if (row) {
+                            row.querySelector('.status-dropdown').value = student.status;
+                            row.querySelector('.time-in').value = student.timeIn;
+                            row.querySelector('.time-out').value = student.timeOut || '';
+                            row.querySelector('.remarks').value = student.remarks || '';
+                            
+                            // Update badge
+                            updateStudentStatus(student.id, student.status);
+                        }
+                    });
+                    
+                    showToast('Loaded saved attendance for editing', 'info');
+                }, 500);
+            }, 100);
+        }
+
+        function deleteAttendanceRecord(recordId) {
+            if (!confirm('Are you sure you want to delete this attendance record?')) return;
+            
+            const index = attendanceRecords.findIndex(r => r.id === recordId);
+            if (index >= 0) {
+                attendanceRecords.splice(index, 1);
+                saveToLocalStorage();
+                loadAttendanceRecords();
+                showToast('Attendance record deleted', 'success');
+                updateDashboardStats();
+            }
+        }
+
+        function filterAttendanceRecords() {
+            state.currentPage = 1;
+            loadAttendanceRecords();
+            showToast('Applied filters', 'info');
+        }
+
+        function exportToExcel() {
+            // In a real app, this would generate an Excel file
+            // For demo, we'll show a toast
+            showToast('Exporting attendance records to Excel...', 'info');
+            
+            // Simulate export
+            setTimeout(() => {
+                showToast('Attendance records exported successfully!', 'success');
+                
+                // In a real implementation, you would use a library like SheetJS
+                // Here's a basic example of what the export might look like:
+                /*
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(attendanceRecords.map(r => ({
+                    Date: r.date,
+                    Class: r.class,
+                    Session: r.session,
+                    Total: r.total,
+                    Present: r.present,
+                    Absent: r.absent,
+                    Late: r.late,
+                    Percentage: r.percentage + '%',
+                    Faculty: r.faculty
+                })));
+                XLSX.utils.book_append_sheet(wb, ws, "Attendance");
+                XLSX.writeFile(wb, `attendance_records_${new Date().toISOString().split('T')[0]}.xlsx`);
+                */
+            }, 1000);
+        }
+
+        // ======================
+        // ANALYTICS & REPORTS
+        // ======================
+
+        function initializeCharts() {
+            // Initialize trend chart
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            trendChart = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 30}, (_, i) => `Day ${i+1}`),
+                    datasets: [
+                        {
+                            label: 'Present',
+                            data: generateSampleData(30, 70, 90),
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Absent',
+                            data: generateSampleData(30, 5, 15),
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Late',
+                            data: generateSampleData(30, 3, 10),
+                            borderColor: '#f39c12',
+                            backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Students'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Initialize distribution chart
+            const distCtx = document.getElementById('distributionChart').getContext('2d');
+            distributionChart = new Chart(distCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Present', 'Absent', 'Late', 'On Leave', 'Half Day'],
+                    datasets: [{
+                        data: [75, 10, 8, 5, 2],
+                        backgroundColor: [
+                            '#2ecc71',
+                            '#e74c3c',
+                            '#f39c12',
+                            '#3498db',
+                            '#9b59b6'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+
+            // Initialize comparison chart
+            const compCtx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChart = new Chart(compCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        {
+                            label: 'Present',
+                            data: [85, 82, 88, 79, 86, 90],
+                            backgroundColor: '#2ecc71',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Absent',
+                            data: [10, 12, 8, 15, 9, 6],
+                            backgroundColor: '#e74c3c',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Late',
+                            data: [5, 6, 4, 6, 5, 4],
+                            backgroundColor: '#f39c12',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function refreshAnalytics() {
+            // Update chart data with real data
+            if (trendChart) {
+                // This would normally fetch from server
+                trendChart.data.datasets[0].data = generateSampleData(30, 70, 90);
+                trendChart.update();
+            }
+            
+            updateReportCards();
+            showToast('Analytics refreshed', 'success');
+        }
+
+        function generateHeatmap() {
+            const heatmapContainer = document.getElementById('attendanceHeatmap');
+            heatmapContainer.innerHTML = '';
+            
+            // Create heatmap grid
+            const grid = document.createElement('div');
+            grid.className = 'heatmap-grid';
+            
+            // Generate 7x5 grid (35 days)
+            for (let i = 0; i < 35; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'heatmap-cell';
+                
+                // Random attendance for demo
+                const attendance = Math.floor(Math.random() * 100);
+                let color;
+                let text = attendance + '%';
+                
+                if (attendance >= 90) {
+                    color = '#2ecc71';
+                } else if (attendance >= 70) {
+                    color = '#f39c12';
+                } else if (attendance >= 50) {
+                    color = '#e67e22';
+                } else {
+                    color = '#e74c3c';
+                    text = '⚠️';
+                }
+                
+                cell.style.backgroundColor = color;
+                cell.title = `Day ${i+1}: ${attendance}% attendance`;
+                cell.textContent = text;
+                
+                // Add click event
+                cell.addEventListener('click', () => {
+                    showToast(`Day ${i+1}: ${attendance}% attendance`, 'info');
+                });
+                
+                grid.appendChild(cell);
+            }
+            
+            heatmapContainer.appendChild(grid);
+            showToast('Heatmap generated', 'success');
+        }
+
+        function updateReportCards() {
+            // Update with real data
+            const lowAttendance = Math.floor(Math.random() * 10);
+            const perfectAttendance = Math.floor(Math.random() * 5);
+            const lateComers = Math.floor(Math.random() * 8);
+            const chronicAbsentees = Math.floor(Math.random() * 6);
+            
+            document.getElementById('lowAttendanceCount').textContent = lowAttendance;
+            document.getElementById('perfectAttendanceCount').textContent = perfectAttendance;
+            document.getElementById('lateComersCount').textContent = lateComers;
+            document.getElementById('chronicAbsenteesCount').textContent = chronicAbsentees;
+        }
+
+        function viewReport(reportType) {
+            let title = '';
+            let content = '';
+            
+            switch(reportType) {
+                case 'lowAttendance':
+                    title = 'Low Attendance Report';
+                    content = `
+                        <div style="max-height: 400px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8f9fa;">
+                                        <th style="padding: 10px;">Class</th>
+                                        <th style="padding: 10px;">Student</th>
+                                        <th style="padding: 10px;">Attendance %</th>
+                                        <th style="padding: 10px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 10px;">CS 101</td>
+                                        <td style="padding: 10px;">John Doe</td>
+                                        <td style="padding: 10px;">68%</td>
+                                        <td style="padding: 10px;"><span class="status-badge absent">Warning</span></td>
+                                    </tr>
+                                    <!-- More rows would go here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'perfectAttendance':
+                    title = 'Perfect Attendance Report';
+                    content = '<p>Students with 100% attendance this month...</p>';
+                    break;
+                    
+                case 'lateComers':
+                    title = 'Frequent Late Comers';
+                    content = '<p>Students frequently arriving late...</p>';
+                    break;
+                    
+                case 'chronicAbsentees':
+                    title = 'Chronic Absentees Report';
+                    content = '<p>Students with high absence rates...</p>';
+                    break;
+            }
+            
+            document.getElementById('modalTitle').innerHTML = `<i class="fas fa-chart-bar"></i> ${title}`;
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('detailsModal').classList.add('show');
+        }
+
+        function generatePDFReport() {
+            showToast('Generating PDF report...', 'info');
+            
+            // Simulate PDF generation
+            setTimeout(() => {
+                showToast('PDF report generated successfully!', 'success');
+                
+                // In a real implementation, you would use a library like jsPDF
+                /*
+                const doc = new jsPDF();
+                doc.text('Attendance Report', 20, 20);
+                // Add more content...
+                doc.save('attendance_report.pdf');
+                */
+            }, 1500);
+        }
+
+        function exportAnalyticsToExcel() {
+            showToast('Exporting analytics to Excel...', 'info');
+            
+            setTimeout(() => {
+                showToast('Analytics exported successfully!', 'success');
+            }, 1000);
+        }
+
+        // ======================
+        // BULK OPERATIONS
+        // ======================
+
+        function showBulkEditInterface() {
+            document.getElementById('bulkEditInterface').style.display = 'block';
+            document.getElementById('bulkUpdateCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideBulkEditInterface() {
+            document.getElementById('bulkEditInterface').style.display = 'none';
+        }
+
+        function applyBulkUpdate() {
+            const startDate = document.getElementById('bulkStartDate').value;
+            const endDate = document.getElementById('bulkEndDate').value;
+            const status = document.getElementById('bulkStatusUpdate').value;
+            
+            if (!startDate || !endDate) {
+                showToast('Please select date range', 'warning');
+                return;
+            }
+            
+            if (!confirm(`Apply ${status} status to all selected classes from ${startDate} to ${endDate}?`)) {
+                return;
+            }
+            
+            // Get selected classes
+            const selectedClasses = Array.from(document.querySelectorAll('#bulkClassesChecklist input:checked'))
+                .map(cb => cb.value);
+            
+            if (selectedClasses.length === 0) {
+                showToast('Please select at least one class', 'warning');
+                return;
+            }
+            
+            // Simulate bulk update
+            showToast(`Updating ${selectedClasses.length} classes...`, 'info');
+            
+            setTimeout(() => {
+                showToast(`Bulk update completed successfully!`, 'success');
+                hideBulkEditInterface();
+                
+                // Refresh data
+                refreshAnalytics();
+                loadAttendanceRecords();
+            }, 2000);
+        }
+
+        function sendBulkNotifications() {
+            if (!confirm('Send notifications to all absentees today?')) return;
+            
+            showToast('Sending notifications...', 'info');
+            
+            setTimeout(() => {
+                const count = state.analytics.absent;
+                showToast(`Notifications sent to ${count} absentees`, 'success');
+                
+                // Add notification
+                addNotification('Notifications Sent', 
+                    `Sent notifications to ${count} absent students`, 
+                    'info');
+            }, 1500);
+        }
+
+        function showBulkCorrectionInterface() {
+            showToast('Opening bulk correction interface...', 'info');
+            
+            // In a real app, this would show a modal with correction options
+            setTimeout(() => {
+                document.getElementById('bulkEditInterface').style.display = 'block';
+                document.getElementById('bulkStatusUpdate').value = 'present';
+                showToast('Select records to correct', 'info');
+            }, 500);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const fileName = file.name;
+            const fileSize = (file.size / 1024).toFixed(2);
+            
+            showToast(`Processing ${fileName} (${fileSize}KB)...`, 'info');
+            
+            // Simulate file processing
+            setTimeout(() => {
+                if (fileName.endsWith('.csv') || fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                    showToast(`Successfully imported ${fileName}`, 'success');
+                    
+                    // Add notification
+                    addNotification('File Imported', 
+                        `${fileName} imported successfully`, 
+                        'info');
+                        
+                    // Refresh data
+                    refreshAnalytics();
+                } else {
+                    showToast('Unsupported file format', 'error');
+                }
+                
+                // Reset file input
+                event.target.value = '';
+            }, 2000);
+        }
+
+        function downloadTemplate() {
+            showToast('Downloading template file...', 'info');
+            
+            // In a real app, this would generate and download a CSV template
+            setTimeout(() => {
+                showToast('Template downloaded successfully!', 'success');
+                
+                // Create a dummy download
+                const link = document.createElement('a');
+                link.href = 'data:text/csv;charset=utf-8,Student ID,Student Name,Status,Time In,Remarks';
+                link.download = 'attendance_template.csv';
+                link.click();
+            }, 1000);
+        }
+
+        // ======================
+        // SETTINGS
+        // ======================
+
+        function loadSettings() {
+            // Load from localStorage
+            const savedSettings = localStorage.getItem('attendanceSettings');
+            if (savedSettings) {
+                try {
+                    const settings = JSON.parse(savedSettings);
+                    state.settings = { ...state.settings, ...settings };
+                    applySettingsToUI();
+                } catch (e) {
+                    console.error('Error loading settings:', e);
+                }
+            }
+        }
+
+        function applySettingsToUI() {
+            // Apply settings to form inputs
+            document.getElementById('defaultAttendanceMethod').value = state.settings.defaultMethod;
+            document.getElementById('autosaveInterval').value = state.settings.autoSaveInterval;
+            document.getElementById('lateThreshold').value = state.settings.lateThreshold;
+            document.getElementById('minAttendanceRequired').value = state.settings.minAttendance;
+            document.getElementById('alertThreshold').value = state.settings.alertThreshold;
+            document.getElementById('maxAbsences').value = state.settings.maxAbsences;
+            document.getElementById('gracePeriod').value = state.settings.gracePeriod;
+            document.getElementById('calculationMethod').value = state.settings.calculationMethod;
+            document.getElementById('enableApi').checked = state.settings.enableApi;
+            document.getElementById('enableEmailNotifications').checked = state.settings.enableEmailNotifications;
+            document.getElementById('enableSmsNotifications').checked = state.settings.enableSmsNotifications;
+            document.getElementById('notificationSchedule').value = state.settings.notificationSchedule;
+            document.getElementById('parentNotificationThreshold').value = state.settings.parentNotificationThreshold;
+        }
+
+        function saveSettings() {
+            // Get values from form
+            state.settings.defaultMethod = document.getElementById('defaultAttendanceMethod').value;
+            state.settings.autoSaveInterval = parseInt(document.getElementById('autosaveInterval').value);
+            state.settings.lateThreshold = parseInt(document.getElementById('lateThreshold').value);
+            state.settings.minAttendance = parseInt(document.getElementById('minAttendanceRequired').value);
+            state.settings.alertThreshold = parseInt(document.getElementById('alertThreshold').value);
+            state.settings.maxAbsences = parseInt(document.getElementById('maxAbsences').value);
+            state.settings.gracePeriod = parseInt(document.getElementById('gracePeriod').value);
+            state.settings.calculationMethod = document.getElementById('calculationMethod').value;
+            state.settings.enableApi = document.getElementById('enableApi').checked;
+            state.settings.enableEmailNotifications = document.getElementById('enableEmailNotifications').checked;
+            state.settings.enableSmsNotifications = document.getElementById('enableSmsNotifications').checked;
+            state.settings.notificationSchedule = document.getElementById('notificationSchedule').value;
+            state.settings.parentNotificationThreshold = parseInt(document.getElementById('parentNotificationThreshold').value);
+            
+            // Save to localStorage
+            localStorage.setItem('attendanceSettings', JSON.stringify(state.settings));
+            
+            // Apply settings
+            applySettings();
+            
+            showToast('Settings saved successfully', 'success');
+        }
+
+        function applySettings() {
+            // Apply auto-save interval
+            clearInterval(window.autoSaveInterval);
+            startAutoSave();
+            
+            // Apply notification settings
+            updateNotificationPreferences();
+        }
+
+        function generateApiKey() {
+            const newApiKey = 'sk_' + Math.random().toString(36).substr(2, 32);
+            document.getElementById('apiKey').value = newApiKey;
+            showToast('New API key generated', 'success');
+            
+            // In a real app, this would save to server
+            state.settings.apiKey = newApiKey;
+        }
+
+        // ======================
+        // NOTIFICATIONS
+        // ======================
+
+        function addNotification(title, message, type = 'info') {
+            const notification = {
+                id: Date.now(),
+                type: type,
+                title: title,
+                message: message,
+                time: 'Just now',
+                read: false
+            };
+            
+            state.notifications.unshift(notification);
+            updateNotificationCount();
+            
+            // Add to UI
+            const notificationList = document.getElementById('notificationList');
+            const notificationItem = document.createElement('div');
+            notificationItem.className = `notification-item ${type}`;
+            notificationItem.innerHTML = `
+                <i class="fas fa-${getNotificationIcon(type)}"></i>
+                <div class="notification-content">
+                    <strong>${title}</strong>
+                    <p>${message}</p>
+                    <small>${notification.time}</small>
+                </div>
+            `;
+            
+            notificationList.insertBefore(notificationItem, notificationList.firstChild);
+            
+            // Show toast for important notifications
+            if (type === 'urgent' || type === 'warning') {
+                showToast(`${title}: ${message}`, type);
+            }
+        }
+
+        function getNotificationIcon(type) {
+            switch(type) {
+                case 'warning': return 'exclamation-triangle';
+                case 'urgent': return 'exclamation-circle';
+                case 'info': return 'info-circle';
+                default: return 'bell';
+            }
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = state.notifications.filter(n => !n.read).length;
+            document.getElementById('notificationCount').textContent = unreadCount;
+            
+            // Update favicon badge (if supported)
+            updateFaviconBadge(unreadCount);
+        }
+
+        function updateFaviconBadge(count) {
+            if (count > 0 && 'setAppBadge' in navigator) {
+                navigator.setAppBadge(count).catch(console.error);
+            }
+        }
+
+        function toggleNotifications() {
+            const notificationCenter = document.getElementById('notificationCenter');
+            notificationCenter.classList.toggle('show');
+            
+            // Mark as read when opened
+            if (notificationCenter.classList.contains('show')) {
+                state.notifications.forEach(n => n.read = true);
+                updateNotificationCount();
+            }
+        }
+
+        // ======================
+        // UTILITY FUNCTIONS
+        // ======================
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = toast.querySelector('.toast-icon i');
+            
+            // Set content
+            toastTitle.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+            toastMessage.textContent = message;
+            
+            // Set icon
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            toastIcon.className = `fas ${icons[type] || icons.info}`;
+            
+            // Set class
+            toast.className = `toast ${type}`;
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+            
+            // Play sound for important notifications
+            if (type === 'error' || type === 'urgent') {
+                playNotificationSound();
+            }
+        }
+
+        function playNotificationSound() {
+            // Create and play a notification sound
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function updateDashboardStats() {
+            // Calculate statistics from records
+            const today = new Date().toISOString().split('T')[0];
+            const todayRecords = attendanceRecords.filter(record => record.date === today);
+            
+            let present = 0, absent = 0, late = 0, total = 0;
+            
+            todayRecords.forEach(record => {
+                present += record.present;
+                absent += record.absent;
+                late += record.late;
+                total += record.total;
+            });
+            
+            // Update state
+            state.analytics = {
+                present: present,
+                absent: absent,
+                late: late,
+                total: total,
+                monthlyAttendance: calculateMonthlyAttendance()
+            };
+            
+            // Update UI
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+            document.getElementById('lateCount').textContent = late;
+            document.getElementById('monthlyAttendance').textContent = state.analytics.monthlyAttendance + '%';
+            
+            // Update progress bar
+            document.getElementById('attendanceProgress').style.width = state.analytics.monthlyAttendance + '%';
+            
+            // Update trends (simulated)
+            document.getElementById('presentTrendValue').textContent = '+5%';
+            document.getElementById('lateTrendValue').textContent = '-2%';
+            
+            // Update mini cards
+            document.getElementById('qrCheckins').textContent = Math.floor(Math.random() * 20);
+            document.getElementById('bioLogins').textContent = Math.floor(Math.random() * 15);
+            document.getElementById('mobileLogins').textContent = Math.floor(Math.random() * 25);
+            document.getElementById('lowAttendanceClasses').textContent = Math.floor(Math.random() * 5);
+        }
+
+        function calculateMonthlyAttendance() {
+            // Calculate average attendance for current month
+            const currentMonth = new Date().getMonth() + 1;
+            const monthRecords = attendanceRecords.filter(record => {
+                const recordMonth = parseInt(record.date.split('-')[1]);
+                return recordMonth === currentMonth;
+            });
+            
+            if (monthRecords.length === 0) return 0;
+            
+            const totalPercentage = monthRecords.reduce((sum, record) => sum + record.percentage, 0);
+            return Math.round(totalPercentage / monthRecords.length);
+        }
+
+        function updateSelectedCount() {
+            const count = state.selectedStudents.size;
+            const selectAll = document.getElementById('selectAll');
+            
+            // Update select all checkbox
+            const totalCheckboxes = document.querySelectorAll('#attendanceTableBody input[type="checkbox"]').length;
+            selectAll.checked = count === totalCheckboxes && totalCheckboxes > 0;
+            selectAll.indeterminate = count > 0 && count < totalCheckboxes;
+            
+            // Update quick buttons text if needed
+            if (count > 0) {
+                document.querySelectorAll('.status-btn').forEach(btn => {
+                    const originalText = btn.innerHTML;
+                    btn.dataset.originalText = originalText;
+                    btn.innerHTML = originalText.replace('>', `> (${count}) `);
+                });
+            } else {
+                document.querySelectorAll('.status-btn').forEach(btn => {
+                    if (btn.dataset.originalText) {
+                        btn.innerHTML = btn.dataset.originalText;
+                    }
+                });
+            }
+        }
+
+        function updatePaginationControls(totalItems) {
+            const pageInfo = document.getElementById('pageInfo');
+            const prevBtn = document.getElementById('prevPageBtn');
+            const nextBtn = document.getElementById('nextPageBtn');
+            
+            pageInfo.textContent = `Page ${state.currentPage} of ${state.totalPages} (${totalItems} records)`;
+            prevBtn.disabled = state.currentPage === 1;
+            nextBtn.disabled = state.currentPage === state.totalPages || state.totalPages === 0;
+        }
+
+        function goToPreviousPage() {
+            if (state.currentPage > 1) {
+                state.currentPage--;
+                loadAttendanceRecords();
+            }
+        }
+
+        function goToNextPage() {
+            if (state.currentPage < state.totalPages) {
+                state.currentPage++;
+                loadAttendanceRecords();
+            }
+        }
+
+        function changePageSize() {
+            state.pageSize = parseInt(document.getElementById('pageSize').value);
+            state.currentPage = 1;
+            loadAttendanceRecords();
+        }
+
+        function getExistingAttendance(studentId) {
+            return state.attendanceData.find(item => 
+                item.studentId === studentId && 
+                item.classId === state.currentClass &&
+                item.session === state.currentSession &&
+                item.date === state.currentDate
+            );
+        }
+
+        function checkExistingAttendance(classId, session, date) {
+            const existingRecords = attendanceRecords.filter(record => 
+                record.classId === classId && 
+                record.session === session && 
+                record.date === date
+            );
+            
+            if (existingRecords.length > 0) {
+                showToast('Found existing attendance data for this class/session/date', 'info');
+            }
+        }
+
+        function showStudentInfo(studentId) {
+            // Find student in all classes
+            let student = null;
+            let className = '';
+            
+            for (const [classId, students] of Object.entries(sampleStudents)) {
+                const found = students.find(s => s.id === studentId);
+                if (found) {
+                    student = found;
+                    className = getClassName(classId);
+                    break;
+                }
+            }
+            
+            if (!student) return;
+            
+            // Calculate student statistics
+            const studentRecords = attendanceRecords.flatMap(record => 
+                record.students.filter(s => s.id === studentId)
+            );
+            
+            const totalClasses = studentRecords.length;
+            const presentClasses = studentRecords.filter(s => s.status === 'present').length;
+            const attendanceRate = totalClasses > 0 ? Math.round((presentClasses / totalClasses) * 100) : 0;
+            
+            // Show modal
+            document.getElementById('modalTitle').innerHTML = `<i class="fas fa-user-graduate"></i> Student Information`;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #3498db, #2c3e50); color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600;">
+                            ${student.name.charAt(0)}
+                        </div>
+                        <div>
+                            <h3 style="margin: 0;">${student.name}</h3>
+                            <p style="margin: 0; color: #7f8c8d;">${student.id} | ${className}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
+                        <div>
+                            <strong>Email:</strong><br>
+                            ${student.email}
+                        </div>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            ${student.phone}
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <h4 style="margin-top: 0;">Attendance Statistics</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+                            <div>
+                                <div style="font-size: 24px; font-weight: bold;">${totalClasses}</div>
+                                <div style="font-size: 12px; color: #7f8c8d;">Total Classes</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: bold; color: #27ae60;">${presentClasses}</div>
+                                <div style="font-size: 12px; color: #7f8c8d;">Present</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 24px; font-weight: bold; color: ${attendanceRate >= 75 ? '#27ae60' : '#e74c3c'};">${attendanceRate}%</div>
+                                <div style="font-size: 12px; color: #7f8c8d;">Attendance Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${totalClasses > 0 ? `
+                        <h4>Recent Attendance</h4>
+                        <div style="max-height: 200px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8f9fa;">
+                                        <th style="padding: 8px;">Date</th>
+                                        <th style="padding: 8px;">Class</th>
+                                        <th style="padding: 8px;">Status</th>
+                                        <th style="padding: 8px;">Time In</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${studentRecords.slice(0, 10).map(record => `
+                                        <tr>
+                                            <td style="padding: 8px;">${record.date || 'N/A'}</td>
+                                            <td style="padding: 8px;">${record.class || className}</td>
+                                            <td style="padding: 8px;"><span class="status-badge ${record.status}">${record.status}</span></td>
+                                            <td style="padding: 8px;">${record.timeIn || '-'}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : '<p>No attendance records found for this student.</p>'}
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').classList.add('show');
+        }
+
+        function getClassName(classId) {
+            const classNames = {
+                'cs101': 'CS 101 - Introduction to Programming',
+                'mat202': 'MAT 202 - Advanced Mathematics',
+                'phy301': 'PHY 301 - Modern Physics',
+                'eng101': 'ENG 101 - English Literature',
+                'bio201': 'BIO 201 - Biology Fundamentals'
+            };
+            return classNames[classId] || classId;
+        }
+
+        function getDefaultTimeIn() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function generateId() {
+            return 'id_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function generateSampleData(count, min, max) {
+            return Array.from({length: count}, () => 
+                Math.floor(Math.random() * (max - min + 1)) + min
+            );
+        }
+
+        function simulateQRScanning() {
+            const scanLog = document.getElementById('scanLog');
+            
+            // Clear previous content
+            scanLog.innerHTML = '';
+            
+            // Simulate scanning
+            let scanCount = 0;
+            const scanInterval = setInterval(() => {
+                if (scanCount >= 5) {
+                    clearInterval(scanInterval);
+                    return;
+                }
+                
+                scanCount++;
+                const studentId = `S00${scanCount}`;
+                const studentName = ['John Doe', 'Jane Smith', 'Bob Johnson', 'Alice Brown', 'Charlie Wilson'][scanCount - 1];
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                const scanEntry = document.createElement('div');
+                scanEntry.className = 'scan-entry';
+                scanEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+                scanEntry.innerHTML = `
+                    <div>
+                        <strong>${studentName}</strong><br>
+                        <small>${studentId}</small>
+                    </div>
+                    <div>
+                        <span class="status-badge present" style="font-size: 12px;">Present</span><br>
+                        <small>${time}</small>
+                    </div>
+                `;
+                
+                scanLog.prepend(scanEntry);
+                
+                // Update student status in table
+                const studentRow = document.querySelector(`tr[data-student-id="${studentId}"]`);
+                if (studentRow) {
+                    updateStudentStatus(studentId, 'present');
+                    studentRow.querySelector('.time-in').value = time;
+                }
+                
+            }, 2000);
+            
+            // Clear interval when scanner is closed
+            document.getElementById('closeScanner').addEventListener('click', () => {
+                clearInterval(scanInterval);
+            });
+        }
+
+        function simulateBiometricScan() {
+            let scanCount = 0;
+            const biometricInterval = setInterval(() => {
+                if (scanCount >= 3) {
+                    clearInterval(biometricInterval);
+                    return;
+                }
+                
+                scanCount++;
+                const studentIds = ['S001', 'S002', 'S003', 'S004', 'S005'];
+                const randomStudentId = studentIds[Math.floor(Math.random() * studentIds.length)];
+                
+                // Update student status
+                updateStudentStatus(randomStudentId, 'present');
+                
+                // Show toast for each scan
+                if (scanCount === 1) {
+                    showToast('Biometric scan successful: Fingerprint recognized', 'success');
+                }
+                
+            }, 3000);
+            
+            // Clear interval when method changes
+            const methodBtns = document.querySelectorAll('.method-btn');
+            methodBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    clearInterval(biometricInterval);
+                });
+            });
+        }
+
+        function startAutoSave() {
+            // Clear any existing interval
+            clearInterval(window.autoSaveInterval);
+            
+            // Start new interval based on settings
+            const interval = state.settings.autoSaveInterval * 60 * 1000; // Convert minutes to milliseconds
+            window.autoSaveInterval = setInterval(() => {
+                if (state.currentClass && state.currentSession && state.currentDate) {
+                    saveAttendanceData();
+                    showToast('Auto-saved attendance data', 'info', false); // Silent notification
+                }
+            }, interval);
+        }
+
+        function startPeriodicUpdates() {
+            // Update dashboard every 30 seconds
+            setInterval(() => {
+                updateDashboardStats();
+            }, 30000);
+            
+            // Check for notifications every minute
+            setInterval(() => {
+                checkForNewNotifications();
+            }, 60000);
+        }
+
+        function checkForNewNotifications() {
+            // Simulate new notifications occasionally
+            if (Math.random() < 0.3) { // 30% chance
+                const notifications = [
+                    { type: 'warning', title: 'Attendance Reminder', message: 'Some classes have pending attendance for today' },
+                    { type: 'info', title: 'System Update', message: 'Attendance system will be updated tonight at 2 AM' },
+                    { type: 'urgent', title: 'Low Attendance Alert', message: 'CS 101 attendance dropped below 70% this week' }
+                ];
+                
+                const randomNotification = notifications[Math.floor(Math.random() * notifications.length)];
+                addNotification(randomNotification.title, randomNotification.message, randomNotification.type);
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+                localStorage.setItem('attendanceState', JSON.stringify({
+                    currentClass: state.currentClass,
+                    currentSession: state.currentSession,
+                    currentDate: state.currentDate,
+                    selectedStudents: Array.from(state.selectedStudents)
+                }));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+                showToast('Error saving data to browser storage', 'error');
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                // Load attendance records
+                const savedRecords = localStorage.getItem('attendanceRecords');
+                if (savedRecords) {
+                    attendanceRecords = JSON.parse(savedRecords);
+                }
+                
+                // Load state
+                const savedState = localStorage.getItem('attendanceState');
+                if (savedState) {
+                    const parsedState = JSON.parse(savedState);
+                    state.currentClass = parsedState.currentClass || '';
+                    state.currentSession = parsedState.session || '';
+                    state.currentDate = parsedState.currentDate || '';
+                    state.selectedStudents = new Set(parsedState.selectedStudents || []);
+                }
+                
+                // Load draft attendance data
+                const draftData = localStorage.getItem('attendanceDraft');
+                if (draftData) {
+                    state.attendanceData = JSON.parse(draftData);
+                }
+                
+            } catch (e) {
+                console.error('Error loading from localStorage:', e);
+            }
+        }
+
+        function updateNotificationPreferences() {
+            // Apply notification settings
+            if (!state.settings.enableEmailNotifications && !state.settings.enableSmsNotifications) {
+                console.log('All notifications disabled');
+            }
+        }
+
+        // ======================
+        // WINDOW EVENT LISTENERS
+        // ======================
+
+        // Auto-save before page unload
+        window.addEventListener('beforeunload', function(e) {
+            if (state.currentClass && state.currentSession && state.currentDate) {
+                saveAttendanceData();
+            }
+            
+            // If there's unsaved data, show confirmation
+            if (state.attendanceData.length > 0) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved attendance data. Are you sure you want to leave?';
+                return e.returnValue;
+            }
+        });
+
+        // Handle online/offline status
+        window.addEventListener('online', function() {
+            showToast('Back online. Syncing data...', 'success');
+            // In a real app, sync with server here
+        });
+
+        window.addEventListener('offline', function() {
+            showToast('You are offline. Working in offline mode.', 'warning');
+        });
+
+        // Service Worker for PWA (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(
+                    function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    },
+                    function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                    }
+                );
+            });
+        }
+
+        // Install as PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installBtn = document.createElement('button');
+            installBtn.className = 'primary-btn';
+            installBtn.innerHTML = '<i class="fas fa-download"></i> Install App';
+            installBtn.style.position = 'fixed';
+            installBtn.style.bottom = '80px';
+            installBtn.style.right = '30px';
+            installBtn.style.zIndex = '1000';
+            
+            installBtn.addEventListener('click', () => {
+                installBtn.style.display = 'none';
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('App installed successfully!', 'success');
+                    }
+                    deferredPrompt = null;
+                });
+            });
+            
+            document.body.appendChild(installBtn);
+        });
+
+        // Print functionality
+        function printAttendance() {
+            window.print();
+        }
+
+        // Add print button event listener
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtn = document.createElement('button');
+            printBtn.className = 'secondary-btn';
+            printBtn.innerHTML = '<i class="fas fa-print"></i> Print';
+            printBtn.style.position = 'fixed';
+            printBtn.style.bottom = '30px';
+            printBtn.style.left = '30px';
+            printBtn.style.zIndex = '1000';
+            printBtn.addEventListener('click', printAttendance);
+            document.body.appendChild(printBtn);
+        });
+
+        // ======================
+        // INITIALIZE DEMO DATA
+        // ======================
+
+        // Add some demo notifications
+        setTimeout(() => {
+            addNotification('Welcome to Attendance System', 'Start taking attendance by selecting a class and session', 'info');
+        }, 2000);
+
+        // Simulate initial data loading
+        setTimeout(() => {
+            document.getElementById('presentCount').textContent = '24';
+            document.getElementById('absentCount').textContent = '3';
+            document.getElementById('lateCount').textContent = '2';
+            document.getElementById('monthlyAttendance').textContent = '87%';
+            document.getElementById('attendanceProgress').style.width = '87%';
+        }, 1000);
+
+        // Show initial instructions
+        setTimeout(() => {
+            const instructions = `
+                <div style="background: linear-gradient(135deg, #3498db, #2c3e50); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="margin-top: 0; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-info-circle"></i> Quick Start Guide
+                    </h4>
+                    <ol style="margin: 0; padding-left: 20px;">
+                        <li>Select a class, session, and date</li>
+                        <li>Click "Load Class" to load students</li>
+                        <li>Mark attendance using dropdowns or quick buttons</li>
+                        <li>Click "Save Attendance" when done</li>
+                    </ol>
+                </div>
+            `;
+            
+            const takeAttendanceTab = document.getElementById('takeAttendance');
+            if (takeAttendanceTab) {
+                const existingContent = takeAttendanceTab.querySelector('.section-title');
+                if (existingContent) {
+                    existingContent.insertAdjacentHTML('afterend', instructions);
+                }
+            }
+        }, 1500);
+    </script>
+</body>
+</html>

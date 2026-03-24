@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Test Results</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <link rel="stylesheet" href="/css/Test Result.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="Studentdues.html"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus-Hosted Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li class="active"><a href="#"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="Book Search.html"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="Soft Skills.html"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="Technical Stuff.html"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Test Results - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Login Redirect Message (shown if user not logged in) -->
+            <div class="login-redirect" id="loginRedirect" style="display: none;">
+                <h2>Please Login First</h2>
+                <p>You need to login to access your test results. Please go to the login page to continue.</p>
+                <button class="login-btn" id="goToLogin">Go to Login Page</button>
+            </div>
+
+            <!-- Dashboard Section (shown if user is logged in) -->
+            <div id="dashboardContent">
+                <div class="dashboard-section">
+                    <div class="dashboard-header">
+                        <h2 class="dashboard-title">Academic Performance Dashboard</h2>
+                        <div class="semester-selector">
+                            <label for="semesterSelect">Select Semester:</label>
+                            <select id="semesterSelect">
+                                <option value="all">All Semesters</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-value" id="overallPercentage">85.2%</div>
+                            <div class="stat-label">Overall Percentage</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="currentCGPA">8.52</div>
+                            <div class="stat-label">Current CGPA</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalCredits">142</div>
+                            <div class="stat-label">Total Credits</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="rank">15</div>
+                            <div class="stat-label">Class Rank</div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-chart">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Results Section -->
+                <div class="results-section">
+                    <div class="results-header">
+                        <h2 class="results-title">Detailed Test Results</h2>
+                        <div class="filter-options">
+                            <label for="subjectFilter">Subject:</label>
+                            <select id="subjectFilter">
+                                <option value="all">All Subjects</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="programming">Programming</option>
+                                <option value="database">Database Systems</option>
+                                <option value="networks">Computer Networks</option>
+                            </select>
+                            <label for="examTypeFilter">Exam Type:</label>
+                            <select id="examTypeFilter">
+                                <option value="all">All Exams</option>
+                                <option value="midterm">Midterm</option>
+                                <option value="final">Final</option>
+                                <option value="quiz">Quiz</option>
+                                <option value="assignment">Assignment</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Exam Type</th>
+                                <th>Date</th>
+                                <th>Marks Obtained</th>
+                                <th>Total Marks</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Results will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="performance-indicators">
+                        <div class="indicator">
+                            <div class="indicator-color indicator-excellent"></div>
+                            <span>Excellent (90-100%)</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-color indicator-good"></div>
+                            <span>Good (75-89%)</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-color indicator-average"></div>
+                            <span>Average (60-74%)</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-color indicator-poor"></div>
+                            <span>Poor (50-59%)</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-color indicator-fail"></div>
+                            <span>Fail (Below 50%)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn print-btn" id="printResults">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                        <button class="action-btn download-btn" id="downloadResults">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detailed Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalExamTitle">Midterm Examination - Mathematics</h2>
+                <p class="modal-subtitle" id="modalExamDate">Conducted on: October 15, 2023</p>
+            </div>
+            
+            <div class="summary-card">
+                <h3 class="summary-title">Performance Summary</h3>
+                <div class="summary-details">
+                    <div class="summary-item">
+                        <div class="summary-value" id="modalMarksObtained">85</div>
+                        <div class="summary-label">Marks Obtained</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="modalTotalMarks">100</div>
+                        <div class="summary-label">Total Marks</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="modalPercentage">85%</div>
+                        <div class="summary-label">Percentage</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="modalGrade">A</div>
+                        <div class="summary-label">Grade</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detailed-results">
+                <h3>Detailed Marks Breakdown</h3>
+                <table class="detailed-table">
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Marks Obtained</th>
+                            <th>Total Marks</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detailedTableBody">
+                        <!-- Detailed results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn print-btn" id="printDetailedResult">
+                    <i class="fas fa-print"></i> Print This Result
+                </button>
+                <button class="action-btn close-modal-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample test results data
+        const testResults = [
+            {
+                id: 1,
+                subject: "Mathematics",
+                examType: "Midterm",
+                date: "2023-10-15",
+                marksObtained: 85,
+                totalMarks: 100,
+                percentage: 85,
+                grade: "A",
+                semester: 3,
+                details: [
+                    { section: "Algebra", marksObtained: 30, totalMarks: 35 },
+                    { section: "Calculus", marksObtained: 28, totalMarks: 35 },
+                    { section: "Statistics", marksObtained: 27, totalMarks: 30 }
+                ]
+            },
+            {
+                id: 2,
+                subject: "Physics",
+                examType: "Midterm",
+                date: "2023-10-18",
+                marksObtained: 78,
+                totalMarks: 100,
+                percentage: 78,
+                grade: "B",
+                semester: 3,
+                details: [
+                    { section: "Mechanics", marksObtained: 35, totalMarks: 45 },
+                    { section: "Thermodynamics", marksObtained: 25, totalMarks: 35 },
+                    { section: "Optics", marksObtained: 18, totalMarks: 20 }
+                ]
+            },
+            {
+                id: 3,
+                subject: "Chemistry",
+                examType: "Midterm",
+                date: "2023-10-20",
+                marksObtained: 82,
+                totalMarks: 100,
+                percentage: 82,
+                grade: "A",
+                semester: 3,
+                details: [
+                    { section: "Organic Chemistry", marksObtained: 28, totalMarks: 35 },
+                    { section: "Inorganic Chemistry", marksObtained: 27, totalMarks: 35 },
+                    { section: "Physical Chemistry", marksObtained: 27, totalMarks: 30 }
+                ]
+            },
+            {
+                id: 4,
+                subject: "Programming",
+                examType: "Final",
+                date: "2023-12-10",
+                marksObtained: 92,
+                totalMarks: 100,
+                percentage: 92,
+                grade: "A+",
+                semester: 3,
+                details: [
+                    { section: "Theory", marksObtained: 42, totalMarks: 45 },
+                    { section: "Practical", marksObtained: 50, totalMarks: 55 }
+                ]
+            },
+            {
+                id: 5,
+                subject: "Database Systems",
+                examType: "Final",
+                date: "2023-12-12",
+                marksObtained: 88,
+                totalMarks: 100,
+                percentage: 88,
+                grade: "A",
+                semester: 3,
+                details: [
+                    { section: "Theory", marksObtained: 40, totalMarks: 45 },
+                    { section: "Practical", marksObtained: 48, totalMarks: 55 }
+                ]
+            },
+            {
+                id: 6,
+                subject: "Computer Networks",
+                examType: "Final",
+                date: "2023-12-15",
+                marksObtained: 76,
+                totalMarks: 100,
+                percentage: 76,
+                grade: "B",
+                semester: 3,
+                details: [
+                    { section: "Theory", marksObtained: 35, totalMarks: 45 },
+                    { section: "Practical", marksObtained: 41, totalMarks: 55 }
+                ]
+            },
+            {
+                id: 7,
+                subject: "Mathematics",
+                examType: "Quiz",
+                date: "2023-09-20",
+                marksObtained: 18,
+                totalMarks: 20,
+                percentage: 90,
+                grade: "A+",
+                semester: 3,
+                details: [
+                    { section: "Linear Algebra", marksObtained: 18, totalMarks: 20 }
+                ]
+            },
+            {
+                id: 8,
+                subject: "Physics",
+                examType: "Assignment",
+                date: "2023-11-05",
+                marksObtained: 45,
+                totalMarks: 50,
+                percentage: 90,
+                grade: "A+",
+                semester: 3,
+                details: [
+                    { section: "Electromagnetism", marksObtained: 45, totalMarks: 50 }
+                ]
+            }
+        ];
+
+        // Student academic data
+        const studentData = {
+            name: "Rahul Sharma",
+            enrollmentNo: "NIIST2023001",
+            program: "B.Tech Computer Science",
+            currentSemester: 3,
+            overallPercentage: 85.2,
+            currentCGPA: 8.52,
+            totalCredits: 142,
+            classRank: 15,
+            semesterPerformance: [
+                { semester: 1, percentage: 78.5, cgpa: 7.85 },
+                { semester: 2, percentage: 82.3, cgpa: 8.23 },
+                { semester: 3, percentage: 85.2, cgpa: 8.52 }
+            ]
+        };
+
+        // Enhanced JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get user data from localStorage (set during login)
+            const userType = localStorage.getItem('userType') || 'student';
+            const session = localStorage.getItem('session') || '2023-24';
+            const username = localStorage.getItem('username') || '';
+            const enrollmentNo = localStorage.getItem('enrollmentNo') || '';
+            const program = localStorage.getItem('program') || '';
+
+            // Check if user is logged in
+            if (!username) {
+                // User is not logged in, show redirect message
+                document.getElementById('loginRedirect').style.display = 'block';
+                document.getElementById('dashboardContent').style.display = 'none';
+                
+                // Redirect to login page when button is clicked
+                document.getElementById('goToLogin').addEventListener('click', function() {
+                    window.location.href = 'index.html';
+                });
+                
+                return; // Stop further execution
+            }
+
+            // User is logged in, proceed with normal functionality
+            document.getElementById('loginRedirect').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = enrollmentNo || username;
+            document.getElementById('sessionDisplay').textContent = session;
+            
+            // Set dashboard stats
+            document.getElementById('overallPercentage').textContent = studentData.overallPercentage + '%';
+            document.getElementById('currentCGPA').textContent = studentData.currentCGPA;
+            document.getElementById('totalCredits').textContent = studentData.totalCredits;
+            document.getElementById('rank').textContent = studentData.classRank;
+            
+            // Initialize performance chart
+            initializePerformanceChart();
+            
+            // Display test results
+            displayTestResults(testResults);
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due":"Studentdues.html",
+                        "Bus-Hosted Opt":"Bus-Hosted Opt.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Filter functionality
+            const semesterSelect = document.getElementById('semesterSelect');
+            const subjectFilter = document.getElementById('subjectFilter');
+            const examTypeFilter = document.getElementById('examTypeFilter');
+            
+            semesterSelect.addEventListener('change', applyFilters);
+            subjectFilter.addEventListener('change', applyFilters);
+            examTypeFilter.addEventListener('change', applyFilters);
+            
+            // Modal functionality
+            const resultModal = document.getElementById('resultModal');
+            const closeModal = document.getElementById('closeModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            closeModal.addEventListener('click', () => {
+                resultModal.style.display = 'none';
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                resultModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === resultModal) {
+                    resultModal.style.display = 'none';
+                }
+            });
+            
+            // Print and download functionality
+            document.getElementById('printResults').addEventListener('click', printResults);
+            document.getElementById('downloadResults').addEventListener('click', downloadResults);
+            document.getElementById('printDetailedResult').addEventListener('click', printDetailedResult);
+            
+            function initializePerformanceChart() {
+                const ctx = document.getElementById('performanceChart').getContext('2d');
+                
+                // Prepare data for the chart
+                const semesters = studentData.semesterPerformance.map(item => `Sem ${item.semester}`);
+                const percentages = studentData.semesterPerformance.map(item => item.percentage);
+                const cgpas = studentData.semesterPerformance.map(item => item.cgpa);
+                
+                // Create the chart
+                const performanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: semesters,
+                        datasets: [
+                            {
+                                label: 'Percentage',
+                                data: percentages,
+                                borderColor: '#1a2a6c',
+                                backgroundColor: 'rgba(26, 42, 108, 0.1)',
+                                tension: 0.3,
+                                fill: true
+                            },
+                            {
+                                label: 'CGPA',
+                                data: cgpas,
+                                borderColor: '#fdbb2d',
+                                backgroundColor: 'rgba(253, 187, 45, 0.1)',
+                                tension: 0.3,
+                                fill: true
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Academic Performance Over Semesters',
+                                font: {
+                                    size: 16
+                                }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                min: 70,
+                                max: 100,
+                                title: {
+                                    display: true,
+                                    text: 'Percentage / CGPA'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function displayTestResults(results) {
+                const tableBody = document.getElementById('resultsTableBody');
+                tableBody.innerHTML = '';
+                
+                if (results.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 40px; color: #777;">
+                                No test results found matching your criteria.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                results.forEach(result => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${result.subject}</td>
+                        <td>${result.examType}</td>
+                        <td>${formatDate(result.date)}</td>
+                        <td>${result.marksObtained}</td>
+                        <td>${result.totalMarks}</td>
+                        <td>
+                            <div class="subject-performance">
+                                <span>${result.percentage}%</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${result.percentage}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="grade grade-${getGradeClass(result.grade)}">${result.grade}</span>
+                        </td>
+                        <td>
+                            <button class="action-btn details-btn" data-result-id="${result.id}">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // Add event listeners to view details buttons
+                document.querySelectorAll('.details-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const resultId = parseInt(this.getAttribute('data-result-id'));
+                        showResultDetails(resultId);
+                    });
+                });
+            }
+            
+            function applyFilters() {
+                const selectedSemester = semesterSelect.value;
+                const selectedSubject = subjectFilter.value;
+                const selectedExamType = examTypeFilter.value;
+                
+                let filteredResults = testResults.filter(result => {
+                    const semesterMatch = selectedSemester === 'all' || result.semester.toString() === selectedSemester;
+                    const subjectMatch = selectedSubject === 'all' || result.subject.toLowerCase() === selectedSubject;
+                    const examTypeMatch = selectedExamType === 'all' || result.examType.toLowerCase() === selectedExamType;
+                    
+                    return semesterMatch && subjectMatch && examTypeMatch;
+                });
+                
+                displayTestResults(filteredResults);
+            }
+            
+            function showResultDetails(resultId) {
+                const result = testResults.find(r => r.id === resultId);
+                if (!result) return;
+                
+                // Populate modal with result details
+                document.getElementById('modalExamTitle').textContent = `${result.examType} - ${result.subject}`;
+                document.getElementById('modalExamDate').textContent = `Conducted on: ${formatDate(result.date)}`;
+                document.getElementById('modalMarksObtained').textContent = result.marksObtained;
+                document.getElementById('modalTotalMarks').textContent = result.totalMarks;
+                document.getElementById('modalPercentage').textContent = `${result.percentage}%`;
+                document.getElementById('modalGrade').textContent = result.grade;
+                
+                // Populate detailed table
+                const detailedTableBody = document.getElementById('detailedTableBody');
+                detailedTableBody.innerHTML = '';
+                
+                result.details.forEach(detail => {
+                    const row = document.createElement('tr');
+                    const sectionPercentage = ((detail.marksObtained / detail.totalMarks) * 100).toFixed(1);
+                    
+                    row.innerHTML = `
+                        <td>${detail.section}</td>
+                        <td>${detail.marksObtained}</td>
+                        <td>${detail.totalMarks}</td>
+                        <td>${sectionPercentage}%</td>
+                    `;
+                    detailedTableBody.appendChild(row);
+                });
+                
+                // Show modal
+                document.getElementById('resultModal').style.display = 'flex';
+            }
+            
+            function getGradeClass(grade) {
+                if (grade === 'A+' || grade === 'A') return 'A';
+                if (grade === 'B+' || grade === 'B') return 'B';
+                if (grade === 'C+' || grade === 'C') return 'C';
+                if (grade === 'D') return 'D';
+                return 'F';
+            }
+            
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            }
+            
+            function printResults() {
+                window.print();
+            }
+            
+            function downloadResults() {
+                alert('Download functionality would be implemented here. In a real application, this would generate a PDF of your results.');
+            }
+            
+            function printDetailedResult() {
+                // In a real application, this would print just the modal content
+                // For this demo, we'll just print the whole page
+                window.print();
+            }
+            
+            // Simulate loading data
+            console.log('Test Results loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username:', username);
+            console.log('Enrollment No:', enrollmentNo);
+            console.log('Program:', program);
+        });
+    </script>
+</body>
+</html>

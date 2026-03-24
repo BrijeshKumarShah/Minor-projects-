@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced College Department - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+            --sidebar-width: 250px;
+            --header-height: 70px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header h2 i {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding-left: 30px;
+        }
+
+        .nav-links li a.active {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: white;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .nav-links li a i {
+            width: 25px;
+            font-size: 1.1rem;
+            margin-right: 12px;
+        }
+
+        .nav-links li.logout {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links li.logout a {
+            color: var(--accent-color);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: all var(--transition-speed) ease;
+        }
+
+        /* Header Styling */
+        header {
+            height: var(--header-height);
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .header-left h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .header-left p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification i {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background-color: rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .card-stats {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .card-link i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        .recent-activity {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .activity-list {
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(52, 152, 219, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+
+        .activity-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--primary-color);
+                cursor: pointer;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+
+        /* Overlay for mobile */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 90;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-graduation-cap"></i> College Admin</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#" data-page="students"><i class="fas fa-users"></i> Students</a></li>
+            <li><a href="#" data-page="faculty"><i class="fas fa-chalkboard-teacher"></i> Faculty</a></li>
+            <li><a href="#" data-page="attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+            <li><a href="#" data-page="fees"><i class="fas fa-money-check-alt"></i> Fees</a></li>
+            <li><a href="#" data-page="exams"><i class="fas fa-file-alt"></i> Exams</a></li>
+            <li><a href="#" data-page="courses"><i class="fas fa-book"></i> Courses</a></li>
+            <li><a href="#" data-page="reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+            <li class="logout"><a href="#" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                <h1 id="page-header">Dashboard</h1>
+                <p id="page-subtitle">Advanced College Department Admin Panel</p>
+            </div>
+            <div class="header-right">
+                <div class="notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">5</span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Super Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Dashboard Page (Default) -->
+            <div id="dashboard" class="page-content active">
+                <h2 class="page-title"><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Students</h3>
+                        <p>Total enrolled students in the department</p>
+                        <div class="card-stats">1,248</div>
+                        <a href="#" class="card-link" data-page="students">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Faculty</h3>
+                        <p>Teaching and non-teaching staff members</p>
+                        <div class="card-stats">87</div>
+                        <a href="#" class="card-link" data-page="faculty">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Attendance</h3>
+                        <p>Today's attendance records</p>
+                        <div class="card-stats">94.2%</div>
+                        <a href="#" class="card-link" data-page="attendance">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <h3>Fees Collection</h3>
+                        <p>Current month fees collected</p>
+                        <div class="card-stats">₹ 2.4M</div>
+                        <a href="#" class="card-link" data-page="fees">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h2 class="page-title"><i class="fas fa-history"></i> Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>15 new students enrolled in Computer Science</h4>
+                                <p class="activity-time">2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Fee payment reminder sent to 45 students</h4>
+                                <p class="activity-time">5 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Attendance marked for all departments</h4>
+                                <p class="activity-time">Yesterday, 4:30 PM</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>3 new faculty members added to Mathematics department</h4>
+                                <p class="activity-time">2 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Page -->
+            <div id="students" class="page-content">
+                <h2 class="page-title"><i class="fas fa-users"></i> Students Management</h2>
+                <p>Comprehensive student database with enrollment, academic records, and personal information.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Total Students</h3>
+                        <p>All enrolled students across departments</p>
+                        <div class="card-stats">1,248</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-male"></i>
+                        </div>
+                        <h3>Male Students</h3>
+                        <p>Male student population</p>
+                        <div class="card-stats">672</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h3>Female Students</h3>
+                        <p>Female student population</p>
+                        <div class="card-stats">576</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>New Admissions</h3>
+                        <p>This academic year</p>
+                        <div class="card-stats">312</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculty Page -->
+            <div id="faculty" class="page-content">
+                <h2 class="page-title"><i class="fas fa-chalkboard-teacher"></i> Faculty Management</h2>
+                <p>Manage teaching staff, non-teaching staff, and faculty assignments.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Teaching Staff</h3>
+                        <p>Professors, Associate & Assistant Professors</p>
+                        <div class="card-stats">64</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3>Non-Teaching Staff</h3>
+                        <p>Administrative and support staff</p>
+                        <div class="card-stats">23</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Departments</h3>
+                        <p>Academic departments with faculty</p>
+                        <div class="card-stats">12</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>PhD Holders</h3>
+                        <p>Faculty with doctoral degrees</p>
+                        <div class="card-stats">42</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Page -->
+            <div id="attendance" class="page-content">
+                <h2 class="page-title"><i class="fas fa-clipboard-check"></i> Attendance System</h2>
+                <p>Track and manage student and faculty attendance records.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <h3>Today's Attendance</h3>
+                        <p>Overall attendance percentage today</p>
+                        <div class="card-stats">94.2%</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Present Today</h3>
+                        <p>Students present in classes today</p>
+                        <div class="card-stats">1,175</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h3>Absent Today</h3>
+                        <p>Students absent from classes today</p>
+                        <div class="card-stats">73</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Monthly Average</h3>
+                        <p>Average attendance this month</p>
+                        <div class="card-stats">92.7%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fees Page -->
+            <div id="fees" class="page-content">
+                <h2 class="page-title"><i class="fas fa-money-check-alt"></i> Fees Management</h2>
+                <p>Manage student fees, payments, dues, and financial records.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h3>Total Collected</h3>
+                        <p>Fees collected this month</p>
+                        <div class="card-stats">₹ 2.4M</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Pending Dues</h3>
+                        <p>Total fees pending from students</p>
+                        <div class="card-stats">₹ 1.1M</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Collection Rate</h3>
+                        <p>Percentage of fees collected vs total</p>
+                        <div class="card-stats">68.5%</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <h3>Defaulters</h3>
+                        <p>Students with overdue payments</p>
+                        <div class="card-stats">89</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exams Page -->
+            <div id="exams" class="page-content">
+                <h2 class="page-title"><i class="fas fa-file-alt"></i> Examination System</h2>
+                <p>Schedule, manage, and track examinations, results, and grading.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <h3>Upcoming Exams</h3>
+                        <p>Scheduled examinations this month</p>
+                        <div class="card-stats">14</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Results Published</h3>
+                        <p>Exam results published this term</p>
+                        <div class="card-stats">8</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Toppers</h3>
+                        <p>Students with above 90% marks</p>
+                        <div class="card-stats">47</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-redo-alt"></i>
+                        </div>
+                        <h3>Re-evaluations</h3>
+                        <p>Re-evaluation requests pending</p>
+                        <div class="card-stats">12</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Page -->
+            <div id="courses" class="page-content">
+                <h2 class="page-title"><i class="fas fa-book"></i> Course Management</h2>
+                <p>Manage academic courses, syllabi, and curriculum for all departments.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Total Courses</h3>
+                        <p>Courses offered across all departments</p>
+                        <div class="card-stats">156</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>Departments</h3>
+                        <p>Academic departments offering courses</p>
+                        <div class="card-stats">12</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Programs</h3>
+                        <p>Degree programs offered</p>
+                        <div class="card-stats">24</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Elective Courses</h3>
+                        <p>Elective courses available</p>
+                        <div class="card-stats">67</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page-content">
+                <h2 class="page-title"><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                <p>Generate and analyze comprehensive reports for all departments and functions.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Interactive analytics and visualization tools</p>
+                        <div class="card-stats">12</div>
+                        <p>Report types available</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <h3>Export Reports</h3>
+                        <p>Export data in multiple formats (PDF, Excel, CSV)</p>
+                        <div class="card-stats">8</div>
+                        <p>Export formats supported</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Scheduled Reports</h3>
+                        <p>Automated reports sent regularly</p>
+                        <div class="card-stats">23</div>
+                        <p>Active scheduled reports</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Real-time Monitoring</h3>
+                        <p>Live dashboards and real-time data</p>
+                        <div class="card-stats">6</div>
+                        <p>Live monitoring dashboards</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page-content">
+                <h2 class="page-title"><i class="fas fa-cog"></i> System Settings</h2>
+                <p>Configure system parameters, user permissions, and administrative controls.</p>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>User Management</h3>
+                        <p>Manage admin users and permissions</p>
+                        <a href="#" class="card-link">Configure <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <h3>System Configuration</h3>
+                        <p>Academic year, terms, and system settings</p>
+                        <a href="#" class="card-link">Configure <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Notifications</h3>
+                        <p>Configure alerts and notification settings</p>
+                        <a href="#" class="card-link">Configure <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Backup & Restore</h3>
+                        <p>System backup and data recovery options</p>
+                        <a href="#" class="card-link">Configure <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logout Page -->
+            <div id="logout" class="page-content">
+                <div style="text-align: center; padding: 80px 20px;">
+                    <div style="font-size: 5rem; color: var(--secondary-color); margin-bottom: 20px;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color);">Logout</h2>
+                    <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; line-height: 1.6;">
+                        You are about to logout from the Advanced College Department Admin Panel. 
+                        Are you sure you want to continue?
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 20px;">
+                        <button id="confirm-logout" style="background-color: var(--accent-color); color: white; border: none; padding: 15px 40px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;">
+                            Yes, Logout
+                        </button>
+                        <button id="cancel-logout" style="background-color: #95a5a6; color: white; border: none; padding: 15px 40px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <p>Advanced College Department Admin Panel &copy; 2023 | Enterprise Grade Solution</p>
+                <p style="margin-top: 5px; font-size: 0.8rem;">Version 2.5.1 | Last updated: October 2023</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const pageContents = document.querySelectorAll('.page-content');
+        const pageHeader = document.getElementById('page-header');
+        const pageSubtitle = document.getElementById('page-subtitle');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.overlay');
+        const confirmLogout = document.getElementById('confirm-logout');
+        const cancelLogout = document.getElementById('cancel-logout');
+
+        // Page titles and subtitles
+        const pageData = {
+            dashboard: { title: "Dashboard", subtitle: "Advanced College Department Admin Panel" },
+            students: { title: "Students Management", subtitle: "Manage student records, enrollment, and academic data" },
+            faculty: { title: "Faculty Management", subtitle: "Manage teaching and non-teaching staff" },
+            attendance: { title: "Attendance System", subtitle: "Track and manage attendance records" },
+            fees: { title: "Fees Management", subtitle: "Handle fees collection, payments, and dues" },
+            exams: { title: "Examination System", subtitle: "Schedule and manage examinations and results" },
+            courses: { title: "Course Management", subtitle: "Manage academic courses and curriculum" },
+            reports: { title: "Reports & Analytics", subtitle: "Generate comprehensive reports and analytics" },
+            settings: { title: "System Settings", subtitle: "Configure system parameters and user permissions" },
+            logout: { title: "Logout", subtitle: "Exit the admin panel securely" }
+        };
+
+        // Navigation functionality
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get the target page
+                const targetPage = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show the target page
+                pageContents.forEach(page => page.classList.remove('active'));
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update page header and subtitle
+                pageHeader.textContent = pageData[targetPage].title;
+                pageSubtitle.textContent = pageData[targetPage].subtitle;
+                
+                // Close sidebar on mobile after navigation
+                if (window.innerWidth < 992) {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking on overlay
+        overlay.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Logout functionality
+        confirmLogout.addEventListener('click', function() {
+            alert("You have been logged out successfully. Redirecting to login page...");
+            // In a real application, this would redirect to login page
+            // window.location.href = "login.html";
+            
+            // For this demo, just go back to dashboard
+            document.querySelector('[data-page="dashboard"]').click();
+        });
+
+        cancelLogout.addEventListener('click', function() {
+            document.querySelector('[data-page="dashboard"]').click();
+        });
+
+        // Card links functionality
+        document.querySelectorAll('.card-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`[data-page="${targetPage}"]`).classList.add('active');
+                
+                // Show the target page
+                pageContents.forEach(page => page.classList.remove('active'));
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update page header and subtitle
+                pageHeader.textContent = pageData[targetPage].title;
+                pageSubtitle.textContent = pageData[targetPage].subtitle;
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 992) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

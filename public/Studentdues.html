@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Student Due Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/Studentdues.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li class="active"><a href="#"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus/Hostel Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="Test Result.html"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="Book Search.html"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="Soft Skills.html"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="Technical Stuff.html"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                <div class="my">Collage_ERP</div>
+                <div class="nav-title">NRI Institute of Information Science and Technology</div>
+            </div>
+            <div class="nav-right">
+                <i class="fas fa-envelope"></i>
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-flag"></i>
+                <img src="1.jpg" alt="Profile" class="nav-profile">
+                <span class="user-name" id="user-display-name">Loading...</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Student Due Payment</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Brijesh+Shah&background=1a2a6c&color=fff" alt="Profile">
+                    <span id="welcomeUserName">BRIJESH KUMAR SHAH</span>
+                </div>
+            </div>
+            
+            <!-- Notice Section -->
+            <div class="notice-section">
+                <h2><i class="fas fa-exclamation-circle"></i> Important Notice</h2>
+                <div class="notice-content">
+                    <p>STUDENTS ARE HEREBY INFORMED NOT TO DEPOSIT ANY AMOUNT, FEES OR PAYMENT IN ANY STAFF MEMBERS ACCOUNT. ALL FEES MUST BE DEPOSITED IN COLLEGE ACCOUNT, OTHERWISE THE STUDENTS WILL BE RESPONSIBLE.</p>
+                    <p>ALSO ANY STAFF MEMBERS ARE DEMANDING ANY AMOUNT FOR WHATEVER REASONS, PLEASE REPORT THE MATTER TO THE FOLLOWING:</p>
+                    <p>1. IN TO CHARMING, WE HAVE NAMAR</p>
+                    <p>2. SEND AN E-MAIL TO - nrlist@yahoo.com</p>
+                </div>
+            </div>
+            
+            <!-- Payment Info -->
+            <div class="payment-info">
+                <div class="payment-card">
+                    <h3>Payment Receipt</h3>
+                    <div class="receipt-info">
+                        <span>Receipt No:</span>
+                        <strong>202312521</strong>
+                    </div>
+                    <div class="receipt-info">
+                        <span>Receipt Date:</span>
+                        <strong id="currentDate">2025/09/12</strong>
+                    </div>
+                    <p class="notice-content">
+                        Note: The Student Should Open to check your dues on your Admission Session.
+                    </p>
+                </div>
+                
+                <div class="payment-card">
+                    <h3>Due Dates Information</h3>
+                    <div class="notice-content">
+                        <p><strong>Odd Semester (I,III & V)</strong> - 20th July (Every Year)</p>
+                        <p><strong>Even Semester (II,IV & VI)</strong> - 20th January (Every Year)</p>
+                        <p><strong>VII & VIII Semester</strong> - 20th July (Every Year)</p>
+                        <p>After Due Date Re. 25/- per day late fees</p>
+                        <p>Payment Settle Subject to Bank Clearance.</p>
+                        <p>Amt. will be updated 2 minutes after your Tran.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Due Cards -->
+            <div class="due-cards">
+                <div class="due-card">
+                    <h4>I Sem Due</h4>
+                    <div class="due-amount due-zero">₹0</div>
+                    <div class="total-amount" id="totalI">₹0</div>
+                </div>
+                
+                <div class="due-card">
+                    <h4>II Sem Due</h4>
+                    <div class="due-amount due-zero">₹0</div>
+                    <div class="total-amount" id="totalII">₹0</div>
+                </div>
+                
+                <div class="due-card" data-semester="III" data-amount="12002">
+                    <h4>III Sem Due</h4>
+                    <div class="due-amount">₹12,002</div>
+                    <div class="late-fee-indicator" id="lateFeeIII"></div>
+                    <div class="total-amount" id="totalIII">₹12,002</div>
+                </div>
+                
+                <div class="due-card" data-semester="IV" data-amount="300000">
+                    <h4>IV Sem Due</h4>
+                    <div class="due-amount">₹300,000</div>
+                    <div class="late-fee-indicator" id="lateFeeIV"></div>
+                    <div class="total-amount" id="totalIV">₹300,000</div>
+                </div>
+                
+                <div class="due-card" data-semester="V" data-amount="15000">
+                    <h4>V Sem Due</h4>
+                    <div class="due-amount">₹15,000</div>
+                    <div class="late-fee-indicator" id="lateFeeV"></div>
+                    <div class="total-amount" id="totalV">₹15,000</div>
+                </div>
+                
+                <div class="due-card" data-semester="VI" data-amount="30000">
+                    <h4>VI Sem Due</h4>
+                    <div class="due-amount">₹30,000</div>
+                    <div class="late-fee-indicator" id="lateFeeVI"></div>
+                    <div class="total-amount" id="totalVI">₹30,000</div>
+                </div>
+                
+                <div class="due-card" data-semester="VII" data-amount="24600">
+                    <h4>VII Sem Due</h4>
+                    <div class="due-amount">₹24,600</div>
+                    <div class="late-fee-indicator" id="lateFeeVII"></div>
+                    <div class="total-amount" id="totalVII">₹24,600</div>
+                </div>
+                
+                <div class="due-card" data-semester="VIII" data-amount="30000">
+                    <h4>VIII Sem Due</h4>
+                    <div class="due-amount">₹30,000</div>
+                    <div class="late-fee-indicator" id="lateFeeVIII"></div>
+                    <div class="total-amount" id="totalVIII">₹30,000</div>
+                </div>
+            </div>
+            
+            <!-- Student Info -->
+            <div class="student-info">
+                <h3>Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Student Name</span>
+                        <span class="info-value" id="studentName">BRIJESH KUMAR SHAH</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Course</span>
+                        <span class="info-value" id="studentCourse">BTECH(SET)</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Branch</span>
+                        <span class="info-value" id="studentBranch">CSE</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Student ID</span>
+                        <span class="info-value" id="studentId">35078</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Academic Year</span>
+                        <span class="info-value" id="academicYear">2023-24</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">Total Amount Due</span>
+                        <span class="info-value" id="totalAmountDue">₹411,602</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fee Tables -->
+            <div class="fee-tables">
+                <div class="fee-table">
+                    <h3>Fee Head</h3>
+                    <div class="fee-item">
+                        <span>Choice Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Cheg Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Duke Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Does Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>T a P Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Should Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Soloership Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Bus Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Like Other</span>
+                        <span>₹0</span>
+                    </div>
+                </div>
+                
+                <div class="fee-table">
+                    <h3>Other Head</h3>
+                    <div class="fee-item">
+                        <span>Unavoidance Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Enrollment Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Can Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Internship Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Record book</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Product Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Project Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Scholar Other Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>Neils Fee</span>
+                        <span>₹0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Button -->
+            <div class="payment-action">
+                <button class="pay-btn" id="payButton" disabled>Pay Due Amount</button>
+                <button class="download-all-receipts" id="showPaymentHistoryBtn" style="margin-top: 15px;">
+                    <i class="fas fa-history"></i> View Payment History
+                </button>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <div class="modal-header">
+                <h2>Payment Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="payment-details">
+                <div class="payment-item">
+                    <span>Semester:</span>
+                    <span id="modalSemester">-</span>
+                </div>
+                <div class="payment-item">
+                    <span>Amount Due:</span>
+                    <span id="modalAmount">₹0</span>
+                </div>
+                
+                <div class="amount-input">
+                    <label for="paymentAmount">Enter Amount to Pay (₹)</label>
+                    <input type="number" id="paymentAmount" placeholder="Enter amount" min="0">
+                </div>
+                
+                <div class="payment-item">
+                    <span>Late Fee (if applicable):</span>
+                    <span id="modalLateFee">₹0</span>
+                </div>
+                <div class="payment-item" style="font-weight: bold; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+                    <span>Total Payable:</span>
+                    <span id="modalTotal">₹0</span>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <h3>Select Payment Method</h3>
+                
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="card" checked>
+                    Credit/Debit Card
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="netbanking">
+                    Net Banking
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="upi">
+                    UPI
+                </label>
+            </div>
+            
+            <div class="payment-form" id="cardForm">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                
+                <button class="submit-payment" id="submitPayment">Pay Now</button>
+            </div>
+            
+            <div class="payment-form" id="netbankingForm" style="display: none;">
+                <div class="form-group">
+                    <label for="bankSelect">Select Bank</label>
+                    <select id="bankSelect" class="form-control">
+                        <option value="">-- Select Your Bank --</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                        <option value="kotak">Kotak Mahindra Bank</option>
+                    </select>
+                </div>
+                
+                <button class="submit-payment" id="submitNetBanking">Proceed to Net Banking</button>
+            </div>
+            
+            <div class="payment-form" id="upiForm" style="display: none;">
+                <div class="form-group">
+                    <label for="upiId">UPI ID</label>
+                    <input type="text" id="upiId" placeholder="yourname@upi">
+                </div>
+                
+                <button class="submit-payment" id="submitUpi">Verify and Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div class="modal-overlay" id="processingModal">
+        <div class="payment-modal">
+            <div class="payment-processing">
+                <div class="processing-spinner"></div>
+                <h3>Processing Payment</h3>
+                <p>Please wait while we process your payment...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="payment-modal">
+            <div class="payment-success">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Payment Successful!</h3>
+                <p>Your payment of <strong id="successAmount">₹0</strong> for <strong id="successSemester">Semester</strong> has been processed successfully.</p>
+                <p>Transaction ID: <strong id="transactionId">TRX123456789</strong></p>
+                <button class="download-receipt" id="downloadReceipt">
+                    <i class="fas fa-download"></i> Download Receipt
+                </button>
+                <button class="submit-payment" style="margin-top: 20px;" id="successButton">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment History Modal -->
+    <div class="modal-overlay" id="paymentHistoryModal">
+        <div class="payment-modal payment-history-modal">
+            <div class="modal-header">
+                <h2>Payment History</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="payment-details">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Semester</th>
+                            <th>Amount Paid</th>
+                            <th>Late Fee</th>
+                            <th>Total</th>
+                            <th>Transaction ID</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistoryModalBody">
+                        <!-- Payment history will be populated dynamically -->
+                    </tbody>
+                </table>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="download-all-receipts" id="downloadAllReceiptsModal">
+                        <i class="fas fa-download"></i> Download All Receipts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Template (Hidden) -->
+    <div class="receipt-template">
+        <div id="receiptContent" class="receipt">
+            <div class="receuit-header">
+                <h1>CollegeERP Payment Receipt</h1>
+                <p>Official Fee Payment Confirmation</p>
+            </div>
+            
+            <div class="receuit-details">
+                <div class="receuit-student">
+                    <h3>Student Information</h3>
+                    <div class="receuit-item">
+                        <span>Student Name:</span>
+                        <span id="receiptStudentName">Loading</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Student ID:</span>
+                        <span id="receiptStudentId">35078</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Course:</span>
+                        <span id="receiptCourse">BTECH(SET)</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Branch:</span>
+                        <span id="receiptBranch">CSE</span>
+                    </div>
+                </div>
+                
+                <div class="receuit-payment">
+                    <h3>Payment Information</h3>
+                    <div class="receuit-item">
+                        <span>Receipt Number:</span>
+                        <span id="receiptNumber">202312521</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Payment Date:</span>
+                        <span id="receiptDate">12/09/2025</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Transaction ID:</span>
+                        <span id="receiptTransactionId">TRX123456789</span>
+                    </div>
+                    <div class="receuit-item">
+                        <span>Payment Method:</span>
+                        <span id="receiptPaymentMethod">Credit Card</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="receuit-item">
+                <span>Semester:</span>
+                <span id="receuitSemester">VI</span>
+            </div>
+            
+            <div class="receuit-item">
+                <span>Fee Amount:</span>
+                <span id="receiptFeeAmount">₹30,000</span>
+            </div>
+            
+            <div class="receuit-item">
+                <span>Amount Paid:</span>
+                <span id="receiptPaidAmount">₹30,000</span>
+            </div>
+            
+            <div class="receuit-item">
+                <span>Late Fee:</span>
+                <span id="receiptLateFee">₹1,500</span>
+            </div>
+            
+            <div class="receuit-amount">
+                Total Paid: <span id="receiptTotal">₹31,500</span>
+            </div>
+            
+            <div class="receuit-footer">
+                <p>This is an computer generated receipt and does not require a physical signature.</p>
+                <p>© 2024 CollegeERP. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Server API Configuration
+        const SERVER_URL = 'http://localhost:3000'; // Your server URL
+        
+        // Helper function to make API requests to server
+        async function makeServerRequest(endpoint, method = 'GET', data = null) {
+            try {
+                const config = {
+                    method,
+                    url: `${SERVER_URL}${endpoint}`,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    withCredentials: true // Include cookies for session
+                };
+                
+                if (data) {
+                    config.data = data;
+                }
+                
+                const response = await axios(config);
+                return response.data;
+            } catch (error) {
+                console.error('Server API Error:', error);
+                return null;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const dueCards = document.querySelectorAll('.due-card');
+            const payButton = document.getElementById('payButton');
+            const paymentModal = document.getElementById('paymentModal');
+            const processingModal = document.getElementById('processingModal');
+            const successModal = document.getElementById('successModal');
+            const paymentHistoryModal = document.getElementById('paymentHistoryModal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+            const cardForm = document.getElementById('cardForm');
+            const netbankingForm = document.getElementById('netbankingForm');
+            const upiForm = document.getElementById('upiForm');
+            const downloadReceiptBtn = document.getElementById('downloadReceipt');
+            const paymentAmountInput = document.getElementById('paymentAmount');
+            const paymentHistoryModalBody = document.getElementById('paymentHistoryModalBody');
+            const downloadAllReceiptsModalBtn = document.getElementById('downloadAllReceiptsModal');
+            const showPaymentHistoryBtn = document.getElementById('showPaymentHistoryBtn');
+            
+            // Selected semester data
+            let selectedSemester = null;
+            let selectedAmount = 0;
+            let currentTransactionId = '';
+            let currentPaymentMethod = '';
+            let paidAmount = 0;
+            
+            // Student data
+            let studentData = {};
+            let paymentHistory = [];
+            
+            // Initialize the application
+            async function initializeApp() {
+                // Check authentication
+                const authCheck = await makeServerRequest('/api/auth/check');
+                if (!authCheck || !authCheck.authenticated) {
+                    window.location.href = '/';
+                    return;
+                }
+                
+                // Load student data from server
+                await loadStudentData();
+                
+                // Load payment history from server
+                await loadPaymentHistory();
+                
+                // Calculate late fees automatically on page load
+                calculateLateFees();
+                
+                // Calculate total amount due on page load
+                calculateTotalAmountDue();
+                
+                // Update UI with student data
+                updateStudentInfo();
+            }
+            
+            // Load student data from server
+            async function loadStudentData() {
+                try {
+                    // Fetch current user data from server
+                    const result = await makeServerRequest('/api/auth/user');
+                    
+                    if (result && result.success) {
+                        studentData = result.user;
+                    } else {
+                        // If no data from server, use default data
+                        studentData = {
+                            username: 'brijesh',
+                            fileNo: 'STU001',
+                            userType: 'student',
+                            session: '2023-24',
+                            fullName: 'Brijesh Kumar Shah',
+                            email: 'brijesh@nricompass.com'
+                        };
+                    }
+                } catch (error) {
+                    console.error('Error loading student data:', error);
+                    // Use default data if server fails
+                    studentData = {
+                        username: 'brijesh',
+                        fileNo: 'STU001',
+                        userType: 'student',
+                        session: '2023-24',
+                        fullName: 'Brijesh Kumar Shah',
+                        email: 'brijesh@nricompass.com'
+                    };
+                }
+            }
+            
+            // Load payment history from server
+            async function loadPaymentHistory() {
+                try {
+                    // In a real implementation, you would have a payments API endpoint
+                    // For now, we'll use localStorage as fallback
+                    paymentHistory = JSON.parse(localStorage.getItem('paymentHistory')) || [];
+                    
+                    // Example of how you would fetch from server:
+                    // const result = await makeServerRequest(`/api/payments/${studentData.fileNo}`);
+                    // if (result && result.success) {
+                    //     paymentHistory = result.data;
+                    // }
+                } catch (error) {
+                    console.error('Error loading payment history:', error);
+                    paymentHistory = JSON.parse(localStorage.getItem('paymentHistory')) || [];
+                }
+            }
+            
+            // Save payment to server
+            async function savePaymentToServer(paymentRecord) {
+                try {
+                    // In a real implementation, you would save to server
+                    // For now, we'll use localStorage
+                    paymentHistory.push(paymentRecord);
+                    localStorage.setItem('paymentHistory', JSON.stringify(paymentHistory));
+                    
+                    // Example of how you would save to server:
+                    // const result = await makeServerRequest('/api/payments', 'POST', paymentRecord);
+                    // if (result && result.success) {
+                    //     console.log('Payment saved to server:', result);
+                    //     return true;
+                    // } else {
+                    //     throw new Error('Failed to save payment to server');
+                    // }
+                    
+                    return true;
+                } catch (error) {
+                    console.error('Error saving payment to server:', error);
+                    // Fallback to localStorage
+                    paymentHistory.push(paymentRecord);
+                    localStorage.setItem('paymentHistory', JSON.stringify(paymentHistory));
+                    return false;
+                }
+            }
+            
+            // Update student information in UI
+            function updateStudentInfo() {
+                document.getElementById('studentName').textContent = studentData.fullName;
+                document.getElementById('studentCourse').textContent = 'BTECH(SET)'; // Default course
+                document.getElementById('studentBranch').textContent = 'CSE'; // Default branch
+                document.getElementById('studentId').textContent = studentData.fileNo;
+                document.getElementById('academicYear').textContent = studentData.session;
+                document.getElementById('fileNumberDisplay').textContent = studentData.fileNo;
+                document.getElementById('sessionDisplay').textContent = studentData.session;
+                document.getElementById('user-display-name').textContent = studentData.fullName;
+                document.getElementById('welcomeUserName').textContent = studentData.fullName;
+                
+                // Set current date
+                const now = new Date();
+                const formattedDate = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2, '0')}/${now.getDate().toString().padStart(2, '0')}`;
+                document.getElementById('currentDate').textContent = formattedDate;
+            }
+            
+            // Initialize payment history modal
+            function initializePaymentHistoryModal() {
+                paymentHistoryModalBody.innerHTML = '';
+                
+                if (paymentHistory.length === 0) {
+                    paymentHistoryModalBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No payment history available</td></tr>';
+                } else {
+                    paymentHistory.forEach(payment => {
+                        const modalRow = document.createElement('tr');
+                        modalRow.innerHTML = `
+                            <td>${payment.date}</td>
+                            <td>Semester ${payment.semester}</td>
+                            <td>₹${payment.amount.toLocaleString()}</td>
+                            <td>₹${payment.lateFee.toLocaleString()}</td>
+                            <td>₹${payment.total.toLocaleString()}</td>
+                            <td>${payment.transactionId}</td>
+                            <td><button class="download-receipt" data-payment-id="${payment.id}"><i class="fas fa-download"></i> Download</button></td>
+                        `;
+                        paymentHistoryModalBody.appendChild(modalRow);
+                    });
+                    
+                    // Add event listeners to download buttons in history
+                    document.querySelectorAll('[data-payment-id]').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const paymentId = this.getAttribute('data-payment-id');
+                            downloadReceiptById(paymentId);
+                        });
+                    });
+                }
+            }
+            
+            // Download receipt by payment ID
+            function downloadReceiptById(paymentId) {
+                const payment = paymentHistory.find(p => p.id === paymentId);
+                if (payment) {
+                    generateReceiptPDF(payment);
+                }
+            }
+            
+            // Generate receipt PDF
+            function generateReceiptPDF(payment) {
+                // Get current date
+                const now = new Date();
+                const formattedDate = `${now.getDate().toString().padStart(2, '0')}/${(now.getMonth()+1).toString().padStart(2, '0')}/${now.getFullYear()}`;
+                
+                // Update receipt content
+                document.getElementById('receuitSemester').textContent = payment.semester;
+                document.getElementById('receiptFeeAmount').textContent = `₹${payment.originalAmount.toLocaleString()}`;
+                document.getElementById('receiptPaidAmount').textContent = `₹${payment.amount.toLocaleString()}`;
+                document.getElementById('receiptLateFee').textContent = `₹${payment.lateFee.toLocaleString()}`;
+                document.getElementById('receiptTotal').textContent = `₹${payment.total.toLocaleString()}`;
+                document.getElementById('receiptTransactionId').textContent = payment.transactionId;
+                document.getElementById('receiptPaymentMethod').textContent = payment.method;
+                document.getElementById('receiptDate').textContent = payment.date;
+                
+                // Update student info in receipt
+                document.getElementById('receiptStudentName').textContent = studentData.fullName;
+                document.getElementById('receiptStudentId').textContent = studentData.fileNo;
+                document.getElementById('receiptCourse').textContent = 'BTECH(SET)';
+                document.getElementById('receiptBranch').textContent = 'CSE';
+                
+                // Generate PDF from receipt content
+                const element = document.getElementById('receiptContent');
+                const opt = {
+                    margin: 10,
+                    filename: `CollegeERP_Receipt_${payment.transactionId}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                
+                // Generate and download PDF
+                html2pdf().set(opt).from(element).save();
+            }
+            
+            // Download all receipts
+            function downloadAllReceipts() {
+                if (paymentHistory.length === 0) {
+                    alert('No payment receipts available to download.');
+                    return;
+                }
+                
+                // Create a zip file with all receipts
+                alert('Downloading all receipts. This feature would typically create a ZIP file with all receipts.');
+                
+                // For demo purposes, we'll download the first receipt
+                if (paymentHistory.length > 0) {
+                    generateReceiptPDF(paymentHistory[0]);
+                }
+            }
+            
+            // Calculate late fees for each semester automatically
+            function calculateLateFees() {
+                const now = new Date();
+                const currentYear = now.getFullYear();
+                
+                // Define due dates for each semester - ONLY Odd Semesters (I, III, V, VII) have 20th July due date
+                const dueDates = {
+                    'I': new Date(currentYear, 6, 20), // July 20 - Odd Semester
+                    'II': null, // Even Semester - No late fee
+                    'III': new Date(currentYear, 6, 20), // July 20 - Odd Semester
+                    'IV': null, // Even Semester - No late fee
+                    'V': new Date(currentYear, 6, 20), // July 20 - Odd Semester
+                    'VI': null, // Even Semester - No late fee
+                    'VII': new Date(currentYear, 6, 20), // July 20 - Odd Semester
+                    'VIII': null // Even Semester - No late fee
+                };
+                
+                // Calculate late fees for each semester
+                dueCards.forEach(card => {
+                    const semester = card.getAttribute('data-semester');
+                    const amount = card.getAttribute('data-amount');
+                    
+                    if (semester && amount && amount > 0) {
+                        const dueDate = dueDates[semester];
+                        
+                        // Only calculate late fees for Odd Semesters (I, III, V, VII)
+                        if (dueDate) {
+                            const daysLate = Math.max(0, Math.floor((now - dueDate) / (1000 * 60 * 60 * 24)));
+                            const lateFee = daysLate * 25;
+                            
+                            // Update the late fee indicator
+                            const lateFeeIndicator = card.querySelector('.late-fee-indicator');
+                            if (lateFee > 0) {
+                                lateFeeIndicator.textContent = `Late Fee: ₹${lateFee.toLocaleString()} (${daysLate} days)`;
+                            } else {
+                                lateFeeIndicator.textContent = '';
+                            }
+                            
+                            // Store the late fee for this semester
+                            card.setAttribute('data-late-fee', lateFee);
+                            
+                            // Update total amount (fee + late fee)
+                            const totalAmount = parseInt(amount) + lateFee;
+                            const totalElement = card.querySelector('.total-amount');
+                            totalElement.textContent = `₹${totalAmount.toLocaleString()}`;
+                        } else {
+                            // Clear late fee for even semesters
+                            card.querySelector('.late-fee-indicator').textContent = '';
+                            card.setAttribute('data-late-fee', 0);
+                            
+                            // Update total amount (only fee, no late fee)
+                            const totalElement = card.querySelector('.total-amount');
+                            totalElement.textContent = `₹${parseInt(amount).toLocaleString()}`;
+                        }
+                    }
+                });
+            }
+            
+            // Calculate total amount due including late fees
+            function calculateTotalAmountDue() {
+                let total = 0;
+                
+                dueCards.forEach(card => {
+                    const amount = card.getAttribute('data-amount');
+                    const lateFee = card.getAttribute('data-late-fee') || 0;
+                    
+                    if (amount) {
+                        total += parseInt(amount) + parseInt(lateFee);
+                    }
+                });
+                
+                document.getElementById('totalAmountDue').textContent = `₹${total.toLocaleString()}`;
+                return total;
+            }
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu item and redirect accordingly 
+                    const menuText = this.querySelector('a').textContent.trim();
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due":"Studentdues.html",
+                        "Bus-Hosted Opt":"Bus-Hosted Opt.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + studentData.fullName;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Due card selection
+            dueCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const amount = this.getAttribute('data-amount');
+                    
+                    // Only select if there's an amount due
+                    if (amount) {
+                        // Remove previous selection
+                        dueCards.forEach(c => c.classList.remove('selected'));
+                        
+                        // Select current card
+                        this.classList.add('selected');
+                        
+                        // Enable pay button
+                        payButton.disabled = false;
+                        
+                        // Store selected data
+                        selectedSemester = this.getAttribute('data-semester');
+                        selectedAmount = parseInt(amount);
+                        
+                        // Set the payment amount input to the full due amount
+                        paymentAmountInput.value = selectedAmount;
+                        paymentAmountInput.max = selectedAmount;
+                        
+                        // Update payment details
+                        updatePaymentDetails();
+                    }
+                });
+            });
+            
+            // Update payment details when amount changes
+            paymentAmountInput.addEventListener('input', function() {
+                updatePaymentDetails();
+            });
+            
+            function updatePaymentDetails() {
+                if (selectedSemester) {
+                    const amountToPay = parseInt(paymentAmountInput.value) || 0;
+                    
+                    // Update modal with selected data
+                    document.getElementById('modalSemester').textContent = `Semester ${selectedSemester}`;
+                    document.getElementById('modalAmount').textContent = `₹${amountToPay.toLocaleString()}`;
+                    
+                    // Get late fee for selected semester
+                    const selectedCard = document.querySelector(`.due-card[data-semester="${selectedSemester}"]`);
+                    const lateFee = selectedCard ? parseInt(selectedCard.getAttribute('data-late-fee')) || 0 : 0;
+                    
+                    document.getElementById('modalLateFee').textContent = `₹${lateFee.toLocaleString()}`;
+                    
+                    // Calculate total
+                    const total = amountToPay + lateFee;
+                    document.getElementById('modalTotal').textContent = `₹${total.toLocaleString()}`;
+                    
+                    // Store paid amount
+                    paidAmount = amountToPay;
+                }
+            }
+            
+            // Open payment modal
+            payButton.addEventListener('click', function() {
+                if (selectedSemester) {
+                    // Show modal
+                    paymentModal.classList.add('active');
+                }
+            });
+            
+            // Show payment history modal
+            showPaymentHistoryBtn.addEventListener('click', function() {
+                initializePaymentHistoryModal();
+                paymentHistoryModal.classList.add('active');
+            });
+            
+            // Close modals
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    paymentModal.classList.remove('active');
+                    processingModal.classList.remove('active');
+                    successModal.classList.remove('active');
+                    paymentHistoryModal.classList.remove('active');
+                });
+            });
+            
+            // Payment method selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', function() {
+                    // Hide all forms
+                    cardForm.style.display = 'none';
+                    netbankingForm.style.display = 'none';
+                    upiForm.style.display = 'none';
+                    
+                    // Show selected form
+                    if (this.value === 'card') {
+                        cardForm.style.display = 'block';
+                        currentPaymentMethod = 'Credit Card';
+                    } else if (this.value === 'netbanking') {
+                        netbankingForm.style.display = 'block';
+                        currentPaymentMethod = 'Net Banking';
+                    } else if (this.value === 'upi') {
+                        upiForm.style.display = 'block';
+                        currentPaymentMethod = 'UPI';
+                    }
+                });
+            });
+            
+            // Format card number
+            const cardNumberInput = document.getElementById('cardNumber');
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function() {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length > 0) {
+                        value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+                    }
+                    this.value = value;
+                });
+            }
+            
+            // Format expiry date
+            const expiryInput = document.getElementById('expiryDate');
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function() {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    this.value = value;
+                });
+            }
+            
+            // Submit payment
+            const submitButtons = document.querySelectorAll('.submit-payment');
+            submitButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Validate amount
+                    const amountToPay = parseInt(paymentAmountInput.value) || 0;
+                    if (amountToPay <= 0) {
+                        alert('Please enter a valid payment amount');
+                        return;
+                    }
+                    
+                    if (amountToPay > selectedAmount) {
+                        alert('Payment amount cannot exceed the due amount');
+                        return;
+                    }
+                    
+                    // Validate form based on payment method
+                    const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+                    let isValid = true;
+                    
+                    if (selectedMethod === 'card') {
+                        // Simple validation for demo
+                        if (!cardNumberInput.value || cardNumberInput.value.replace(/\s/g, '').length !== 16) {
+                            alert('Please enter a valid card number');
+                            isValid = false;
+                        } else if (!document.getElementById('cvv').value || document.getElementById('cvv').value.length !== 3) {
+                            alert('Please enter a valid CVV');
+                            isValid = false;
+                        }
+                    } else if (selectedMethod === 'netbanking') {
+                        if (!document.getElementById('bankSelect').value) {
+                            alert('Please select a bank');
+                            isValid = false;
+                        }
+                    } else if (selectedMethod === 'upi') {
+                        if (!document.getElementById('upiId').value || !document.getElementById('upiId').value.includes('@')) {
+                            alert('Please enter a valid UPI ID');
+                            isValid = false;
+                        }
+                    }
+                    
+                    if (isValid) {
+                        // Show processing modal
+                        paymentModal.classList.remove('active');
+                        processingModal.classList.add('active');
+                        
+                        // Generate random transaction ID
+                        currentTransactionId = 'TRX' + Math.floor(100000000 + Math.random() * 900000000);
+                        
+                        // Simulate payment processing
+                        setTimeout(async () => {
+                            // Hide processing modal
+                            processingModal.classList.remove('active');
+                            
+                            // Get late fee for selected semester
+                            const selectedCard = document.querySelector(`.due-card[data-semester="${selectedSemester}"]`);
+                            const lateFee = selectedCard ? parseInt(selectedCard.getAttribute('data-late-fee')) || 0 : 0;
+                            const total = paidAmount + lateFee;
+                            
+                            // Update success modal
+                            document.getElementById('successAmount').textContent = `₹${total.toLocaleString()}`;
+                            document.getElementById('successSemester').textContent = `Semester ${selectedSemester}`;
+                            document.getElementById('transactionId').textContent = currentTransactionId;
+                            
+                            // Show success modal
+                            successModal.classList.add('active');
+                            
+                            // Save payment to server
+                            const paymentRecord = {
+                                id: Date.now().toString(),
+                                studentId: studentData.fileNo,
+                                studentName: studentData.fullName,
+                                date: new Date().toLocaleDateString(),
+                                semester: selectedSemester,
+                                amount: paidAmount,
+                                originalAmount: selectedAmount,
+                                lateFee: lateFee,
+                                total: total,
+                                transactionId: currentTransactionId,
+                                method: currentPaymentMethod,
+                                timestamp: new Date().toISOString()
+                            };
+                            
+                            // Save to server
+                            await savePaymentToServer(paymentRecord);
+                            
+                            // Update the UI to reflect payment
+                            const paidCard = document.querySelector(`.due-card[data-semester="${selectedSemester}"]`);
+                            if (paidCard) {
+                                const remainingAmount = selectedAmount - paidAmount;
+                                
+                                if (remainingAmount > 0) {
+                                    paidCard.querySelector('.due-amount').textContent = `₹${remainingAmount.toLocaleString()}`;
+                                    paidCard.setAttribute('data-amount', remainingAmount);
+                                } else {
+                                    paidCard.querySelector('.due-amount').textContent = '₹0';
+                                    paidCard.querySelector('.due-amount').classList.add('due-zero');
+                                    paidCard.classList.remove('selected');
+                                    paidCard.removeAttribute('data-amount');
+                                    paidCard.removeAttribute('data-late-fee');
+                                    paidCard.querySelector('.late-fee-indicator').textContent = '';
+                                    paidCard.querySelector('.total-amount').textContent = '₹0';
+                                }
+                                
+                                // Update total due
+                                calculateTotalAmountDue();
+                            }
+                            
+                            // Disable pay button if fully paid
+                            if (paidAmount >= selectedAmount) {
+                                payButton.disabled = true;
+                            }
+                        }, 3000);
+                    }
+                });
+            });
+            
+            // Download receipt
+            downloadReceiptBtn.addEventListener('click', function() {
+                // Get late fee for selected semester
+                const selectedCard = document.querySelector(`.due-card[data-semester="${selectedSemester}"]`);
+                const lateFee = selectedCard ? parseInt(selectedCard.getAttribute('data-late-fee')) || 0 : 0;
+                const total = paidAmount + lateFee;
+                
+                // Get current date
+                const now = new Date();
+                const formattedDate = `${now.getDate().toString().padStart(2, '0')}/${(now.getMonth()+1).toString().padStart(2, '0')}/${now.getFullYear()}`;
+                
+                // Update receipt content
+                document.getElementById('receuitSemester').textContent = selectedSemester;
+                document.getElementById('receiptFeeAmount').textContent = `₹${selectedAmount.toLocaleString()}`;
+                document.getElementById('receiptPaidAmount').textContent = `₹${paidAmount.toLocaleString()}`;
+                document.getElementById('receiptLateFee').textContent = `₹${lateFee.toLocaleString()}`;
+                document.getElementById('receiptTotal').textContent = `₹${total.toLocaleString()}`;
+                document.getElementById('receiptTransactionId').textContent = currentTransactionId;
+                document.getElementById('receiptPaymentMethod').textContent = currentPaymentMethod;
+                document.getElementById('receiptDate').textContent = formattedDate;
+                
+                // Update student info in receipt
+                document.getElementById('receiptStudentName').textContent = studentData.fullName;
+                document.getElementById('receiptStudentId').textContent = studentData.fileNo;
+                document.getElementById('receiptCourse').textContent = 'BTECH(SET)';
+                document.getElementById('receiptBranch').textContent = 'CSE';
+                
+                // Generate PDF from receipt content
+                const element = document.getElementById('receiptContent');
+                const opt = {
+                    margin: 10,
+                    filename: `CollegeERP_Receipt_${currentTransactionId}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                
+                // Generate and download PDF
+                html2pdf().set(opt).from(element).save();
+            });
+            
+            // Download all receipts
+            downloadAllReceiptsModalBtn.addEventListener('click', downloadAllReceipts);
+            
+            // Success button
+            document.getElementById('successButton').addEventListener('click', function() {
+                successModal.classList.remove('active');
+                selectedSemester = null;
+            });
+            
+            // Close modal when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Initialize the application
+            initializeApp();
+        });
+    </script>
+</body>
+</html>

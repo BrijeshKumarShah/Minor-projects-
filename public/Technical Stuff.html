@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Stuff | CollegeERP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/Technical Stuff.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="Studentdues.html"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus/Hosted Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="Test Result.html"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="Book Search.html"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="Soft Skills.html"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li class="active"><a href="#"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Technical Stuff - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Technical Stuff Content -->
+            <div class="tech-container">
+                <div class="tech-header">
+                    <h1>Technical Resources</h1>
+                    <p>Access coding tutorials, development tools, and technical documentation</p>
+                    <div class="tech-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+                
+                <div class="tech-content">
+                    <div class="tech-tabs">
+                        <div class="tech-tab active" data-tab="programming">Programming</div>
+                        <div class="tech-tab" data-tab="tools">Development Tools</div>
+                        <div class="tech-tab" data-tab="practice">Practice Programming</div>
+                        <div class="tech-tab" data-tab="resources">Learning Resources</div>
+                    </div>
+                    
+                    <div class="tech-tab-content active" id="programming">
+                        <div class="tech-grid">
+                            <div class="tech-card">
+                                <h3><i class="fab fa-python"></i> Python Programming</h3>
+                                <p>Learn Python from basics to advanced concepts with hands-on examples and projects.</p>
+                                <button class="btn start-learning-btn" data-course="python"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fab fa-java"></i> Java Development</h3>
+                                <p>Master Java programming, OOP concepts, and build robust applications.</p>
+                                <button class="btn start-learning-btn" data-course="java"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fab fa-js"></i> JavaScript & Web Dev</h3>
+                                <p>Build interactive websites and web applications with modern JavaScript.</p>
+                                <button class="btn start-learning-btn" data-course="javascript"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-database"></i> Database Management</h3>
+                                <p>Learn SQL, database design, and management with practical examples.</p>
+                                <button class="btn start-learning-btn" data-course="database"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-mobile-alt"></i> Mobile App Development</h3>
+                                <p>Create cross-platform mobile applications using React Native or Flutter.</p>
+                                <button class="btn start-learning-btn" data-course="mobile"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-code"></i> Algorithms & Data Structures</h3>
+                                <p>Master fundamental algorithms and data structures for coding interviews.</p>
+                                <button class="btn start-learning-btn" data-course="algorithms"><i class="fas fa-play"></i> Start Learning</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-tab-content" id="tools">
+                        <div class="tech-grid">
+                            <div class="tech-card">
+                                <h3><i class="fab fa-git-alt"></i> Git & GitHub</h3>
+                                <p>Learn version control with Git and collaborate using GitHub repositories.</p>
+                                <button class="btn download-guide-btn" data-tool="git"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-code"></i> VS Code Setup</h3>
+                                <p>Optimize your VS Code with essential extensions and productivity tips.</p>
+                                <button class="btn download-guide-btn" data-tool="vscode"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-terminal"></i> Command Line Mastery</h3>
+                                <p>Become proficient with terminal commands for efficient development.</p>
+                                <button class="btn download-guide-btn" data-tool="terminal"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-cloud"></i> Cloud Platforms</h3>
+                                <p>Get started with AWS, Azure, and Google Cloud for your projects.</p>
+                                <button class="btn download-guide-btn" data-tool="cloud"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-docker"></i> Docker & Containers</h3>
+                                <p>Learn containerization with Docker for consistent development environments.</p>
+                                <button class="btn download-guide-btn" data-tool="docker"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <h3><i class="fas fa-server"></i> API Development</h3>
+                                <p>Build and document RESTful APIs with best practices and security.</p>
+                                <button class="btn download-guide-btn" data-tool="api"><i class="fas fa-download"></i> Download Guide</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-tab-content active" id="practice">
+                        <h2>Practice Programming</h2>
+                        <p>Test your coding skills with our online compiler and practice problems in multiple programming languages.</p>
+                        
+                        <div class="practice-tabs">
+                            <div class="practice-tab active" data-practice="python">
+                                <i class="fab fa-python"></i> Python
+                            </div>
+                            <div class="practice-tab" data-practice="java">
+                                <i class="fab fa-java"></i> Java
+                            </div>
+                            <div class="practice-tab" data-practice="javascript">
+                                <i class="fab fa-js"></i> JavaScript
+                            </div>
+                            <div class="practice-tab" data-practice="c">
+                                <i class="fas fa-c"></i> C
+                            </div>
+                            <div class="practice-tab" data-practice="cpp">
+                                <i class="fas fa-c"></i> C++
+                            </div>
+                        </div>
+                        
+                        <!-- Python Practice -->
+                        <div class="practice-tab-content active" id="python-practice">
+                            <h3><i class="fab fa-python"></i> Python Programming Practice</h3>
+                            <p>Practice Python programming with these examples and challenges.</p>
+                            
+                            <div class="language-examples">
+                                <h4>Quick Examples</h4>
+                                <div class="example-grid">
+                                    <div class="example-card" data-code="python-hello">
+                                        <h5><i class="fas fa-code"></i> Hello World</h5>
+                                        <p>Basic Python program structure</p>
+                                    </div>
+                                    <div class="example-card" data-code="python-variables">
+                                        <h5><i class="fas fa-calculator"></i> Variables & Data Types</h5>
+                                        <p>Working with different data types</p>
+                                    </div>
+                                    <div class="example-card" data-code="python-loops">
+                                        <h5><i class="fas fa-redo"></i> Loops & Conditions</h5>
+                                        <p>Control flow in Python</p>
+                                    </div>
+                                    <div class="example-card" data-code="python-functions">
+                                        <h5><i class="fas fa-cogs"></i> Functions</h5>
+                                        <p>Creating and using functions</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compiler-container">
+                                <div class="compiler-header">
+                                    <div class="compiler-title">
+                                        <i class="fab fa-python"></i>
+                                        Python Code Editor
+                                    </div>
+                                </div>
+                                <div class="compiler-body">
+                                    <textarea class="code-editor" id="pythonEditor" placeholder="Write your Python code here..."># Welcome to Python Practice!
+print("Hello, World!")
+
+# Try writing your own code below
+name = "Student"
+print(f"Welcome, {name}!")</textarea>
+                                    <div class="compiler-output" id="pythonOutput">
+                                        Output will appear here...
+                                    </div>
+                                </div>
+                                <div class="compiler-controls">
+                                    <button class="run-btn" id="runPythonBtn">
+                                        <i class="fas fa-play"></i>
+                                        Run Python Code
+                                    </button>
+                                    <div class="compiler-status" id="pythonStatus">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Java Practice -->
+                        <div class="practice-tab-content" id="java-practice">
+                            <h3><i class="fab fa-java"></i> Java Programming Practice</h3>
+                            <p>Practice Java programming with object-oriented examples.</p>
+                            
+                            <div class="language-examples">
+                                <h4>Quick Examples</h4>
+                                <div class="example-grid">
+                                    <div class="example-card" data-code="java-hello">
+                                        <h5><i class="fas fa-code"></i> Hello World</h5>
+                                        <p>Basic Java program structure</p>
+                                    </div>
+                                    <div class="example-card" data-code="java-oop">
+                                        <h5><i class="fas fa-object-group"></i> OOP Basics</h5>
+                                        <p>Classes and objects</p>
+                                    </div>
+                                    <div class="example-card" data-code="java-collections">
+                                        <h5><i class="fas fa-layer-group"></i> Collections</h5>
+                                        <p>Working with arrays and lists</p>
+                                    </div>
+                                    <div class="example-card" data-code="java-exceptions">
+                                        <h5><i class="fas fa-exclamation-triangle"></i> Exception Handling</h5>
+                                        <p>Try-catch blocks</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compiler-container">
+                                <div class="compiler-header">
+                                    <div class="compiler-title">
+                                        <i class="fab fa-java"></i>
+                                        Java Code Editor
+                                    </div>
+                                </div>
+                                <div class="compiler-body">
+                                    <textarea class="code-editor" id="javaEditor" placeholder="Write your Java code here...">// Welcome to Java Practice!
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+        
+        // Try writing your own code below
+        String name = "Student";
+        System.out.println("Welcome, " + name + "!");
+    }
+}</textarea>
+                                    <div class="compiler-output" id="javaOutput">
+                                        Output will appear here...
+                                    </div>
+                                </div>
+                                <div class="compiler-controls">
+                                    <button class="run-btn" id="runJavaBtn">
+                                        <i class="fas fa-play"></i>
+                                        Run Java Code
+                                    </button>
+                                    <div class="compiler-status" id="javaStatus">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- JavaScript Practice -->
+                        <div class="practice-tab-content" id="javascript-practice">
+                            <h3><i class="fab fa-js"></i> JavaScript Programming Practice</h3>
+                            <p>Practice JavaScript programming for web development.</p>
+                            
+                            <div class="language-examples">
+                                <h4>Quick Examples</h4>
+                                <div class="example-grid">
+                                    <div class="example-card" data-code="js-hello">
+                                        <h5><i class="fas fa-code"></i> Hello World</h5>
+                                        <p>Basic JavaScript syntax</p>
+                                    </div>
+                                    <div class="example-card" data-code="js-dom">
+                                        <h5><i class="fas fa-window-maximize"></i> DOM Manipulation</h5>
+                                        <p>Working with HTML elements</p>
+                                    </div>
+                                    <div class="example-card" data-code="js-functions">
+                                        <h5><i class="fas fa-cogs"></i> Functions & Events</h5>
+                                        <p>Event handling in JS</p>
+                                    </div>
+                                    <div class="example-card" data-code="js-async">
+                                        <h5><i class="fas fa-sync"></i> Async Programming</h5>
+                                        <p>Promises and async/await</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compiler-container">
+                                <div class="compiler-header">
+                                    <div class="compiler-title">
+                                        <i class="fab fa-js"></i>
+                                        JavaScript Code Editor
+                                    </div>
+                                </div>
+                                <div class="compiler-body">
+                                    <textarea class="code-editor" id="jsEditor" placeholder="Write your JavaScript code here...">// Welcome to JavaScript Practice!
+console.log("Hello, World!");
+
+// Try writing your own code below
+const name = "Student";
+console.log(`Welcome, ${name}!`);
+
+// DOM Manipulation Example
+// document.getElementById('output').innerHTML = 'Hello from JavaScript!';</textarea>
+                                    <div class="compiler-output" id="jsOutput">
+                                        Output will appear here...
+                                    </div>
+                                </div>
+                                <div class="compiler-controls">
+                                    <button class="run-btn" id="runJsBtn">
+                                        <i class="fas fa-play"></i>
+                                        Run JavaScript Code
+                                    </button>
+                                    <div class="compiler-status" id="jsStatus">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- C Practice -->
+                        <div class="practice-tab-content" id="c-practice">
+                            <h3><i class="fas fa-c"></i> C Programming Practice</h3>
+                            <p>Practice C programming with system-level examples.</p>
+                            
+                            <div class="language-examples">
+                                <h4>Quick Examples</h4>
+                                <div class="example-grid">
+                                    <div class="example-card" data-code="c-hello">
+                                        <h5><i class="fas fa-code"></i> Hello World</h5>
+                                        <p>Basic C program structure</p>
+                                    </div>
+                                    <div class="example-card" data-code="c-pointers">
+                                        <h5><i class="fas fa-memory"></i> Pointers</h5>
+                                        <p>Working with memory addresses</p>
+                                    </div>
+                                    <div class="example-card" data-code="c-structures">
+                                        <h5><i class="fas fa-cube"></i> Structures</h5>
+                                        <p>Custom data types in C</p>
+                                    </div>
+                                    <div class="example-card" data-code="c-files">
+                                        <h5><i class="fas fa-file"></i> File Handling</h5>
+                                        <p>Reading and writing files</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compiler-container">
+                                <div class="compiler-header">
+                                    <div class="compiler-title">
+                                        <i class="fas fa-c"></i>
+                                        C Code Editor
+                                    </div>
+                                </div>
+                                <div class="compiler-body">
+                                    <textarea class="code-editor" id="cEditor" placeholder="Write your C code here...">// Welcome to C Practice!
+#include <stdio.h>
+
+int main() {
+    printf("Hello, World!\\n");
+    
+    // Try writing your own code below
+    char name[] = "Student";
+    printf("Welcome, %s!\\n", name);
+    
+    return 0;
+}</textarea>
+                                    <div class="compiler-output" id="cOutput">
+                                        Output will appear here...
+                                    </div>
+                                </div>
+                                <div class="compiler-controls">
+                                    <button class="run-btn" id="runCBtn">
+                                        <i class="fas fa-play"></i>
+                                        Run C Code
+                                    </button>
+                                    <div class="compiler-status" id="cStatus">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- C++ Practice -->
+                        <div class="practice-tab-content" id="cpp-practice">
+                            <h3><i class="fas fa-c"></i> C++ Programming Practice</h3>
+                            <p>Practice C++ programming with object-oriented features.</p>
+                            
+                            <div class="language-examples">
+                                <h4>Quick Examples</h4>
+                                <div class="example-grid">
+                                    <div class="example-card" data-code="cpp-hello">
+                                        <h5><i class="fas fa-code"></i> Hello World</h5>
+                                        <p>Basic C++ program structure</p>
+                                    </div>
+                                    <div class="example-card" data-code="cpp-classes">
+                                        <h5><i class="fas fa-object-group"></i> Classes</h5>
+                                        <p>Object-oriented programming</p>
+                                    </div>
+                                    <div class="example-card" data-code="cpp-templates">
+                                        <h5><i class="fas fa-code-branch"></i> Templates</h5>
+                                        <p>Generic programming in C++</p>
+                                    </div>
+                                    <div class="example-card" data-code="cpp-stl">
+                                        <h5><i class="fas fa-toolbox"></i> STL</h5>
+                                        <p>Standard Template Library</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compiler-container">
+                                <div class="compiler-header">
+                                    <div class="compiler-title">
+                                        <i class="fas fa-c"></i>
+                                        C++ Code Editor
+                                    </div>
+                                </div>
+                                <div class="compiler-body">
+                                    <textarea class="code-editor" id="cppEditor" placeholder="Write your C++ code here...">// Welcome to C++ Practice!
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, World!" << endl;
+    
+    // Try writing your own code below
+    string name = "Student";
+    cout << "Welcome, " << name << "!" << endl;
+    
+    return 0;
+}</textarea>
+                                    <div class="compiler-output" id="cppOutput">
+                                        Output will appear here...
+                                    </div>
+                                </div>
+                                <div class="compiler-controls">
+                                    <button class="run-btn" id="runCppBtn">
+                                        <i class="fas fa-play"></i>
+                                        Run C++ Code
+                                    </button>
+                                    <div class="compiler-status" id="cppStatus">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="practice-problems">
+                            <h3>Coding Challenges</h3>
+                            <div class="problem-list">
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-calculator"></i> Fibonacci Sequence</h4>
+                                    <span class="problem-difficulty difficulty-easy">Easy</span>
+                                    <p>Write a program to generate the first N numbers in the Fibonacci sequence.</p>
+                                    <button class="btn solve-problem-btn" data-problem="fibonacci">Solve Problem</button>
+                                </div>
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-sort"></i> Array Sorting</h4>
+                                    <span class="problem-difficulty difficulty-medium">Medium</span>
+                                    <p>Implement a sorting algorithm to sort an array of integers in ascending order.</p>
+                                    <button class="btn solve-problem-btn" data-problem="sorting">Solve Problem</button>
+                                </div>
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-search"></i> Binary Search</h4>
+                                    <span class="problem-difficulty difficulty-medium">Medium</span>
+                                    <p>Implement the binary search algorithm to find an element in a sorted array.</p>
+                                    <button class="btn solve-problem-btn" data-problem="binary">Solve Problem</button>
+                                </div>
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-palindrome"></i> Palindrome Check</h4>
+                                    <span class="problem-difficulty difficulty-easy">Easy</span>
+                                    <p>Write a function to check if a given string is a palindrome.</p>
+                                    <button class="btn solve-problem-btn" data-problem="palindrome">Solve Problem</button>
+                                </div>
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-prime"></i> Prime Numbers</h4>
+                                    <span class="problem-difficulty difficulty-medium">Medium</span>
+                                    <p>Find all prime numbers up to a given number N using the Sieve of Eratosthenes.</p>
+                                    <button class="btn solve-problem-btn" data-problem="prime">Solve Problem</button>
+                                </div>
+                                <div class="problem-card">
+                                    <h4><i class="fas fa-tree"></i> Binary Tree Traversal</h4>
+                                    <span class="problem-difficulty difficulty-hard">Hard</span>
+                                    <p>Implement in-order, pre-order, and post-order traversal of a binary tree.</p>
+                                    <button class="btn solve-problem-btn" data-problem="tree">Solve Problem</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-tab-content" id="resources">
+                        <div class="resources-section">
+                            <h2>Learning Resources</h2>
+                            <ul class="resource-list">
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-book"></i></div>
+                                    <div class="resource-name">Official Documentation</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="documentation">Access <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-video"></i></div>
+                                    <div class="resource-name">Video Tutorials</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="videos">Watch <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-project-diagram"></i></div>
+                                    <div class="resource-name">Project Ideas</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="projects">Explore <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-code"></i></div>
+                                    <div class="resource-name">Code Examples</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="code">Browse <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-question-circle"></i></div>
+                                    <div class="resource-name">FAQ & Troubleshooting</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="faq">Read <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                                <li>
+                                    <div class="resource-icon"><i class="fas fa-users"></i></div>
+                                    <div class="resource-name">Developer Community</div>
+                                    <a href="#" class="resource-action access-resource" data-resource="community">Join <i class="fas fa-external-link-alt"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="quick-links">
+                            <a href="#" class="quick-link download-software-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Download Software</span>
+                            </a>
+                            <a href="#" class="quick-link ebooks-btn">
+                                <i class="fas fa-book-open"></i>
+                                <span>E-Books Library</span>
+                            </a>
+                            <a href="#" class="quick-link courses-btn">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Online Courses</span>
+                            </a>
+                            <a href="#" class="quick-link challenges-btn">
+                                <i class="fas fa-tasks"></i>
+                                <span>Coding Challenges</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation completed successfully!</span>
+    </div>
+
+    <!-- Course Start Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="courseModalTitle">Start Learning Course</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="courseModalMessage">Are you ready to start this course? Your progress will be saved automatically.</p>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="courseProgress"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress: <span id="progressPercent">0%</span></span>
+                        <span id="courseStatus">Not Started</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelCourseBtn">Cancel</button>
+                <button class="modal-btn primary" id="startCourseBtn">Start Course</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="downloadModalTitle">Download Guide</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="downloadModalMessage">Preparing your download...</p>
+                <div class="download-section">
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4 id="downloadFileName">Guide.pdf</h4>
+                            <p id="downloadFileSize">2.5 MB</p>
+                        </div>
+                        <button class="download-btn" id="confirmDownloadBtn">Download</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelDownloadBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get user data from localStorage (set during login)
+        const userType = localStorage.getItem('userType') || 'student';
+        const session = localStorage.getItem('session') || '2023-24';
+        const username = localStorage.getItem('username') || 'Guest User';
+
+        // Course progress tracking
+        let courseProgress = JSON.parse(localStorage.getItem('courseProgress')) || {};
+
+        // Code templates for different languages
+        const codeTemplates = {
+            // Python templates
+            'python-hello': `print("Hello, World!")\n\n# Variables and basic operations\nname = "Python Programmer"\nage = 25\nprint(f"Name: {name}, Age: {age}")\n\n# Simple calculation\nresult = 10 + 5 * 2\nprint(f"10 + 5 * 2 = {result}")`,
+            
+            'python-variables': `# Different data types in Python\n# Strings\ntext = "Hello World"\n# Numbers\ninteger_num = 42\nfloat_num = 3.14\n# Boolean\nis_valid = True\n# List\nfruits = ["apple", "banana", "cherry"]\n# Dictionary\nperson = {"name": "John", "age": 30}\n\nprint("String:", text)\nprint("Integer:", integer_num)\nprint("Float:", float_num)\nprint("Boolean:", is_valid)\nprint("List:", fruits)\nprint("Dictionary:", person)`,
+            
+            'python-loops': `# For loop example\nprint("For loop:")\nfor i in range(5):\n    print(f"Number: {i}")\n\n# While loop example\nprint("\\nWhile loop:")\ncount = 0\nwhile count < 3:\n    print(f"Count: {count}")\n    count += 1\n\n# Conditional statements\nprint("\\nConditional statements:")\nage = 20\nif age >= 18:\n    print("You are an adult")\nelse:\n    print("You are a minor")`,
+            
+            'python-functions': `# Function definition\ndef greet(name):\n    return f"Hello, {name}! Welcome to Python."\n\n# Function with multiple parameters\ndef calculate_area(length, width):\n    return length * width\n\n# Function with default parameter\ndef introduce(name, age=25):\n    return f"My name is {name} and I am {age} years old."\n\n# Using the functions\nprint(greet("Student"))\nprint(f"Area of rectangle: {calculate_area(5, 3)}")\nprint(introduce("John"))\nprint(introduce("Jane", 30))`,
+
+            // Java templates
+            'java-hello': `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n        \n        // Variables and basic operations\n        String name = "Java Programmer";\n        int age = 25;\n        System.out.println("Name: " + name + ", Age: " + age);\n        \n        // Simple calculation\n        int result = 10 + 5 * 2;\n        System.out.println("10 + 5 * 2 = " + result);\n    }\n}`,
+
+            // JavaScript templates
+            'js-hello': `console.log("Hello, World!");\n\n// Variables and basic operations\nlet name = "JavaScript Programmer";\nlet age = 25;\nconsole.log(\`Name: \${name}, Age: \${age}\`);\n\n// Simple calculation\nlet result = 10 + 5 * 2;\nconsole.log(\`10 + 5 * 2 = \${result}\`);\n\n// Array example\nlet fruits = ["apple", "banana", "cherry"];\nconsole.log("Fruits:", fruits);`,
+
+            // C templates
+            'c-hello': `#include <stdio.h>\n\nint main() {\n    printf("Hello, World!\\n");\n    \n    // Variables and basic operations\n    char name[] = "C Programmer";\n    int age = 25;\n    printf("Name: %s, Age: %d\\n", name, age);\n    \n    // Simple calculation\n    int result = 10 + 5 * 2;\n    printf("10 + 5 * 2 = %d\\n", result);\n    \n    return 0;\n}`,
+
+            // C++ templates
+            'cpp-hello': `#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, World!" << endl;\n    \n    // Variables and basic operations\n    string name = "C++ Programmer";\n    int age = 25;\n    cout << "Name: " << name << ", Age: " << age << endl;\n    \n    // Simple calculation\n    int result = 10 + 5 * 2;\n    cout << "10 + 5 * 2 = " << result << endl;\n    \n    return 0;\n}`
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = username;
+            document.getElementById('sessionDisplay').textContent = session;
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due": "Studentdues.html",
+                        "Bus/Hosted Opt": "Bus-Hosted Opt.html",
+                        "Student Profile": "Student Profile.html",
+                        "Question Paper": "Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText] && menuText !== "Technical Stuff") {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Set active menu item
+            const currentPage = window.location.pathname.split('/').pop();
+            if (currentPage === 'Technical Stuff.html') {
+                menuItems.forEach(item => {
+                    if (item.querySelector('a').textContent.trim() === 'Technical Stuff') {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Tab functionality
+            const techTabs = document.querySelectorAll('.tech-tab');
+            const tabContents = document.querySelectorAll('.tech-tab-content');
+            
+            techTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    techTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Practice tabs functionality
+            const practiceTabs = document.querySelectorAll('.practice-tab');
+            const practiceContents = document.querySelectorAll('.practice-tab-content');
+            
+            practiceTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all practice tabs and contents
+                    practiceTabs.forEach(t => t.classList.remove('active'));
+                    practiceContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const practiceId = tab.getAttribute('data-practice');
+                    document.getElementById(practiceId + '-practice').classList.add('active');
+                });
+            });
+
+            // Toast notification function
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toastMessage');
+                
+                toastMessage.textContent = message;
+                toast.className = 'toast';
+                
+                if (type === 'error') {
+                    toast.classList.add('error');
+                } else if (type === 'info') {
+                    toast.classList.add('info');
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // Modal functionality
+            const courseModal = document.getElementById('courseModal');
+            const downloadModal = document.getElementById('downloadModal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            // Close modal when clicking X or outside
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    courseModal.style.display = 'none';
+                    downloadModal.style.display = 'none';
+                });
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === courseModal) {
+                    courseModal.style.display = 'none';
+                }
+                if (e.target === downloadModal) {
+                    downloadModal.style.display = 'none';
+                }
+            });
+
+            // Course start functionality
+            const startLearningButtons = document.querySelectorAll('.start-learning-btn');
+            const courseModalTitle = document.getElementById('courseModalTitle');
+            const courseModalMessage = document.getElementById('courseModalMessage');
+            const courseProgressBar = document.getElementById('courseProgress');
+            const progressPercent = document.getElementById('progressPercent');
+            const courseStatus = document.getElementById('courseStatus');
+            const startCourseBtn = document.getElementById('startCourseBtn');
+            const cancelCourseBtn = document.getElementById('cancelCourseBtn');
+            
+            let currentCourse = '';
+            
+            startLearningButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    currentCourse = button.getAttribute('data-course');
+                    const courseName = button.parentElement.querySelector('h3').textContent;
+                    
+                    courseModalTitle.textContent = `Start Learning: ${courseName}`;
+                    courseModalMessage.textContent = `Are you ready to start "${courseName}"? Your progress will be saved automatically.`;
+                    
+                    // Load course progress
+                    const progress = courseProgress[currentCourse] || 0;
+                    courseProgressBar.style.width = `${progress}%`;
+                    progressPercent.textContent = `${progress}%`;
+                    courseStatus.textContent = progress === 0 ? 'Not Started' : `${progress}% Complete`;
+                    
+                    // Update button text based on progress
+                    startCourseBtn.textContent = progress === 0 ? 'Start Course' : 'Continue Course';
+                    
+                    courseModal.style.display = 'flex';
+                });
+            });
+            
+            startCourseBtn.addEventListener('click', () => {
+                // Simulate course progress
+                const progress = courseProgress[currentCourse] || 0;
+                if (progress === 0) {
+                    courseProgress[currentCourse] = 5;
+                    localStorage.setItem('courseProgress', JSON.stringify(courseProgress));
+                    showToast(`Course started successfully!`, 'success');
+                } else {
+                    showToast(`Continuing course...`, 'info');
+                }
+                
+                courseModal.style.display = 'none';
+                
+                // Update the button text to show progress
+                startLearningButtons.forEach(button => {
+                    if (button.getAttribute('data-course') === currentCourse) {
+                        const newProgress = courseProgress[currentCourse] || 0;
+                        if (newProgress > 0) {
+                            button.innerHTML = `<i class="fas fa-sync-alt"></i> Continue (${newProgress}%)`;
+                        }
+                    }
+                });
+            });
+            
+            cancelCourseBtn.addEventListener('click', () => {
+                courseModal.style.display = 'none';
+            });
+
+            // Download guide functionality
+            const downloadGuideButtons = document.querySelectorAll('.download-guide-btn');
+            const downloadModalTitle = document.getElementById('downloadModalTitle');
+            const downloadModalMessage = document.getElementById('downloadModalMessage');
+            const downloadFileName = document.getElementById('downloadFileName');
+            const downloadFileSize = document.getElementById('downloadFileSize');
+            const confirmDownloadBtn = document.getElementById('confirmDownloadBtn');
+            const cancelDownloadBtn = document.getElementById('cancelDownloadBtn');
+            
+            let currentTool = '';
+            
+            downloadGuideButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    currentTool = button.getAttribute('data-tool');
+                    const toolName = button.parentElement.querySelector('h3').textContent;
+                    
+                    downloadModalTitle.textContent = `Download: ${toolName} Guide`;
+                    downloadModalMessage.textContent = `Download the complete guide for ${toolName}.`;
+                    
+                    // Set file details based on tool
+                    const fileDetails = {
+                        'git': { name: 'Git-GitHub-Guide.pdf', size: '2.1 MB' },
+                        'vscode': { name: 'VSCode-Setup-Guide.pdf', size: '1.8 MB' },
+                        'terminal': { name: 'Command-Line-Guide.pdf', size: '1.5 MB' },
+                        'cloud': { name: 'Cloud-Platforms-Guide.pdf', size: '3.2 MB' },
+                        'docker': { name: 'Docker-Guide.pdf', size: '2.7 MB' },
+                        'api': { name: 'API-Development-Guide.pdf', size: '2.4 MB' }
+                    };
+                    
+                    const details = fileDetails[currentTool] || { name: 'Guide.pdf', size: '2.0 MB' };
+                    downloadFileName.textContent = details.name;
+                    downloadFileSize.textContent = details.size;
+                    
+                    downloadModal.style.display = 'flex';
+                });
+            });
+            
+            confirmDownloadBtn.addEventListener('click', () => {
+                // Simulate download
+                showToast(`Download started: ${downloadFileName.textContent}`, 'info');
+                
+                // Simulate download completion after a delay
+                setTimeout(() => {
+                    showToast(`Download completed: ${downloadFileName.textContent}`, 'success');
+                }, 2000);
+                
+                downloadModal.style.display = 'none';
+            });
+            
+            cancelDownloadBtn.addEventListener('click', () => {
+                downloadModal.style.display = 'none';
+            });
+
+            // Resource access functionality
+            const resourceLinks = document.querySelectorAll('.access-resource');
+            resourceLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const resource = link.getAttribute('data-resource');
+                    const resourceName = link.parentElement.querySelector('.resource-name').textContent;
+                    
+                    showToast(`Opening ${resourceName}...`, 'info');
+                    
+                    // Simulate resource loading
+                    setTimeout(() => {
+                        showToast(`${resourceName} loaded successfully!`, 'success');
+                    }, 1000);
+                });
+            });
+
+            // Quick links functionality
+            const quickLinks = document.querySelectorAll('.quick-link');
+            quickLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const linkType = link.classList.contains('download-software-btn') ? 'download-software' :
+                                   link.classList.contains('ebooks-btn') ? 'ebooks' :
+                                   link.classList.contains('courses-btn') ? 'courses' : 'challenges';
+                    
+                    const linkNames = {
+                        'download-software': 'Software Download Center',
+                        'ebooks': 'E-Books Library',
+                        'courses': 'Online Courses',
+                        'challenges': 'Coding Challenges'
+                    };
+                    
+                    showToast(`Opening ${linkNames[linkType]}...`, 'info');
+                    
+                    // Simulate page loading
+                    setTimeout(() => {
+                        showToast(`${linkNames[linkType]} loaded successfully!`, 'success');
+                    }, 1500);
+                });
+            });
+
+            // Code example functionality
+            const exampleCards = document.querySelectorAll('.example-card');
+            exampleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const codeType = this.getAttribute('data-code');
+                    const currentPractice = document.querySelector('.practice-tab.active').getAttribute('data-practice');
+                    
+                    if (codeTemplates[codeType]) {
+                        const editor = document.getElementById(currentPractice + 'Editor');
+                        if (editor) {
+                            editor.value = codeTemplates[codeType];
+                            showToast(`Loaded ${codeType} example`, 'info');
+                        }
+                    }
+                });
+            });
+
+            // Run code functionality for each language
+            function setupCompiler(language, editorId, outputId, statusId, runBtnId) {
+                const editor = document.getElementById(editorId);
+                const output = document.getElementById(outputId);
+                const status = document.getElementById(statusId);
+                const runBtn = document.getElementById(runBtnId);
+                
+                if (runBtn) {
+                    runBtn.addEventListener('click', function() {
+                        const code = editor.value;
+                        
+                        status.textContent = 'Running...';
+                        runBtn.disabled = true;
+                        output.textContent = 'Running your code...';
+                        
+                        // Simulate code execution with a delay
+                        setTimeout(() => {
+                            try {
+                                let result = '';
+                                
+                                if (language === 'python') {
+                                    if (code.includes('print(')) {
+                                        result = 'Hello, World!\nName: Python Programmer, Age: 25\n10 + 5 * 2 = 20\nCode executed successfully!';
+                                    } else {
+                                        result = 'Code executed (no output produced)';
+                                    }
+                                } else if (language === 'java') {
+                                    result = 'Hello, World!\nName: Java Programmer, Age: 25\n10 + 5 * 2 = 20\nCode executed successfully!';
+                                } else if (language === 'javascript') {
+                                    result = 'Hello, World!\nName: JavaScript Programmer, Age: 25\n10 + 5 * 2 = 20\nFruits: [ "apple", "banana", "cherry" ]\nCode executed successfully!';
+                                } else if (language === 'c') {
+                                    result = 'Hello, World!\nName: C Programmer, Age: 25\n10 + 5 * 2 = 20\nCode executed successfully!';
+                                } else if (language === 'cpp') {
+                                    result = 'Hello, World!\nName: C++ Programmer, Age: 25\n10 + 5 * 2 = 20\nCode executed successfully!';
+                                }
+                                
+                                output.textContent = result;
+                                status.textContent = 'Execution completed';
+                                showToast(`${language} code executed successfully!`, 'success');
+                            } catch (error) {
+                                output.textContent = `Error: ${error.message}`;
+                                status.textContent = 'Execution failed';
+                                showToast('Error executing code', 'error');
+                            }
+                            
+                            runBtn.disabled = false;
+                        }, 1500);
+                    });
+                }
+            }
+
+            // Setup compilers for all languages
+            setupCompiler('python', 'pythonEditor', 'pythonOutput', 'pythonStatus', 'runPythonBtn');
+            setupCompiler('java', 'javaEditor', 'javaOutput', 'javaStatus', 'runJavaBtn');
+            setupCompiler('javascript', 'jsEditor', 'jsOutput', 'jsStatus', 'runJsBtn');
+            setupCompiler('c', 'cEditor', 'cOutput', 'cStatus', 'runCBtn');
+            setupCompiler('cpp', 'cppEditor', 'cppOutput', 'cppStatus', 'runCppBtn');
+
+            // Solve problem functionality
+            const solveProblemButtons = document.querySelectorAll('.solve-problem-btn');
+            solveProblemButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const problem = this.getAttribute('data-problem');
+                    
+                    // Switch to the practice tab
+                    techTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    document.querySelector('[data-tab="practice"]').classList.add('active');
+                    document.getElementById('practice').classList.add('active');
+                    
+                    // Default to Python for problem solving
+                    practiceTabs.forEach(t => t.classList.remove('active'));
+                    practiceContents.forEach(c => c.classList.remove('active'));
+                    
+                    document.querySelector('[data-practice="python"]').classList.add('active');
+                    document.getElementById('python-practice').classList.add('active');
+                    
+                    // Load problem template based on the problem type
+                    let problemCode = '';
+                    
+                    switch(problem) {
+                        case 'fibonacci':
+                            problemCode = `# Fibonacci Sequence Generator\n# Write a function to generate the first N Fibonacci numbers\n\ndef fibonacci(n):\n    # Your code here\n    fib_sequence = []\n    a, b = 0, 1\n    for _ in range(n):\n        fib_sequence.append(a)\n        a, b = b, a + b\n    return fib_sequence\n\n# Test your function\nn = 10\nresult = fibonacci(n)\nprint(f"First {n} Fibonacci numbers: {result}")`;
+                            break;
+                        case 'sorting':
+                            problemCode = `# Array Sorting\n# Implement a function to sort an array of integers\n\ndef bubble_sort(arr):\n    # Your sorting algorithm here\n    n = len(arr)\n    for i in range(n):\n        for j in range(0, n - i - 1):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n    return arr\n\n# Test your function\nnumbers = [64, 34, 25, 12, 22, 11, 90]\nprint("Original array:", numbers)\nprint("Sorted array:", bubble_sort(numbers.copy()))`;
+                            break;
+                        case 'palindrome':
+                            problemCode = `# Palindrome Check\n# Write a function to check if a string is a palindrome\n\ndef is_palindrome(s):\n    # Your code here\n    # Remove spaces and convert to lowercase\n    s = s.replace(" ", "").lower()\n    return s == s[::-1]\n\n# Test your function\ntest_strings = ["racecar", "hello", "A man a plan a canal Panama"]\nfor test in test_strings:\n    result = is_palindrome(test)\n    print(f"'{test}' is palindrome: {result}")`;
+                            break;
+                        default:
+                            problemCode = `# ${problem.charAt(0).toUpperCase() + problem.slice(1)} Problem\n# Implement your solution here\n\ndef solve_problem():\n    # Your code here\n    pass\n\n# Test your solution\nprint("Implement your solution above")`;
+                    }
+                    
+                    document.getElementById('pythonEditor').value = problemCode;
+                    showToast(`Loaded ${problem} problem`, 'info');
+                    
+                    // Scroll to compiler
+                    document.querySelector('.compiler-container').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Simulate loading data
+            console.log('Technical Stuff page loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username/FileNo:', username);
+        });
+    </script>
+</body>
+</html>

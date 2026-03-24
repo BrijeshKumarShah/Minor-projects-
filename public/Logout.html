@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Logout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/Logout.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text (Go Button Removed) -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="Studentdues.html"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus-Hosted Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="Test Result.html"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="Book Search.html"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="Soft Skills.html"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="Technical Stuff.html"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li class="active"><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Logout - <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Enhanced Logout Content -->
+            <div class="logout-container">
+                <div class="logout-card">
+                    <div class="logout-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h2 class="logout-title">Are you sure you want to logout?</h2>
+                    <p class="logout-message">
+                        You will be logged out of your CollegeERP account. Any unsaved changes will be lost. 
+                        Please make sure to save your work before logging out.
+                    </p>
+                    
+                    <div class="logout-details">
+                        <p><i class="fas fa-user"></i> <strong>User:</strong> <span id="logoutUserName">Loading...</span></p>
+                        <p><i class="fas fa-calendar-alt"></i> <strong>Session:</strong> <span id="logoutSession">Loading...</span></p>
+                        <p><i class="fas fa-clock"></i> <strong>Last Login:</strong> <span id="lastLoginTime">Just now</span></p>
+                    </div>
+                    
+                    <div class="logout-actions">
+                        <button class="btn btn-cancel" id="cancelBtn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button class="btn btn-logout" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get user data from localStorage (set during login)
+        const userType = localStorage.getItem('userType') || 'student';
+        const session = localStorage.getItem('session') || '2023-24';
+        const username = localStorage.getItem('username') || 'Guest User';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            document.getElementById('logoutUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = username;
+            document.getElementById('sessionDisplay').textContent = session;
+            document.getElementById('logoutSession').textContent = session;
+            
+            // Set last login time
+            const lastLogin = localStorage.getItem('lastLogin');
+            if (lastLogin) {
+                document.getElementById('lastLoginTime').textContent = lastLogin;
+            } else {
+                const now = new Date();
+                document.getElementById('lastLoginTime').textContent = now.toLocaleString();
+            }
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due":"Studentdues.html",
+                        "Bus-Hosted Opt":"Bus-Hosted Opt.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Logout functionality
+            const cancelBtn = document.getElementById('cancelBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            cancelBtn.addEventListener('click', function() {
+                // Add animation effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Redirect back to dashboard after a short delay
+                setTimeout(() => {
+                    window.location.href = 'Student Dashboard.html';
+                }, 200);
+            });
+            
+            logoutBtn.addEventListener('click', async function() {
+                // Add animation effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+                
+                // Show logout confirmation with animation
+                const logoutCard = document.querySelector('.logout-card');
+                logoutCard.style.transform = 'scale(0.95)';
+                logoutCard.style.opacity = '0.8';
+                
+                try {
+                    // Call server logout API
+                    const response = await fetch('/api/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    });
+
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Clear user data from localStorage
+                        localStorage.removeItem('userType');
+                        localStorage.removeItem('session');
+                        localStorage.removeItem('username');
+                        localStorage.removeItem('rememberMe');
+                        localStorage.removeItem('savedUsername');
+                        localStorage.removeItem('savedUserType');
+                        
+                        // Show logout confirmation
+                        console.log('Logout successful, redirecting to login page');
+                        
+                        // Redirect to login page
+                        setTimeout(() => {
+                            window.location.href = '/';
+                        }, 500);
+                    } else {
+                        // If API fails, still clear local storage and redirect
+                        localStorage.clear();
+                        window.location.href = '/';
+                    }
+                } catch (error) {
+                    console.error('Logout API error:', error);
+                    // Fallback: Clear local storage and redirect
+                    localStorage.clear();
+                    window.location.href = '/';
+                }
+            });
+            
+            // Simulate loading data
+            console.log('Logout page loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username/FileNo:', username);
+        });
+    </script>
+</body>
+</html>

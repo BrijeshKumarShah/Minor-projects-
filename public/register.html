@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - NRI Compass</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .register-container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 320px; }
+    .register-container h2 { margin-bottom: 1.5rem; }
+    .register-container input { width: 100%; padding: 0.7rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+    .register-container button { width: 100%; padding: 0.7rem; border: none; background: #003366; color: white; font-size: 1rem; border-radius: 4px; cursor: pointer; }
+    .register-container button:hover { background: #0055a5; }
+    .register-container .links { margin-top: 1rem; text-align: center; }
+    .register-container .links a { color: #003366; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <h2>Register</h2>
+    <form id="register-form">
+      <input type="text" name="fullName" placeholder="Full Name" required />
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="text" name="fileNo" placeholder="File No" />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <select name="userType" required>
+        <option value="">Select User Type</option>
+        <option value="student">Student</option>
+        <option value="faculty">Faculty</option>
+        <option value="admin">Admin</option>
+        <option value="principal">Principal</option>
+      </select>
+      <input type="text" name="session" placeholder="Session (eg. 2024-25)" required />
+      <button type="submit">Register</button>
+    </form>
+    <div class="links">
+      <a href="login.html">Already have an account? Login</a>
+    </div>
+  </div>
+</body>
+</html>

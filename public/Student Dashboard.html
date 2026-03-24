@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/Student Dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+                <button class="edit-btn" id="editProfileBtn"><i class="fas fa-edit"></i> Edit</button>
+            </div>
+            
+            <!-- Edit Profile Form -->
+            <div class="edit-form" id="editProfileForm">
+                <input type="text" id="editFileNumber" placeholder="File Number">
+                <input type="text" id="editSession" placeholder="Academic Session">
+                <button id="saveProfileBtn">Save</button>
+                <button class="cancel-btn" id="cancelProfileBtn">Cancel</button>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="#"><i class="fas fa-bus"></i> Bus-Hosted Opt</a></li>
+                <li><a href="#"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="#"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="#"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Student Dashboard - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-btn" id="libraryBtn">
+                    <i class="fas fa-book"></i>
+                    <h3><a href="/Book Search.html">Library</a></h3>
+                    <p>Access library resources</p>
+                </div>
+                <div class="action-btn" id="scheduleBtn">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3><a href="/schedule.html">Schedule</a></h3>
+                    <p>View class timetable</p>
+                </div>
+                 <div class="action-btn" id="feesBtn">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3><a href="/Studentdues.html">Fees</a>  </h3>
+                    <p>Pay fees online</p>
+                </div>
+                <!-- <div class="action-btn" id="examsBtn">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Exams</h3>
+                    <p>Check exam schedule</p>
+                </div> -->
+            </div> 
+            
+            <!-- Attendance Section -->
+            <div class="attendance-section">
+                <h2 class="section-title">
+                    Semester-wise Attendance
+                    <a href="#" class="view-all">View Detailed Report <i class="fas fa-arrow-right"></i></a>
+                    <button class="edit-table-btn" id="editAttendanceBtn"><i class="fas fa-edit"></i> Edit</button>
+                </h2>
+                <table class="attendance-table editable-table" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Total Classes</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semester 1</td>
+                            <td>120</td>
+                            <td>95</td>
+                            <td>25</td>
+                            <td class="attendance-percentage attendance-high">79.2%</td>
+                            <td class="status-high">Good</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 2</td>
+                            <td>115</td>
+                            <td>88</td>
+                            <td>27</td>
+                            <td class="attendance-percentage attendance-medium">76.5%</td>
+                            <td class="status-medium">Average</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 3</td>
+                            <td>130</td>
+                            <td>102</td>
+                            <td>28</td>
+                            <td class="attendance-percentage attendance-high">78.5%</td>
+                            <td class="status-high">Good</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 4</td>
+                            <td>125</td>
+                            <td>90</td>
+                            <td>35</td>
+                            <td class="attendance-percentage attendance-medium">72.0%</td>
+                            <td class="status-medium">Average</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 5</td>
+                            <td>110</td>
+                            <td>75</td>
+                            <td>35</td>
+                            <td class="attendance-percentage attendance-low">68.2%</td>
+                            <td class="status-low">Low</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 6</td>
+                            <td>105</td>
+                            <td>85</td>
+                            <td>20</td>
+                            <td class="attendance-percentage attendance-high">81.0%</td>
+                            <td class="status-high">Good</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 7</td>
+                            <td>100</td>
+                            <td>80</td>
+                            <td>20</td>
+                            <td class="attendance-percentage attendance-high">80.0%</td>
+                            <td class="status-high">Good</td>
+                        </tr>
+                        <tr>
+                            <td>Semester 8</td>
+                            <td>95</td>
+                            <td>70</td>
+                            <td>25</td>
+                            <td class="attendance-percentage attendance-medium">73.7%</td>
+                            <td class="status-medium">Average</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="action-buttons" id="attendanceActionButtons" style="display: none;">
+                    <button class="primary-btn" id="saveAttendanceBtn">Save Changes</button>
+                    <button class="secondary-btn" id="cancelAttendanceBtn">Cancel</button>
+                </div>
+            </div>
+           
+            <!-- Notice Board -->
+            <div class="notice-board">
+                <h2 class="section-title">
+                    Notice Board
+                    <a href="#" class="view-all">View All Notices <i class="fas fa-arrow-right"></i></a>
+                </h2>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 14/02/24</div>
+                    <div class="notice-content">All Students those who are promoted to second and forth semester in academic year 2024-25 are here by informed that the session will be start from 19 fda 2024. Minimum 75% attendance is mandatory</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 19/02/24</div>
+                    <div class="notice-content">All the Students those who are going to be promoted in 1st yr Semester and MCv41 Semester in academic Year 2024-25 are hereby informed that the session will be start from 19/02/2023 and the last date of fee submission & Registration is 2021 Jan 2023.</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 19/02/24</div>
+                    <div class="notice-content">Tuition fee and other fees in Cash Deposit in any case will not be entertained. The fee will only be accepted through online mode Le through Students Registration ID (BIP).</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 14/03/24</div>
+                    <div class="notice-content">All students are strictly instructed to not allowed in the campus a30pm and exit time a30p pm</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 01/04/24</div>
+                    <div class="notice-content">All students are instructed to visit this link for Mid-Sem Time Table (dated 01-04-24). It is mandatory for all students to enter the examination hall at 9:30 AM.</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 26/06/24</div>
+                    <div class="notice-content">Dear Students and Parents, Greetings from NRI Institute of Information Science and Technology, Bhopal. 
+                        This is to inform all Seventh Semester students that the new academic session will commence on 18/07/2024. 
+                        In preparation for the new session, we kindly request all outstanding fees be submitted before 20/07/2024. 
+                        Important Dates: New Session Starts: 18/07/2024 • Fee Submission Deadline: 20/07/2024.
+                         Please ensure that all fees are paid by the deadline to avoid any disruption.</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 09/07/24</div>
+                    <div class="notice-content">Dear Students and Parents, Greetings from NRI Institute of Information Science and Technology, Bhopal. 
+                        For the new session, we kindly request that all outstanding fees be submitted before 20/07/2024. 
+                        Please ensure that all fees are paid by the deadline to avoid any disruption.</div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date"><i class="far fa-calendar-alt"></i> 25/07/24</div>
+                    <div class="notice-content">Subject: Beginning of New Semester. Dear Parents, You are hereby informed that:
+                     1. As per the university ordinance, it is mandatory to have 75% attendance. Students with less than 75% attendance will be debarred from appearing in the upcoming university examination.
+                     2. Students are required to register themselves with the department after payment of fee only. Students without registration may be debarred from attending classes.
+                     3. The last date for fee deposition without late fee is 20th July.</div>
+                </div>
+            </div>
+            
+            <!-- Transactions -->
+            <div class="transactions">
+                <h2 class="section-title">
+                    Last Five Transactions
+                    <a href="#" class="view-all">View Full History <i class="fas fa-arrow-right"></i></a>
+                    <button class="edit-table-btn" id="editTransactionsBtn"><i class="fas fa-edit"></i> Edit</button>
+                </h2>
+                <table class="transaction-table editable-table" id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Receipt No.</th>
+                            <th>Particulars</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>23-09-2023</td>
+                            <td>202333718</td>
+                            <td>Tuition Fee</td>
+                            <td>₹1,350</td>
+                            <td class="status-high">Paid</td>
+                        </tr>
+                        <tr>
+                            <td>30-09-2023</td>
+                            <td>202333999</td>
+                            <td>Hostel Fee</td>
+                            <td>₹2,000</td>
+                            <td class="status-high">Paid</td>
+                        </tr>
+                        <tr>
+                            <td>30-09-2023</td>
+                            <td>202334009</td>
+                            <td>Library Fine</td>
+                            <td>₹250</td>
+                            <td class="status-high">Paid</td>
+                        </tr>
+                        <tr>
+                            <td>12-10-2023</td>
+                            <td>202335086</td>
+                            <td>Exam Fee</td>
+                            <td>₹500</td>
+                            <td class="status-high">Paid</td>
+                        </tr>
+                        <tr>
+                            <td>03-11-2023</td>
+                            <td>202336016</td>
+                            <td>Lab Fee</td>
+                            <td>₹20</td>
+                            <td class="status-high">Paid</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="action-buttons" id="transactionsActionButtons" style="display: none;">
+                    <button class="primary-btn" id="saveTransactionsBtn">Save Changes</button>
+                    <button class="secondary-btn" id="cancelTransactionsBtn">Cancel</button>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Fees Modal -->
+    <div class="modal" id="feesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Fee Payment</h2>
+                <button class="close-btn" id="closeFeesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="feeType">Fee Type</label>
+                    <select id="feeType">
+                        <option value="tuition">Tuition Fee</option>
+                        <option value="hostel">Hostel Fee</option>
+                        <option value="exam">Examination Fee</option>
+                        <option value="library">Library Fee</option>
+                        <option value="other">Other Fees</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feeAmount">Amount (₹)</label>
+                    <input type="number" id="feeAmount" placeholder="Enter amount">
+                </div>
+                <div class="action-buttons">
+                    <button class="primary-btn" id="payFeesBtn">Pay Now</button>
+                    <button class="secondary-btn" id="viewFeeHistoryBtn">View Fee History</button>
+                </div>
+                <div class="results-container" id="feesResults" style="display: none;">
+                    <!-- Fee history will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exams Modal -->
+    <div class="modal" id="examsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Exam Schedule</h2>
+                <button class="close-btn" id="closeExamsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="examType">Exam Type</label>
+                    <select id="examType">
+                        <option value="midterm">Mid-Term</option>
+                        <option value="final">Final</option>
+                        <option value="practical">Practical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="examSemester">Semester</label>
+                    <select id="examSemester">
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="primary-btn" id="viewExamScheduleBtn">View Schedule</button>
+                    <button class="secondary-btn" id="downloadHallTicketBtn">Download Hall Ticket</button>
+                </div>
+                <div class="results-container" id="examsResults" style="display: none;">
+                    <!-- Exam schedule will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Check authentication and get user data from server
+            try {
+                const response = await fetch('/api/auth/check');
+                const authData = await response.json();
+                
+                if (!authData.authenticated) {
+                    // Redirect to login if not authenticated
+                    window.location.href = '/';
+                    return;
+                }
+
+                // Get detailed user data
+                const userResponse = await fetch('/api/auth/user');
+                const userData = await userResponse.json();
+
+                if (userData.success) {
+                    const user = userData.user;
+                    
+                    // Set user information from server
+                    document.getElementById('user-display-name').textContent = user.fullName || user.username;
+                    document.getElementById('welcomeUserName').textContent = user.fullName || user.username;
+                    
+                    // Set file number and session from server data
+                    document.getElementById('fileNumberDisplay').textContent = user.fileNo;
+                    document.getElementById('sessionDisplay').textContent = user.session;
+                    
+                    // Store in localStorage for backward compatibility
+                    localStorage.setItem('userType', user.userType);
+                    localStorage.setItem('session', user.session);
+                    localStorage.setItem('username', user.username);
+                    localStorage.setItem('fullName', user.fullName);
+                    localStorage.setItem('fileNo', user.fileNo);
+
+                    console.log('User data loaded:', user);
+                } else {
+                    throw new Error('Failed to get user data');
+                }
+            } catch (error) {
+                console.error('Authentication check failed:', error);
+                // Fallback to localStorage if available
+                const userType = localStorage.getItem('userType') || 'student';
+                const session = localStorage.getItem('session') || '2023-24';
+                const username = localStorage.getItem('username') || 'Guest User';
+                const fullName = localStorage.getItem('fullName') || username;
+                const fileNo = localStorage.getItem('fileNo') || username;
+
+                document.getElementById('user-display-name').textContent = fullName;
+                document.getElementById('welcomeUserName').textContent = fullName;
+                document.getElementById('fileNumberDisplay').textContent = fileNo;
+                document.getElementById('sessionDisplay').textContent = session;
+            }
+
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due":"Studentdues.html",
+                        "Bus-Hosted Opt":"Bus-Hosted Opt.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                         "Logout": "Logout.html"
+                        
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    const welcomeUserName = document.getElementById('welcomeUserName').textContent;
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + welcomeUserName;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                fetch('/api/auth/logout', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = data.redirectUrl || '/';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Logout error:', error);
+                        window.location.href = '/';
+                    });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Add hover effect to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                });
+            });
+            
+            // Edit Profile Functionality
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            const editProfileForm = document.getElementById('editProfileForm');
+            const saveProfileBtn = document.getElementById('saveProfileBtn');
+            const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+            const editFileNumber = document.getElementById('editFileNumber');
+            const editSession = document.getElementById('editSession');
+            
+            editProfileBtn.addEventListener('click', () => {
+                editProfileForm.style.display = 'block';
+                editFileNumber.value = document.getElementById('fileNumberDisplay').textContent;
+                editSession.value = document.getElementById('sessionDisplay').textContent;
+            });
+            
+            saveProfileBtn.addEventListener('click', async () => {
+                const newFileNumber = editFileNumber.value.trim();
+                const newSession = editSession.value.trim();
+                
+                if (newFileNumber && newSession) {
+                    try {
+                        // Update on server
+                        const response = await fetch('/api/user/profile', {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                fileNo: newFileNumber,
+                                session: newSession
+                            })
+                        });
+                        
+                        const result = await response.json();
+                        
+                        if (result.success) {
+                            document.getElementById('fileNumberDisplay').textContent = newFileNumber;
+                            document.getElementById('sessionDisplay').textContent = newSession;
+                            
+                            // Update localStorage
+                            localStorage.setItem('fileNo', newFileNumber);
+                            localStorage.setItem('session', newSession);
+                            
+                            editProfileForm.style.display = 'none';
+                            alert('Profile updated successfully!');
+                        } else {
+                            alert('Failed to update profile: ' + result.message);
+                        }
+                    } catch (error) {
+                        console.error('Update profile error:', error);
+                        alert('Error updating profile. Please try again.');
+                    }
+                } else {
+                    alert('Please fill in all fields');
+                }
+            });
+            
+            cancelProfileBtn.addEventListener('click', () => {
+                editProfileForm.style.display = 'none';
+            });
+            
+            // Edit Attendance Table Functionality
+            const editAttendanceBtn = document.getElementById('editAttendanceBtn');
+            const attendanceTable = document.getElementById('attendanceTable');
+            const saveAttendanceBtn = document.getElementById('saveAttendanceBtn');
+            const cancelAttendanceBtn = document.getElementById('cancelAttendanceBtn');
+            const attendanceActionButtons = document.getElementById('attendanceActionButtons');
+            
+            let originalAttendanceData = [];
+            
+            editAttendanceBtn.addEventListener('click', () => {
+                // Store original data
+                originalAttendanceData = [];
+                const rows = attendanceTable.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const rowData = Array.from(cells).map(cell => cell.textContent);
+                    originalAttendanceData.push(rowData);
+                });
+                
+                // Make table editable
+                const editableCells = attendanceTable.querySelectorAll('tbody td:not(:first-child):not(:last-child)');
+                editableCells.forEach(cell => {
+                    cell.setAttribute('contenteditable', 'true');
+                });
+                
+                // Show action buttons
+                attendanceActionButtons.style.display = 'flex';
+                editAttendanceBtn.style.display = 'none';
+            });
+            
+            saveAttendanceBtn.addEventListener('click', () => {
+                // Calculate percentages and update status
+                const rows = attendanceTable.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const totalClasses = parseInt(cells[1].textContent);
+                    const present = parseInt(cells[2].textContent);
+                    
+                    if (!isNaN(totalClasses) && !isNaN(present)) {
+                        const percentage = (present / totalClasses * 100).toFixed(1);
+                        cells[4].textContent = percentage + '%';
+                        
+                        // Update status
+                        if (percentage >= 75) {
+                            cells[5].textContent = 'Good';
+                            cells[5].className = 'status-high';
+                            cells[4].className = 'attendance-percentage attendance-high';
+                        } else if (percentage >= 60) {
+                            cells[5].textContent = 'Average';
+                            cells[5].className = 'status-medium';
+                            cells[4].className = 'attendance-percentage attendance-medium';
+                        } else {
+                            cells[5].textContent = 'Low';
+                            cells[5].className = 'status-low';
+                            cells[4].className = 'attendance-percentage attendance-low';
+                        }
+                    }
+                });
+                
+                // Make table non-editable
+                const editableCells = attendanceTable.querySelectorAll('tbody td');
+                editableCells.forEach(cell => {
+                    cell.removeAttribute('contenteditable');
+                });
+                
+                // Hide action buttons
+                attendanceActionButtons.style.display = 'none';
+                editAttendanceBtn.style.display = 'inline-block';
+                
+                alert('Attendance data updated successfully!');
+            });
+            
+            cancelAttendanceBtn.addEventListener('click', () => {
+                // Restore original data
+                const rows = attendanceTable.querySelectorAll('tbody tr');
+                rows.forEach((row, rowIndex) => {
+                    const cells = row.querySelectorAll('td');
+                    cells.forEach((cell, cellIndex) => {
+                        cell.textContent = originalAttendanceData[rowIndex][cellIndex];
+                    });
+                });
+                
+                // Make table non-editable
+                const editableCells = attendanceTable.querySelectorAll('tbody td');
+                editableCells.forEach(cell => {
+                    cell.removeAttribute('contenteditable');
+                });
+                
+                // Hide action buttons
+                attendanceActionButtons.style.display = 'none';
+                editAttendanceBtn.style.display = 'inline-block';
+            });
+            
+            // Edit Transactions Table Functionality
+            const editTransactionsBtn = document.getElementById('editTransactionsBtn');
+            const transactionsTable = document.getElementById('transactionsTable');
+            const saveTransactionsBtn = document.getElementById('saveTransactionsBtn');
+            const cancelTransactionsBtn = document.getElementById('cancelTransactionsBtn');
+            const transactionsActionButtons = document.getElementById('transactionsActionButtons');
+            
+            let originalTransactionsData = [];
+            
+            editTransactionsBtn.addEventListener('click', () => {
+                // Store original data
+                originalTransactionsData = [];
+                const rows = transactionsTable.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const rowData = Array.from(cells).map(cell => cell.textContent);
+                    originalTransactionsData.push(rowData);
+                });
+                
+                // Make table editable
+                const editableCells = transactionsTable.querySelectorAll('tbody td:not(:last-child)');
+                editableCells.forEach(cell => {
+                    cell.setAttribute('contenteditable', 'true');
+                });
+                
+                // Show action buttons
+                transactionsActionButtons.style.display = 'flex';
+                editTransactionsBtn.style.display = 'none';
+            });
+            
+            saveTransactionsBtn.addEventListener('click', () => {
+                // Make table non-editable
+                const editableCells = transactionsTable.querySelectorAll('tbody td');
+                editableCells.forEach(cell => {
+                    cell.removeAttribute('contenteditable');
+                });
+                
+                // Hide action buttons
+                transactionsActionButtons.style.display = 'none';
+                editTransactionsBtn.style.display = 'inline-block';
+                
+                alert('Transactions data updated successfully!');
+            });
+            
+            cancelTransactionsBtn.addEventListener('click', () => {
+                // Restore original data
+                const rows = transactionsTable.querySelectorAll('tbody tr');
+                rows.forEach((row, rowIndex) => {
+                    const cells = row.querySelectorAll('td');
+                    cells.forEach((cell, cellIndex) => {
+                        cell.textContent = originalTransactionsData[rowIndex][cellIndex];
+                    });
+                });
+                
+                // Make table non-editable
+                const editableCells = transactionsTable.querySelectorAll('tbody td');
+                editableCells.forEach(cell => {
+                    cell.removeAttribute('contenteditable');
+                });
+                
+                // Hide action buttons
+                transactionsActionButtons.style.display = 'none';
+                editTransactionsBtn.style.display = 'inline-block';
+            });
+            
+            // Quick Actions Modal Functionality
+            const libraryBtn = document.getElementById('libraryBtn');
+            const scheduleBtn = document.getElementById('scheduleBtn');
+            const feesBtn = document.getElementById('feesBtn');
+            const examsBtn = document.getElementById('examsBtn');
+            
+            const libraryModal = document.getElementById('libraryModal');
+            const scheduleModal = document.getElementById('scheduleModal');
+            const feesModal = document.getElementById('feesModal');
+            const examsModal = document.getElementById('examsModal');
+            
+            const closeLibraryModal = document.getElementById('closeLibraryModal');
+            const closeScheduleModal = document.getElementById('closeScheduleModal');
+            const closeFeesModal = document.getElementById('closeFeesModal');
+            const closeExamsModal = document.getElementById('closeExamsModal');
+            
+            // Library Modal
+            libraryBtn.addEventListener('click', () => {
+                libraryModal.style.display = 'flex';
+            });
+            
+            closeLibraryModal.addEventListener('click', () => {
+                libraryModal.style.display = 'none';
+                document.getElementById('libraryResults').style.display = 'none';
+            });
+            
+            // Schedule Modal
+            scheduleBtn.addEventListener('click', () => {
+                scheduleModal.style.display = 'flex';
+            });
+            
+            closeScheduleModal.addEventListener('click', () => {
+                scheduleModal.style.display = 'none';
+                document.getElementById('scheduleResults').style.display = 'none';
+            });
+            
+            // Fees Modal
+            feesBtn.addEventListener('click', () => {
+                feesModal.style.display = 'flex';
+            });
+            
+            closeFeesModal.addEventListener('click', () => {
+                feesModal.style.display = 'none';
+                document.getElementById('feesResults').style.display = 'none';
+            });
+            
+            // Exams Modal
+            examsBtn.addEventListener('click', () => {
+                examsModal.style.display = 'flex';
+            });
+            
+            closeExamsModal.addEventListener('click', () => {
+                examsModal.style.display = 'none';
+                document.getElementById('examsResults').style.display = 'none';
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === libraryModal) {
+                    libraryModal.style.display = 'none';
+                    document.getElementById('libraryResults').style.display = 'none';
+                }
+                if (event.target === scheduleModal) {
+                    scheduleModal.style.display = 'none';
+                    document.getElementById('scheduleResults').style.display = 'none';
+                }
+                if (event.target === feesModal) {
+                    feesModal.style.display = 'none';
+                    document.getElementById('feesResults').style.display = 'none';
+                }
+                if (event.target === examsModal) {
+                    examsModal.style.display = 'none';
+                    document.getElementById('examsResults').style.display = 'none';
+                }
+            });
+            
+            // Library Functionality
+            const searchBooksBtn = document.getElementById('searchBooksBtn');
+            const viewIssuedBooksBtn = document.getElementById('viewIssuedBooksBtn');
+            const libraryResults = document.getElementById('libraryResults');
+            
+            searchBooksBtn.addEventListener('click', () => {
+                const searchTerm = document.getElementById('bookSearch').value;
+                const category = document.getElementById('bookCategory').value;
+                
+                if (!searchTerm) {
+                    alert('Please enter a search term');
+                    return;
+                }
+                
+                // Simulate search results
+                libraryResults.style.display = 'block';
+            });
+            
+            // Schedule Functionality
+            const viewScheduleBtn = document.getElementById('viewScheduleBtn');
+            const downloadTimetableBtn = document.getElementById('downloadTimetableBtn');
+            const scheduleResults = document.getElementById('scheduleResults');
+            
+            viewScheduleBtn.addEventListener('click', () => {
+                const semester = document.getElementById('scheduleSemester').value;
+                const date = document.getElementById('scheduleDate').value;
+                
+                // Simulate schedule data
+                scheduleResults.innerHTML = `
+                    <h3>Class Schedule for Semester ${semester}</h3>
+                   <table class="schedule-table">
+                            <thead>
+                            <tr>
+                                  <th>Time</th>
+                                  <th>Monday</th>
+                                  <th>Tuesday</th>
+                                  <th>Wednesday</th>
+                                  <th>Thursday</th>
+                                  <th>Friday</th>
+                                  <th>saturday</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                             <tr>
+                                  <td>9:45-10:45</td>
+                                  <td>Mathematics-I</td>
+                                  <td>Physics</td>
+                                  <td>Chemistry</td>
+                                  <td>Programming in C</td>
+                                  <td>English</td>
+                            </tr>
+                            <tr>
+                                  <td>10:45-11:45</td>
+                                  <td>Engineering Drawing</td>
+                                  <td>Mathematics-I</td>
+                                  <td>Physics</td>
+                                  <td>Chemistry</td>
+                                  <td>Programming in C</td>
+                            </tr>
+                            <tr>
+                                  <td>11:45-12:45</td>
+                                  <td colspan="5" style="text-align: center;">LUNCH BREAK</td>
+                            </tr>
+                            <tr>
+                                  <td>12:45-1:45</td>
+                                  <td>Physics Lab</td>
+                                  <td>Chemistry Lab</td>
+                                  <td>Programming Lab</td>
+                                  <td>Workshop</td>
+                                  <td>English Lab</td>
+                            </tr>
+                            <tr>
+                                  <td>1:45-2:45</td>
+                                  <td>Chemistry</td>
+                                  <td>Programming in C</td>
+                                  <td>English</td>
+                                  <td>Mathematics-I</td>
+                                  <td>Physics</td>
+                            </tr>
+                            <tr>
+                                  <td>2:45-3:45</td>
+                                  <td>Workshop</td>
+                                  <td>Physics Lab</td>
+                                  <td>Chemistry Lab</td>
+                                  <td>Programming Lab</td>
+                                  <td>Mathematics-I</td>
+                            </tr>
+                            <tr>
+                                  <td>3:45-4:25</td>
+                                  <td>Tutorial</td>
+                                  <td>Tutorial</td>
+                                  <td>Tutorial</td>
+                                  <td>Tutorial</td>
+                                  <td>Tutorial</td>
+                            </tr>
+                         </tbody>
+                    </table>
+                `;
+                scheduleResults.style.display = 'block';
+            });
+            
+            downloadTimetableBtn.addEventListener('click', () => {
+                alert('Timetable download initiated. Please check your downloads folder.');
+            });
+            
+            // Fees Functionality
+            const payFeesBtn = document.getElementById('payFeesBtn');
+            const viewFeeHistoryBtn = document.getElementById('viewFeeHistoryBtn');
+            const feesResults = document.getElementById('feesResults');
+            
+            payFeesBtn.addEventListener('click', () => {
+                const feeType = document.getElementById('feeType').value;
+                const amount = document.getElementById('feeAmount').value;
+                
+                if (!amount || amount <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                
+                // Simulate payment processing
+                feesResults.innerHTML = `
+                    <div class="payment-success">
+                        <h3>Payment Successful!</h3>
+                        <p>Your ${feeType} payment of ₹${amount} has been processed successfully.</p>
+                        <p>Transaction ID: TXN${Date.now()}</p>
+                    </div>
+                `;
+                feesResults.style.display = 'block';
+                
+                // Reset form
+                document.getElementById('feeAmount').value = '';
+            });
+            
+            viewFeeHistoryBtn.addEventListener('click', () => {
+                // Simulate fee history
+                feesResults.innerHTML = `
+                    <h3>Fee Payment History</h3>
+                    <div class="result-item">
+                        <h4>Tuition Fee - Semester 5</h4>
+                        <p><strong>Date:</strong> 15/08/2023</p>
+                        <p><strong>Amount:</strong> ₹15,000</p>
+                        <p><strong>Status:</strong> Paid</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Hostel Fee</h4>
+                        <p><strong>Date:</strong> 10/07/2023</p>
+                        <p><strong>Amount:</strong> ₹8,000</p>
+                        <p><strong>Status:</strong> Paid</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Examination Fee</h4>
+                        <p><strong>Date:</strong> 05/06/2023</p>
+                        <p><strong>Amount:</strong> ₹2,500</p>
+                        <p><strong>Status:</strong> Paid</p>
+                    </div>
+                `;
+                feesResults.style.display = 'block';
+            });
+            
+            // Exams Functionality
+            const viewExamScheduleBtn = document.getElementById('viewExamScheduleBtn');
+            const downloadHallTicketBtn = document.getElementById('downloadHallTicketBtn');
+            const examsResults = document.getElementById('examsResults');
+            
+            viewExamScheduleBtn.addEventListener('click', () => {
+                const examType = document.getElementById('examType').value;
+                const semester = document.getElementById('examSemester').value;
+                
+                // Simulate exam schedule
+                examsResults.innerHTML = `
+                    <h3>${examType.charAt(0).toUpperCase() + examType.slice(1)} Exam Schedule - Semester ${semester}</h3>
+                    <div class="exam-card">
+                        <h4>Mathematics</h4>
+                        <p><strong>Date:</strong> <span class="exam-date">15 December 2023</span></p>
+                        <p><strong>Time:</strong> 9:00 AM - 12:00 PM</p>
+                        <p><strong>Venue:</strong> Hall A</p>
+                    </div>
+                    <div class="exam-card">
+                        <h4>Computer Science</h4>
+                        <p><strong>Date:</strong> <span class="exam-date">17 December 2023</span></p>
+                        <p><strong>Time:</strong> 9:00 AM - 12:00 PM</p>
+                        <p><strong>Venue:</strong> Hall B</p>
+                    </div>
+                    <div class="exam-card">
+                        <h4>Physics</h4>
+                        <p><strong>Date:</strong> <span class="exam-date">19 December 2023</span></p>
+                        <p><strong>Time:</strong> 2:00 PM - 5:00 PM</p>
+                        <p><strong>Venue:</strong> Hall C</p>
+                    </div>
+                    <div class="exam-card">
+                        <h4>Chemistry</h4>
+                        <p><strong>Date:</strong> <span class="exam-date">21 December 2023</span></p>
+                        <p><strong>Time:</strong> 2:00 PM - 5:00 PM</p>
+                        <p><strong>Venue:</strong> Hall D</p>
+                    </div>
+                `;
+                examsResults.style.display = 'block';
+            });
+            
+            downloadHallTicketBtn.addEventListener('click', () => {
+                alert('Hall ticket download initiated. Please check your downloads folder.');
+            });
+
+            // Network status monitoring
+            window.addEventListener('online', function() {
+                console.log('Connection restored');
+            });
+
+            window.addEventListener('offline', function() {
+                alert('You are offline. Some features may not work properly.');
+            });
+        });
+    </script>
+</body>
+</html>

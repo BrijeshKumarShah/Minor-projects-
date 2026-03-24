@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeERP - Book Search</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/Book Search.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <p></p>
+            </div>
+            
+            <!-- Logo Section with Text (Go Button Removed) -->
+            <div class="logo-section">
+                <img src="niist_logo.png" alt="NIIST Logo" class="logo-image">
+                <div class="logo-text">
+                    <h3 id="displayTitle"><span id="fileNumberDisplay">Loading...</span></h3>
+                    <p id="displaySubtitle">(<span id="sessionDisplay">Loading...</span>)</p>
+                </div>
+            </div>
+            
+            <div class="academic-year">
+                <h3>MAIN NAVIGATION</h3>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="Student Dashboard.html"><i class="fas fa-tachometer-alt"></i>Student Dashboard</a></li>
+                <li><a href="Studentdues.html"><i class="fas fa-money-bill-wave"></i> Student Due</a></li>
+                <li><a href="Bus-Hosted Opt.html"><i class="fas fa-bus"></i> Bus-Hosted Opt</a></li>
+                <li><a href="Student Profile.html"><i class="fas fa-user-graduate"></i> Student Profile</a></li>
+                <li><a href="Questionpaper.html"><i class="fas fa-file-alt"></i> Question Paper</a></li>
+                <li><a href="Test Result.html"><i class="fas fa-chart-bar"></i> Test Result</a></li>
+                <li class="active"><a href="#"><i class="fas fa-book"></i> Book Search</a></li>
+                <li><a href="Soft Skills.html"><i class="fas fa-comments"></i> Soft Skills</a></li>
+                <li><a href="Technical Stuff.html"><i class="fas fa-laptop-code"></i> Technical Stuff</a></li>
+                <li><a href="Change Password.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li><a href="Logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Book Search - Welcome, <span id="welcomeUserName">Student</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="toggle-btn"><i class="fas fa-bars"></i></button>
+                    <div class="my">Collage_ERP</div>
+                    <div class="nav-title">NRI Institute of Information Science and Technology</div>
+                </div>
+                <div class="nav-right">
+                    <i class="fas fa-envelope"></i>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-flag"></i>
+                    <img src="1.jpg" alt="Profile" class="nav-profile">
+                    <span class="user-name" id="user-display-name">Loading...</span>
+                </div>
+            </nav>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search by title, author, ISBN, or subject...">
+                        <div class="search-icon"><i class="fas fa-search"></i></div>
+                    </div>
+                    <div class="filter-dropdown">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="computer">Computer Science</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="literature">Literature</option>
+                            <option value="history">History</option>
+                            <option value="management">Management</option>
+                            <option value="biology">Biology</option>
+                            <option value="economics">Economics</option>
+                            <option value="programming">Programming</option>
+                            <option value="school">School Textbooks</option>
+                        </select>
+                    </div>
+                    <button class="search-btn" id="searchButton">Search</button>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-btn active" data-filter="all">All Books</div>
+                    <div class="filter-btn" data-filter="available">Available</div>
+                    <div class="filter-btn" data-filter="borrowed">Borrowed</div>
+                    <div class="filter-btn" data-filter="new">New Arrivals</div>
+                    <div class="filter-btn" data-filter="popular">Popular</div>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h2>Search Results</h2>
+                    <div class="results-count">Showing <span id="resultsCount">0</span> books</div>
+                    <div class="sort-options">
+                        <label for="sortBy">Sort by:</label>
+                        <select id="sortBy">
+                            <option value="title">Title</option>
+                            <option value="author">Author</option>
+                            <option value="year">Publication Year</option>
+                            <option value="popularity">Popularity</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="books-grid" id="booksGrid">
+                    <!-- Books will be dynamically inserted here -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 CollegeERP - Student Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Book Details Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="book-detail-header">
+                <div class="book-detail-image">
+                    <img id="modalBookImage" src="" alt="Book Cover">
+                </div>
+                <div class="book-detail-info">
+                    <h2 class="book-detail-title" id="modalBookTitle">Book Title</h2>
+                    <p class="book-detail-author" id="modalBookAuthor">Author Name</p>
+                    <div class="book-detail-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">ISBN:</span>
+                            <span id="modalBookIsbn">1234567890</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Publisher:</span>
+                            <span id="modalBookPublisher">Publisher Name</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Year:</span>
+                            <span id="modalBookYear">2023</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Pages:</span>
+                            <span id="modalBookPages">350</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Category:</span>
+                            <span id="modalBookCategory">Computer Science</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Location:</span>
+                            <span id="modalBookLocation">Shelf A-12</span>
+                        </div>
+                    </div>
+                    <div class="book-availability">
+                        <div class="availability-status status-available" id="modalBookStatus">Available</div>
+                        <div id="modalBookDueDate"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="book-description">
+                <h3>Description</h3>
+                <p id="modalBookDescription">This is a detailed description of the book. It provides an overview of the content, topics covered, and other relevant information about the book.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn borrow-modal-btn" id="borrowBookBtn">Borrow This Book</button>
+                <button class="modal-btn close-modal-btn" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced book data with 100+ books across various categories
+        const books = [
+            // Computer Science Books
+            {
+                id: 1,
+                title: "Introduction to Algorithms",
+                author: "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
+                isbn: "9780262033848",
+                publisher: "MIT Press",
+                year: 2009,
+                pages: 1292,
+                category: "computer",
+                location: "Shelf A-12",
+                status: "available",
+                description: "A comprehensive introduction to the modern study of computer algorithms. It covers a broad range of algorithms in depth, yet makes their design and analysis accessible to all levels of readers.",
+                image: "https://m.media-amazon.com/images/I/61Pgdn8Ys-L._SL1500_.jpg",
+                popularity: 95
+            },
+            {
+                id: 2,
+                title: "Clean Code: A Handbook of Agile Software Craftsmanship",
+                author: "Robert C. Martin",
+                isbn: "9780132350884",
+                publisher: "Prentice Hall",
+                year: 2008,
+                pages: 464,
+                category: "computer",
+                location: "Shelf A-15",
+                status: "borrowed",
+                dueDate: "2024-03-15",
+                description: "Even bad code can function. But if code isn't clean, it can bring a development organization to its knees. This book is a must for any developer, software engineer, project manager, team lead, or systems analyst with an interest in producing better code.",
+                image: "https://m.media-amazon.com/images/I/51E2055ZGUL._SL1000_.jpg",
+                popularity: 88
+            },
+            {
+                id: 3,
+                title: "The Pragmatic Programmer",
+                author: "Andrew Hunt, David Thomas",
+                isbn: "9780201616224",
+                publisher: "Addison-Wesley",
+                year: 1999,
+                pages: 352,
+                category: "computer",
+                location: "Shelf A-18",
+                status: "available",
+                description: "This book is a short, focused collection of tips and techniques for improving the development process. It covers topics ranging from personal responsibility and career development to architectural techniques for keeping your code flexible and easy to adapt and reuse.",
+                image: "https://m.media-amazon.com/images/I/71f743sOPoL._SL1500_.jpg",
+                popularity: 92
+            },
+            {
+                id: 4,
+                title: "Design Patterns: Elements of Reusable Object-Oriented Software",
+                author: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+                isbn: "9780201633610",
+                publisher: "Addison-Wesley",
+                year: 1994,
+                pages: 395,
+                category: "computer",
+                location: "Shelf A-20",
+                status: "available",
+                description: "Capturing a wealth of experience about the design of object-oriented software, four top-notch designers present a catalog of simple and succinct solutions to commonly occurring design problems.",
+                image: "https://m.media-amazon.com/images/I/51szD9HC9pL._SL1000_.jpg",
+                popularity: 85
+            },
+            {
+                id: 5,
+                title: "Structure and Interpretation of Computer Programs",
+                author: "Harold Abelson, Gerald Jay Sussman, Julie Sussman",
+                isbn: "9780262510875",
+                publisher: "MIT Press",
+                year: 1996,
+                pages: 657,
+                category: "computer",
+                location: "Shelf A-22",
+                status: "borrowed",
+                dueDate: "2024-03-20",
+                description: "This textbook is an introduction to computer programming that emphasizes the central role of functions in programming. It focuses on the idea of abstraction, allowing programmers to build more complex programs while controlling complexity.",
+                image: "https://th.bing.com/th/id/OIP.q0ZblWlfvhSpMc_zJqxmzwAAAA?w=202&h=304&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+                popularity: 78
+            },
+            {
+                id: 6,
+                title: "Computer Networks",
+                author: "Andrew S. Tanenbaum",
+                isbn: "9780132126953",
+                publisher: "Pearson",
+                year: 2010,
+                pages: 960,
+                category: "computer",
+                location: "Shelf A-25",
+                status: "available",
+                description: "A comprehensive introduction to computer networking concepts, protocols, and technologies. Covers everything from the physical layer to application layer protocols.",
+                image: "https://www.bing.com/th/id/OIP.1Q-d750tCZT17zmquxbCwgHaJI?w=171&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2",
+                popularity: 82
+            },
+            {
+                id: 7,
+                title: "Database System Concepts",
+                author: "Abraham Silberschatz, Henry F. Korth, S. Sudarshan",
+                isbn: "9780073523323",
+                publisher: "McGraw-Hill",
+                year: 2010,
+                pages: 1344,
+                category: "computer",
+                location: "Shelf A-28",
+                status: "available",
+                description: "Comprehensive coverage of database system concepts, focusing on database design, languages, and system implementation.",
+                image: "https://m.media-amazon.com/images/I/51z4h8GpXQL._SL1000_.jpg",
+                popularity: 79
+            },
+            {
+                id: 8,
+                title: "Artificial Intelligence: A Modern Approach",
+                author: "Stuart Russell, Peter Norvig",
+                isbn: "9780136042594",
+                publisher: "Pearson",
+                year: 2009,
+                pages: 1152,
+                category: "computer",
+                location: "Shelf A-30",
+                status: "borrowed",
+                dueDate: "2024-03-25",
+                description: "The leading textbook in artificial intelligence. Covers the theory and practice of AI, including problem-solving, knowledge representation, planning, and machine learning.",
+                image: "https://m.media-amazon.com/images/I/81C7Fq5b0mL._SL1500_.jpg",
+                popularity: 90
+            },
+            {
+                id: 9,
+                title: "Operating System Concepts",
+                author: "Abraham Silberschatz, Peter B. Galvin, Greg Gagne",
+                isbn: "9781118063330",
+                publisher: "Wiley",
+                year: 2012,
+                pages: 976,
+                category: "computer",
+                location: "Shelf A-32",
+                status: "available",
+                description: "Comprehensive coverage of the fundamental concepts of operating systems, including process management, memory management, file systems, and security.",
+                image: "https://m.media-amazon.com/images/I/71tGf7-YttL._SL1500_.jpg",
+                popularity: 81
+            },
+            {
+                id: 10,
+                title: "Computer Organization and Design",
+                author: "David A. Patterson, John L. Hennessy",
+                isbn: "9780123747501",
+                publisher: "Morgan Kaufmann",
+                year: 2013,
+                pages: 800,
+                category: "computer",
+                location: "Shelf A-35",
+                status: "available",
+                description: "Presents the fundamentals of hardware technologies, assembly language, computer arithmetic, pipelining, and memory hierarchies.",
+                image: "https://m.media-amazon.com/images/I/71rzkxQO3+L._SL1500_.jpg",
+                popularity: 77
+            },
+            // Mathematics Books
+            {
+                id: 11,
+                title: "Calculus: Early Transcendentals",
+                author: "James Stewart",
+                isbn: "9781285741550",
+                publisher: "Cengage Learning",
+                year: 2015,
+                pages: 1368,
+                category: "mathematics",
+                location: "Shelf B-05",
+                status: "available",
+                description: "This textbook successfully bridges the gap between the traditional calculus course and the more abstract concepts typically encountered in advanced mathematics courses. It provides a solid foundation in calculus concepts.",
+                image: "https://m.media-amazon.com/images/I/81lG+-e++JL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 12,
+                title: "Linear Algebra and Its Applications",
+                author: "David C. Lay",
+                isbn: "9780321385178",
+                publisher: "Pearson",
+                year: 2011,
+                pages: 576,
+                category: "mathematics",
+                location: "Shelf B-08",
+                status: "available",
+                description: "A comprehensive introduction to linear algebra, with an emphasis on applications and conceptual understanding.",
+                image: "https://m.media-amazon.com/images/I/81vESrG1URL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 13,
+                title: "Discrete Mathematics and Its Applications",
+                author: "Kenneth H. Rosen",
+                isbn: "9780073383095",
+                publisher: "McGraw-Hill",
+                year: 2011,
+                pages: 1072,
+                category: "mathematics",
+                location: "Shelf B-10",
+                status: "borrowed",
+                dueDate: "2024-03-18",
+                description: "A comprehensive introduction to the concepts of discrete mathematics, with applications in computer science and engineering.",
+                image: "https://m.media-amazon.com/images/I/81cQ+Q+Z8SL._SL1500_.jpg",
+                popularity: 80
+            },
+            {
+                id: 14,
+                title: "Probability and Statistics for Engineering and the Sciences",
+                author: "Jay L. Devore",
+                isbn: "9781305251809",
+                publisher: "Cengage Learning",
+                year: 2015,
+                pages: 768,
+                category: "mathematics",
+                location: "Shelf B-12",
+                status: "available",
+                description: "This comprehensive introduction to probability and statistics emphasizes concepts, models, and methodology rather than theory.",
+                image: "https://m.media-amazon.com/images/I/81T7YVZJ8LL._SL1500_.jpg",
+                popularity: 73
+            },
+            {
+                id: 15,
+                title: "Numerical Analysis",
+                author: "Richard L. Burden, J. Douglas Faires",
+                isbn: "9781305253667",
+                publisher: "Cengage Learning",
+                year: 2015,
+                pages: 896,
+                category: "mathematics",
+                location: "Shelf B-15",
+                status: "available",
+                description: "This well-respected text introduces the theory and application of modern numerical approximation techniques to students taking a one- or two-semester course in numerical analysis.",
+                image: "https://m.media-amazon.com/images/I/81j6z+-d2eL._SL1500_.jpg",
+                popularity: 70
+            },
+            // Physics Books
+            {
+                id: 16,
+                title: "University Physics with Modern Physics",
+                author: "Hugh D. Young, Roger A. Freedman",
+                isbn: "9780321973610",
+                publisher: "Pearson",
+                year: 2015,
+                pages: 1592,
+                category: "physics",
+                location: "Shelf C-10",
+                status: "available",
+                description: "This textbook is known for its clear and thorough narrative, as well as its uniquely broad, deep, and thoughtful sets of worked examples that provide students with key tools for developing both conceptual understanding and problem-solving skills.",
+                image: "https://m.media-amazon.com/images/I/81eGqDdN0+L._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 17,
+                title: "Fundamentals of Physics",
+                author: "David Halliday, Robert Resnick, Jearl Walker",
+                isbn: "9781118230718",
+                publisher: "Wiley",
+                year: 2013,
+                pages: 1456,
+                category: "physics",
+                location: "Shelf C-12",
+                status: "available",
+                description: "This book offers a comprehensive, accurate, and engaging introduction to physics concepts and applications.",
+                image: "https://m.media-amazon.com/images/I/81vV1pCb0+L._SL1500_.jpg",
+                popularity: 74
+            },
+            {
+                id: 18,
+                title: "Introduction to Electrodynamics",
+                author: "David J. Griffiths",
+                isbn: "9781108420419",
+                publisher: "Cambridge University Press",
+                year: 2017,
+                pages: 624,
+                category: "physics",
+                location: "Shelf C-15",
+                status: "borrowed",
+                dueDate: "2024-03-22",
+                description: "This well-known undergraduate electrodynamics textbook is now available in a more affordable printing from Cambridge University Press.",
+                image: "https://m.media-amazon.com/images/I/71vKL0R0wfL._SL1500_.jpg",
+                popularity: 79
+            },
+            {
+                id: 19,
+                title: "Quantum Mechanics: Concepts and Applications",
+                author: "Nouredine Zettili",
+                isbn: "9780470026793",
+                publisher: "Wiley",
+                year: 2009,
+                pages: 688,
+                category: "physics",
+                location: "Shelf C-18",
+                status: "available",
+                description: "A comprehensive introduction to the concepts and applications of quantum mechanics, with numerous examples and problems.",
+                image: "https://m.media-amazon.com/images/I/71YyGk6G3XL._SL1500_.jpg",
+                popularity: 72
+            },
+            {
+                id: 20,
+                title: "Thermal Physics",
+                author: "Charles Kittel, Herbert Kroemer",
+                isbn: "9780716710882",
+                publisher: "W. H. Freeman",
+                year: 1980,
+                pages: 496,
+                category: "physics",
+                location: "Shelf C-20",
+                status: "available",
+                description: "A classic text on thermal physics, covering thermodynamics and statistical mechanics.",
+                image: "https://m.media-amazon.com/images/I/71vKL0R0wfL._SL1500_.jpg",
+                popularity: 68
+            },
+            // Chemistry Books
+            {
+                id: 21,
+                title: "Organic Chemistry",
+                author: "Paula Yurkanis Bruice",
+                isbn: "9780321803221",
+                publisher: "Pearson",
+                year: 2016,
+                pages: 1344,
+                category: "chemistry",
+                location: "Shelf D-08",
+                status: "borrowed",
+                dueDate: "2024-03-18",
+                description: "This textbook provides a fresh approach to the teaching of organic chemistry by emphasizing reactivity and mechanism, while also providing a comprehensive coverage of the subject.",
+                image: "https://m.media-amazon.com/images/I/81zqV1Jd4+L._SL1500_.jpg",
+                popularity: 70
+            },
+            {
+                id: 22,
+                title: "Physical Chemistry",
+                author: "Peter Atkins, Julio de Paula",
+                isbn: "9780199697403",
+                publisher: "Oxford University Press",
+                year: 2014,
+                pages: 972,
+                category: "chemistry",
+                location: "Shelf D-10",
+                status: "available",
+                description: "A comprehensive and modern introduction to physical chemistry, with an emphasis on developing a deep understanding of the fundamental principles.",
+                image: "https://m.media-amazon.com/images/I/81vklVp3R4L._SL1500_.jpg",
+                popularity: 73
+            },
+            {
+                id: 23,
+                title: "Inorganic Chemistry",
+                author: "Gary L. Miessler, Paul J. Fischer, Donald A. Tarr",
+                isbn: "9780321811059",
+                publisher: "Pearson",
+                year: 2013,
+                pages: 720,
+                category: "chemistry",
+                location: "Shelf D-12",
+                status: "available",
+                description: "A modern approach to inorganic chemistry, with an emphasis on symmetry, bonding, and reactivity.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 69
+            },
+            {
+                id: 24,
+                title: "Analytical Chemistry",
+                author: "Gary D. Christian, Purnendu K. Dasgupta, Kevin A. Schug",
+                isbn: "9780470887578",
+                publisher: "Wiley",
+                year: 2013,
+                pages: 784,
+                category: "chemistry",
+                location: "Shelf D-15",
+                status: "available",
+                description: "A comprehensive introduction to the principles and practices of analytical chemistry.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 67
+            },
+            {
+                id: 25,
+                title: "Biochemistry",
+                author: "Jeremy M. Berg, John L. Tymoczko, Gregory J. Gatto, Lubert Stryer",
+                isbn: "9781464126109",
+                publisher: "W. H. Freeman",
+                year: 2015,
+                pages: 1100,
+                category: "chemistry",
+                location: "Shelf D-18",
+                status: "borrowed",
+                dueDate: "2024-03-28",
+                description: "A comprehensive introduction to biochemistry, with an emphasis on the relationship between structure and function.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 75
+            },
+            // Engineering Books
+            {
+                id: 26,
+                title: "Mechanics of Materials",
+                author: "Ferdinand P. Beer, E. Russell Johnston, John T. DeWolf, David F. Mazurek",
+                isbn: "9780073398235",
+                publisher: "McGraw-Hill",
+                year: 2014,
+                pages: 864,
+                category: "engineering",
+                location: "Shelf E-05",
+                status: "available",
+                description: "A comprehensive introduction to the mechanics of deformable bodies, with an emphasis on applications in engineering.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 74
+            },
+            {
+                id: 27,
+                title: "Electric Circuits",
+                author: "James W. Nilsson, Susan Riedel",
+                isbn: "9780133760033",
+                publisher: "Pearson",
+                year: 2014,
+                pages: 816,
+                category: "engineering",
+                location: "Shelf E-08",
+                status: "available",
+                description: "A comprehensive introduction to electric circuit analysis, with an emphasis on developing problem-solving skills.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 72
+            },
+            {
+                id: 28,
+                title: "Fluid Mechanics",
+                author: "Frank M. White",
+                isbn: "9780073398273",
+                publisher: "McGraw-Hill",
+                year: 2015,
+                pages: 896,
+                category: "engineering",
+                location: "Shelf E-10",
+                status: "borrowed",
+                dueDate: "2024-03-24",
+                description: "A comprehensive introduction to fluid mechanics, with an emphasis on fundamental principles and applications.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 71
+            },
+            {
+                id: 29,
+                title: "Thermodynamics: An Engineering Approach",
+                author: "Yunus A. Cengel, Michael A. Boles",
+                isbn: "9780073398174",
+                publisher: "McGraw-Hill",
+                year: 2014,
+                pages: 1024,
+                category: "engineering",
+                location: "Shelf E-12",
+                status: "available",
+                description: "A comprehensive introduction to thermodynamics, with an emphasis on engineering applications.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 73
+            },
+            {
+                id: 30,
+                title: "Signals and Systems",
+                author: "Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab",
+                isbn: "9780138147570",
+                publisher: "Pearson",
+                year: 1996,
+                pages: 957,
+                category: "engineering",
+                location: "Shelf E-15",
+                status: "available",
+                description: "A comprehensive introduction to signals and systems, with an emphasis on both continuous-time and discrete-time systems.",
+                image: "https://m.media-amazon.com/images/I/81tPKlbJ1+L._SL1500_.jpg",
+                popularity: 76
+            },
+            // Programming Books
+            {
+                id: 31,
+                title: "Python Crash Course",
+                author: "Eric Matthes",
+                isbn: "9781593279288",
+                publisher: "No Starch Press",
+                year: 2019,
+                pages: 544,
+                category: "programming",
+                location: "Shelf F-05",
+                status: "available",
+                description: "A hands-on, project-based introduction to programming with Python. Perfect for beginners who want to build practical programs right away.",
+                image: "https://m.media-amazon.com/images/I/71pXbGzQkyL._SL1500_.jpg",
+                popularity: 88
+            },
+            {
+                id: 32,
+                title: "JavaScript: The Good Parts",
+                author: "Douglas Crockford",
+                isbn: "9780596517748",
+                publisher: "O'Reilly Media",
+                year: 2008,
+                pages: 176,
+                category: "programming",
+                location: "Shelf F-08",
+                status: "available",
+                description: "This book reveals the good parts of JavaScript that make it an outstanding object-oriented programming language.",
+                image: "https://m.media-amazon.com/images/I/81kqrwS1nNL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 33,
+                title: "Head First Java",
+                author: "Kathy Sierra, Bert Bates",
+                isbn: "9780596009205",
+                publisher: "O'Reilly Media",
+                year: 2005,
+                pages: 688,
+                category: "programming",
+                location: "Shelf F-10",
+                status: "borrowed",
+                dueDate: "2024-03-26",
+                description: "A brain-friendly guide to Java programming that uses a visually rich format to engage your mind rather than a text-heavy approach.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 34,
+                title: "C++ Primer",
+                author: "Stanley B. Lippman, Josée Lajoie, Barbara E. Moo",
+                isbn: "9780321714114",
+                publisher: "Addison-Wesley",
+                year: 2012,
+                pages: 976,
+                category: "programming",
+                location: "Shelf F-12",
+                status: "available",
+                description: "A comprehensive introduction to C++ programming that covers both the language itself and how to use it effectively.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 79
+            },
+            {
+                id: 35,
+                title: "The C Programming Language",
+                author: "Brian W. Kernighan, Dennis M. Ritchie",
+                isbn: "9780131103627",
+                publisher: "Prentice Hall",
+                year: 1988,
+                pages: 272,
+                category: "programming",
+                location: "Shelf F-15",
+                status: "available",
+                description: "The definitive guide to C programming, written by the creators of the language.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 84
+            },
+            {
+                id: 36,
+                title: "Effective Java",
+                author: "Joshua Bloch",
+                isbn: "9780134685991",
+                publisher: "Addison-Wesley",
+                year: 2018,
+                pages: 416,
+                category: "programming",
+                location: "Shelf F-18",
+                status: "available",
+                description: "A must-have for every Java developer, this book offers 78 best practices for writing better Java code.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 87
+            },
+            {
+                id: 37,
+                title: "Programming Ruby",
+                author: "Dave Thomas, Andy Hunt, Chad Fowler",
+                isbn: "9780974514055",
+                publisher: "Pragmatic Bookshelf",
+                year: 2004,
+                pages: 864,
+                category: "programming",
+                location: "Shelf F-20",
+                status: "borrowed",
+                dueDate: "2024-03-29",
+                description: "The definitive guide to Ruby programming, covering both the language and its use in practical applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 38,
+                title: "Learning PHP, MySQL & JavaScript",
+                author: "Robin Nixon",
+                isbn: "9781491918661",
+                publisher: "O'Reilly Media",
+                year: 2018,
+                pages: 826,
+                category: "programming",
+                location: "Shelf F-22",
+                status: "available",
+                description: "A comprehensive guide to web development with PHP, MySQL, and JavaScript, with step-by-step instructions for building dynamic websites.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 81
+            },
+            {
+                id: 39,
+                title: "Swift Programming: The Big Nerd Ranch Guide",
+                author: "Matthew Mathias, John Gallagher",
+                isbn: "9780134610610",
+                publisher: "Big Nerd Ranch",
+                year: 2017,
+                pages: 400,
+                category: "programming",
+                location: "Shelf F-25",
+                status: "available",
+                description: "A comprehensive guide to Swift programming for iOS and macOS development, with hands-on exercises and projects.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 40,
+                title: "Go in Action",
+                author: "William Kennedy, Brian Ketelsen, Erik St. Martin",
+                isbn: "9781617291784",
+                publisher: "Manning Publications",
+                year: 2015,
+                pages: 424,
+                category: "programming",
+                location: "Shelf F-28",
+                status: "available",
+                description: "A comprehensive introduction to Go programming, with practical examples and real-world applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            // School Textbooks
+            {
+                id: 41,
+                title: "High School Mathematics",
+                author: "R.D. Sharma",
+                isbn: "9788194192640",
+                publisher: "Dhanpat Rai Publications",
+                year: 2020,
+                pages: 1200,
+                category: "school",
+                location: "Shelf G-05",
+                status: "available",
+                description: "A comprehensive mathematics textbook for high school students, covering algebra, geometry, trigonometry, and calculus.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 42,
+                title: "NCERT Physics Class 12",
+                author: "NCERT",
+                isbn: "9788174506313",
+                publisher: "National Council of Educational Research and Training",
+                year: 2021,
+                pages: 450,
+                category: "school",
+                location: "Shelf G-08",
+                status: "available",
+                description: "The official physics textbook for Class 12 students following the CBSE curriculum in India.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 43,
+                title: "Chemistry for Class 11",
+                author: "Pradeep Publications",
+                isbn: "9788193262815",
+                publisher: "Pradeep Publications",
+                year: 2020,
+                pages: 1200,
+                category: "school",
+                location: "Shelf G-10",
+                status: "borrowed",
+                dueDate: "2024-03-30",
+                description: "A comprehensive chemistry textbook for Class 11 students, covering basic concepts and principles.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 80
+            },
+            {
+                id: 44,
+                title: "Biology for Class 12",
+                author: "NCERT",
+                isbn: "9788174506399",
+                publisher: "National Council of Educational Research and Training",
+                year: 2021,
+                pages: 380,
+                category: "school",
+                location: "Shelf G-12",
+                status: "available",
+                description: "The official biology textbook for Class 12 students following the CBSE curriculum in India.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            {
+                id: 45,
+                title: "English Grammar in Use",
+                author: "Raymond Murphy",
+                isbn: "9780521532891",
+                publisher: "Cambridge University Press",
+                year: 2004,
+                pages: 390,
+                category: "school",
+                location: "Shelf G-15",
+                status: "available",
+                description: "A self-study reference and practice book for intermediate students of English.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 84
+            },
+            // Literature Books
+            {
+                id: 46,
+                title: "To Kill a Mockingbird",
+                author: "Harper Lee",
+                isbn: "9780061120084",
+                publisher: "HarperCollins",
+                year: 1960,
+                pages: 324,
+                category: "literature",
+                location: "Shelf H-05",
+                status: "available",
+                description: "A classic American novel that deals with issues of racial inequality and moral growth in the American South.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 90
+            },
+            {
+                id: 47,
+                title: "1984",
+                author: "George Orwell",
+                isbn: "9780451524935",
+                publisher: "Signet Classic",
+                year: 1949,
+                pages: 328,
+                category: "literature",
+                location: "Shelf H-08",
+                status: "borrowed",
+                dueDate: "2024-04-01",
+                description: "A dystopian social science fiction novel that examines the consequences of totalitarianism and mass surveillance.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 88
+            },
+            {
+                id: 48,
+                title: "Pride and Prejudice",
+                author: "Jane Austen",
+                isbn: "9780141439518",
+                publisher: "Penguin Classics",
+                year: 1813,
+                pages: 480,
+                category: "literature",
+                location: "Shelf H-10",
+                status: "available",
+                description: "A romantic novel of manners that depicts the emotional development of protagonist Elizabeth Bennet.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 49,
+                title: "The Great Gatsby",
+                author: "F. Scott Fitzgerald",
+                isbn: "9780743273565",
+                publisher: "Scribner",
+                year: 1925,
+                pages: 180,
+                category: "literature",
+                location: "Shelf H-12",
+                status: "available",
+                description: "A classic American novel set in the Jazz Age that explores themes of idealism, resistance to change, and excess.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 87
+            },
+            {
+                id: 50,
+                title: "One Hundred Years of Solitude",
+                author: "Gabriel García Márquez",
+                isbn: "9780060883287",
+                publisher: "Harper Perennial",
+                year: 1967,
+                pages: 448,
+                category: "literature",
+                location: "Shelf H-15",
+                status: "available",
+                description: "A landmark novel that tells the multi-generational story of the Buendía family in the fictional town of Macondo.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 83
+            },
+            // History Books
+            {
+                id: 51,
+                title: "A People's History of the United States",
+                author: "Howard Zinn",
+                isbn: "9780060838652",
+                publisher: "Harper Perennial",
+                year: 2005,
+                pages: 768,
+                category: "history",
+                location: "Shelf I-05",
+                status: "available",
+                description: "A groundbreaking work that tells American history from the perspective of marginalized groups.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 52,
+                title: "Guns, Germs, and Steel",
+                author: "Jared Diamond",
+                isbn: "9780393317558",
+                publisher: "W. W. Norton & Company",
+                year: 1997,
+                pages: 480,
+                category: "history",
+                location: "Shelf I-08",
+                status: "borrowed",
+                dueDate: "2024-04-02",
+                description: "A Pulitzer Prize-winning book that explores why Eurasian civilizations have survived and conquered others.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 53,
+                title: "The History of the Ancient World",
+                author: "Susan Wise Bauer",
+                isbn: "9780393059748",
+                publisher: "W. W. Norton & Company",
+                year: 2007,
+                pages: 896,
+                category: "history",
+                location: "Shelf I-10",
+                status: "available",
+                description: "A comprehensive history of the ancient world from the earliest accounts to the fall of Rome.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            {
+                id: 54,
+                title: "The Silk Roads: A New History of the World",
+                author: "Peter Frankopan",
+                isbn: "9781101912379",
+                publisher: "Vintage",
+                year: 2015,
+                pages: 656,
+                category: "history",
+                location: "Shelf I-12",
+                status: "available",
+                description: "A retelling of world history with the Silk Road at the center, showing how the East influenced the West.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 80
+            },
+            {
+                id: 55,
+                title: "Sapiens: A Brief History of Humankind",
+                author: "Yuval Noah Harari",
+                isbn: "9780062316097",
+                publisher: "Harper",
+                year: 2015,
+                pages: 464,
+                category: "history",
+                location: "Shelf I-15",
+                status: "available",
+                description: "A exploration of the history of humankind from the evolution of archaic human species in the Stone Age up to the twenty-first century.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 88
+            },
+            // Management Books
+            {
+                id: 56,
+                title: "The 7 Habits of Highly Effective People",
+                author: "Stephen R. Covey",
+                isbn: "9780743269513",
+                publisher: "Free Press",
+                year: 2004,
+                pages: 384,
+                category: "management",
+                location: "Shelf J-05",
+                status: "available",
+                description: "A business and self-help book that presents an approach to being effective in attaining goals by aligning oneself to what Covey calls 'true north' principles.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 87
+            },
+            {
+                id: 57,
+                title: "Good to Great",
+                author: "Jim Collins",
+                isbn: "9780066620992",
+                publisher: "HarperBusiness",
+                year: 2001,
+                pages: 320,
+                category: "management",
+                location: "Shelf J-08",
+                status: "borrowed",
+                dueDate: "2024-04-03",
+                description: "A management book that describes how companies transition from being good companies to great companies.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 84
+            },
+            {
+                id: 58,
+                title: "The Lean Startup",
+                author: "Eric Ries",
+                isbn: "9780307887894",
+                publisher: "Crown Business",
+                year: 2011,
+                pages: 336,
+                category: "management",
+                location: "Shelf J-10",
+                status: "available",
+                description: "A business strategy book that proposes a scientific approach to creating and managing startups.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 59,
+                title: "Thinking, Fast and Slow",
+                author: "Daniel Kahneman",
+                isbn: "9780374533557",
+                publisher: "Farrar, Straus and Giroux",
+                year: 2011,
+                pages: 499,
+                category: "management",
+                location: "Shelf J-12",
+                status: "available",
+                description: "A book that summarizes research that Kahneman conducted over decades, often in collaboration with Amos Tversky.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 86
+            },
+            {
+                id: 60,
+                title: "The Innovator's Dilemma",
+                author: "Clayton M. Christensen",
+                isbn: "9780062060242",
+                publisher: "HarperBusiness",
+                year: 2011,
+                pages: 286,
+                category: "management",
+                location: "Shelf J-15",
+                status: "available",
+                description: "A business book that explains why large companies can fail despite doing everything right.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 81
+            },
+            // Biology Books
+            {
+                id: 61,
+                title: "Campbell Biology",
+                author: "Lisa A. Urry, Michael L. Cain, Steven A. Wasserman, Peter V. Minorsky, Jane B. Reece",
+                isbn: "9780134093413",
+                publisher: "Pearson",
+                year: 2016,
+                pages: 1488,
+                category: "biology",
+                location: "Shelf K-05",
+                status: "available",
+                description: "The world's most successful majors biology textbook that sets students on the path to success in biology through its clear and engaging narrative.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 62,
+                title: "Molecular Biology of the Cell",
+                author: "Bruce Alberts, Alexander Johnson, Julian Lewis, David Morgan, Martin Raff, Keith Roberts, Peter Walter",
+                isbn: "9780815344322",
+                publisher: "Garland Science",
+                year: 2014,
+                pages: 1464,
+                category: "biology",
+                location: "Shelf K-08",
+                status: "borrowed",
+                dueDate: "2024-04-04",
+                description: "A comprehensive textbook that provides a clear introduction to the techniques and experiments of scientists who created the field of molecular biology.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 83
+            },
+            {
+                id: 63,
+                title: "The Selfish Gene",
+                author: "Richard Dawkins",
+                isbn: "9780198788607",
+                publisher: "Oxford University Press",
+                year: 2016,
+                pages: 544,
+                category: "biology",
+                location: "Shelf K-10",
+                status: "available",
+                description: "A book on evolution that builds upon the principal theory of George C. Williams's Adaptation and Natural Selection.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 64,
+                title: "The Origin of Species",
+                author: "Charles Darwin",
+                isbn: "9780451529060",
+                publisher: "Signet Classic",
+                year: 1859,
+                pages: 576,
+                category: "biology",
+                location: "Shelf K-12",
+                status: "available",
+                description: "The foundational work of evolutionary biology, introducing the scientific theory that populations evolve over generations through natural selection.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 84
+            },
+            {
+                id: 65,
+                title: "Genetics: Analysis and Principles",
+                author: "Robert J. Brooker",
+                isbn: "9780073525341",
+                publisher: "McGraw-Hill",
+                year: 2017,
+                pages: 864,
+                category: "biology",
+                location: "Shelf K-15",
+                status: "available",
+                description: "A comprehensive genetics textbook that emphasizes the fundamental principles of genetics and modern genetic analysis.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 79
+            },
+            // Economics Books
+            {
+                id: 66,
+                title: "Principles of Economics",
+                author: "N. Gregory Mankiw",
+                isbn: "9781305585126",
+                publisher: "Cengage Learning",
+                year: 2017,
+                pages: 856,
+                category: "economics",
+                location: "Shelf L-05",
+                status: "available",
+                description: "A comprehensive introduction to economics that emphasizes the most important concepts and applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 83
+            },
+            {
+                id: 67,
+                title: "Freakonomics",
+                author: "Steven D. Levitt, Stephen J. Dubner",
+                isbn: "9780060731335",
+                publisher: "William Morrow",
+                year: 2005,
+                pages: 336,
+                category: "economics",
+                location: "Shelf L-08",
+                status: "borrowed",
+                dueDate: "2024-04-05",
+                description: "A book that explores the hidden side of everything, applying economic theory to diverse subjects not usually covered by traditional economists.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 85
+            },
+            {
+                id: 68,
+                title: "Capital in the Twenty-First Century",
+                author: "Thomas Piketty",
+                isbn: "9780674430006",
+                publisher: "Belknap Press",
+                year: 2014,
+                pages: 696,
+                category: "economics",
+                location: "Shelf L-10",
+                status: "available",
+                description: "A book about wealth and income inequality in Europe and the United States since the 18th century.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 81
+            },
+            {
+                id: 69,
+                title: "The Wealth of Nations",
+                author: "Adam Smith",
+                isbn: "9780553585971",
+                publisher: "Bantam Classics",
+                year: 1776,
+                pages: 1264,
+                category: "economics",
+                location: "Shelf L-12",
+                status: "available",
+                description: "The foundational work of classical economics, describing how nations become wealthy through free markets and division of labor.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 70,
+                title: "Economics in One Lesson",
+                author: "Henry Hazlitt",
+                isbn: "9780517548233",
+                publisher: "Crown Business",
+                year: 1979,
+                pages: 218,
+                category: "economics",
+                location: "Shelf L-15",
+                status: "available",
+                description: "A introduction to free market economics that focuses on identifying both immediate effects and secondary consequences of economic policies.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            // Additional Programming Books
+            {
+                id: 71,
+                title: "Eloquent JavaScript",
+                author: "Marijn Haverbeke",
+                isbn: "9781593279509",
+                publisher: "No Starch Press",
+                year: 2018,
+                pages: 472,
+                category: "programming",
+                location: "Shelf F-30",
+                status: "available",
+                description: "A modern introduction to programming with JavaScript, with an emphasis on good programming practices and project-based learning.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 84
+            },
+            {
+                id: 72,
+                title: "You Don't Know JS",
+                author: "Kyle Simpson",
+                isbn: "9781491924464",
+                publisher: "O'Reilly Media",
+                year: 2015,
+                pages: 278,
+                category: "programming",
+                location: "Shelf F-32",
+                status: "available",
+                description: "A series of books diving deep into the core mechanisms of the JavaScript language.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 86
+            },
+            {
+                id: 73,
+                title: "The Rust Programming Language",
+                author: "Steve Klabnik, Carol Nichols",
+                isbn: "9781718500440",
+                publisher: "No Starch Press",
+                year: 2019,
+                pages: 560,
+                category: "programming",
+                location: "Shelf F-35",
+                status: "borrowed",
+                dueDate: "2024-04-06",
+                description: "The official guide to Rust, a systems programming language that runs blazingly fast, prevents segfaults, and guarantees thread safety.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 80
+            },
+            {
+                id: 74,
+                title: "Learning React",
+                author: "Alex Banks, Eve Porcello",
+                isbn: "9781491954621",
+                publisher: "O'Reilly Media",
+                year: 2020,
+                pages: 350,
+                category: "programming",
+                location: "Shelf F-38",
+                status: "available",
+                description: "A hands-on guide to building web applications using React and Redux.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 82
+            },
+            {
+                id: 75,
+                title: "The Docker Book",
+                author: "James Turnbull",
+                isbn: "9780988820231",
+                publisher: "James Turnbull",
+                year: 2014,
+                pages: 460,
+                category: "programming",
+                location: "Shelf F-40",
+                status: "available",
+                description: "A comprehensive guide to Docker, a platform for developers and sysadmins to develop, ship, and run applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 79
+            },
+            // Additional Computer Science Books
+            {
+                id: 76,
+                title: "Computer Architecture: A Quantitative Approach",
+                author: "John L. Hennessy, David A. Patterson",
+                isbn: "9780128119051",
+                publisher: "Morgan Kaufmann",
+                year: 2017,
+                pages: 936,
+                category: "computer",
+                location: "Shelf A-40",
+                status: "available",
+                description: "The definitive guide to computer architecture, now in its sixth edition.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 81
+            },
+            {
+                id: 77,
+                title: "Compilers: Principles, Techniques, and Tools",
+                author: "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman",
+                isbn: "9780321486813",
+                publisher: "Pearson",
+                year: 2006,
+                pages: 1000,
+                category: "computer",
+                location: "Shelf A-42",
+                status: "available",
+                description: "A comprehensive textbook on compiler design that covers the latest techniques in the field.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            {
+                id: 78,
+                title: "Computer Graphics: Principles and Practice",
+                author: "John F. Hughes, Andries van Dam, Morgan McGuire, David F. Sklar, James D. Foley, Steven K. Feiner, Kurt Akeley",
+                isbn: "9780321399526",
+                publisher: "Addison-Wesley",
+                year: 2013,
+                pages: 1264,
+                category: "computer",
+                location: "Shelf A-45",
+                status: "borrowed",
+                dueDate: "2024-04-07",
+                description: "The most comprehensive and up-to-date computer graphics text available, this third edition emphasizes modern approaches to real-time rendering.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 79,
+                title: "Introduction to the Theory of Computation",
+                author: "Michael Sipser",
+                isbn: "9781133187790",
+                publisher: "Cengage Learning",
+                year: 2012,
+                pages: 504,
+                category: "computer",
+                location: "Shelf A-48",
+                status: "available",
+                description: "A comprehensive introduction to the theory of computation, including automata, computability, and complexity.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 79
+            },
+            {
+                id: 80,
+                title: "Data Structures and Algorithm Analysis in C++",
+                author: "Mark Allen Weiss",
+                isbn: "9780132847377",
+                publisher: "Pearson",
+                year: 2013,
+                pages: 656,
+                category: "computer",
+                location: "Shelf A-50",
+                status: "available",
+                description: "A comprehensive treatment of data structures and algorithm analysis in C++.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 77
+            },
+            // Additional Mathematics Books
+            {
+                id: 81,
+                title: "Advanced Engineering Mathematics",
+                author: "Erwin Kreyszig",
+                isbn: "9780470458365",
+                publisher: "Wiley",
+                year: 2011,
+                pages: 1280,
+                category: "mathematics",
+                location: "Shelf B-20",
+                status: "available",
+                description: "A comprehensive textbook that provides engineers with a solid foundation in mathematical concepts.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 82,
+                title: "Complex Variables and Applications",
+                author: "James Ward Brown, Ruel V. Churchill",
+                isbn: "9780073051949",
+                publisher: "McGraw-Hill",
+                year: 2013,
+                pages: 480,
+                category: "mathematics",
+                location: "Shelf B-22",
+                status: "available",
+                description: "A classic text on complex variables that has been updated to reflect current trends in the field.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 74
+            },
+            {
+                id: 83,
+                title: "Partial Differential Equations for Scientists and Engineers",
+                author: "Stanley J. Farlow",
+                isbn: "9780486676203",
+                publisher: "Dover Publications",
+                year: 1993,
+                pages: 414,
+                category: "mathematics",
+                location: "Shelf B-25",
+                status: "borrowed",
+                dueDate: "2024-04-08",
+                description: "A practical introduction to partial differential equations for scientists and engineers.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 72
+            },
+            {
+                id: 84,
+                title: "A First Course in Differential Equations",
+                author: "Dennis G. Zill",
+                isbn: "9781305965720",
+                publisher: "Cengage Learning",
+                year: 2017,
+                pages: 432,
+                category: "mathematics",
+                location: "Shelf B-28",
+                status: "available",
+                description: "A comprehensive introduction to differential equations with modeling applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 85,
+                title: "Introduction to Graph Theory",
+                author: "Douglas B. West",
+                isbn: "9780130144003",
+                publisher: "Prentice Hall",
+                year: 2000,
+                pages: 588,
+                category: "mathematics",
+                location: "Shelf B-30",
+                status: "available",
+                description: "A comprehensive introduction to graph theory with numerous examples and applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 73
+            },
+            // Additional Physics Books
+            {
+                id: 86,
+                title: "Classical Mechanics",
+                author: "Herbert Goldstein, Charles P. Poole, John L. Safko",
+                isbn: "9780201657029",
+                publisher: "Addison-Wesley",
+                year: 2001,
+                pages: 638,
+                category: "physics",
+                location: "Shelf C-25",
+                status: "available",
+                description: "A classic text on classical mechanics that has been updated to include modern developments.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 77
+            },
+            {
+                id: 87,
+                title: "Introduction to Quantum Mechanics",
+                author: "David J. Griffiths",
+                isbn: "9781107179868",
+                publisher: "Cambridge University Press",
+                year: 2016,
+                pages: 468,
+                category: "physics",
+                location: "Shelf C-28",
+                status: "available",
+                description: "A clear and accessible introduction to quantum mechanics for undergraduate students.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 80
+            },
+            {
+                id: 88,
+                title: "Statistical Mechanics",
+                author: "R. K. Pathria, Paul D. Beale",
+                isbn: "9780123821881",
+                publisher: "Academic Press",
+                year: 2011,
+                pages: 774,
+                category: "physics",
+                location: "Shelf C-30",
+                status: "borrowed",
+                dueDate: "2024-04-09",
+                description: "A comprehensive introduction to statistical mechanics with applications to physics and chemistry.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 89,
+                title: "Optics",
+                author: "Eugene Hecht",
+                isbn: "9780133977226",
+                publisher: "Pearson",
+                year: 2016,
+                pages: 720,
+                category: "physics",
+                location: "Shelf C-32",
+                status: "available",
+                description: "A comprehensive introduction to optics that emphasizes both theory and applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 74
+            },
+            {
+                id: 90,
+                title: "Solid State Physics",
+                author: "Neil W. Ashcroft, N. David Mermin",
+                isbn: "9780030839931",
+                publisher: "Cengage Learning",
+                year: 1976,
+                pages: 848,
+                category: "physics",
+                location: "Shelf C-35",
+                status: "available",
+                description: "A classic text on solid state physics that remains relevant today.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            // Additional Chemistry Books
+            {
+                id: 91,
+                title: "Principles of Instrumental Analysis",
+                author: "Douglas A. Skoog, F. James Holler, Stanley R. Crouch",
+                isbn: "9781305577213",
+                publisher: "Cengage Learning",
+                year: 2017,
+                pages: 976,
+                category: "chemistry",
+                location: "Shelf D-22",
+                status: "available",
+                description: "A comprehensive introduction to the principles and applications of instrumental analysis.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 74
+            },
+            {
+                id: 92,
+                title: "Quantitative Chemical Analysis",
+                author: "Daniel C. Harris",
+                isbn: "9781464135385",
+                publisher: "W. H. Freeman",
+                year: 2015,
+                pages: 928,
+                category: "chemistry",
+                location: "Shelf D-25",
+                status: "available",
+                description: "A comprehensive introduction to quantitative chemical analysis with an emphasis on practical applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 93,
+                title: "Advanced Organic Chemistry",
+                author: "Francis A. Carey, Richard J. Sundberg",
+                isbn: "9780387683461",
+                publisher: "Springer",
+                year: 2007,
+                pages: 1199,
+                category: "chemistry",
+                location: "Shelf D-28",
+                status: "borrowed",
+                dueDate: "2024-04-10",
+                description: "A comprehensive treatment of advanced organic chemistry topics.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 94,
+                title: "Physical Chemistry: Quantum Chemistry and Molecular Interactions",
+                author: "Andrew Cooksy",
+                isbn: "9780321816580",
+                publisher: "Pearson",
+                year: 2013,
+                pages: 544,
+                category: "chemistry",
+                location: "Shelf D-30",
+                status: "available",
+                description: "A modern approach to physical chemistry with an emphasis on quantum chemistry and molecular interactions.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 73
+            },
+            {
+                id: 95,
+                title: "Environmental Chemistry",
+                author: "Stanley E. Manahan",
+                isbn: "9781420059205",
+                publisher: "CRC Press",
+                year: 2009,
+                pages: 784,
+                category: "chemistry",
+                location: "Shelf D-32",
+                status: "available",
+                description: "A comprehensive introduction to environmental chemistry with an emphasis on sustainability.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 72
+            },
+            // Additional Engineering Books
+            {
+                id: 96,
+                title: "Control Systems Engineering",
+                author: "Norman S. Nise",
+                isbn: "9781118170519",
+                publisher: "Wiley",
+                year: 2015,
+                pages: 944,
+                category: "engineering",
+                location: "Shelf E-20",
+                status: "available",
+                description: "A comprehensive introduction to control systems engineering with an emphasis on practical applications.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 76
+            },
+            {
+                id: 97,
+                title: "Digital Design and Computer Architecture",
+                author: "David Money Harris, Sarah L. Harris",
+                isbn: "9780123944245",
+                publisher: "Morgan Kaufmann",
+                year: 2012,
+                pages: 712,
+                category: "engineering",
+                location: "Shelf E-22",
+                status: "available",
+                description: "A comprehensive introduction to digital design and computer architecture.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 78
+            },
+            {
+                id: 98,
+                title: "Materials Science and Engineering",
+                author: "William D. Callister, David G. Rethwisch",
+                isbn: "9781118324578",
+                publisher: "Wiley",
+                year: 2013,
+                pages: 960,
+                category: "engineering",
+                location: "Shelf E-25",
+                status: "borrowed",
+                dueDate: "2024-04-11",
+                description: "A comprehensive introduction to materials science and engineering.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 75
+            },
+            {
+                id: 99,
+                title: "Introduction to Robotics",
+                author: "John J. Craig",
+                isbn: "9780201543612",
+                publisher: "Pearson",
+                year: 2004,
+                pages: 408,
+                category: "engineering",
+                location: "Shelf E-28",
+                status: "available",
+                description: "A comprehensive introduction to robotics with an emphasis on kinematics and control.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 77
+            },
+            {
+                id: 100,
+                title: "Engineering Economy",
+                author: "William G. Sullivan, Elin M. Wicks, C. Patrick Koelling",
+                isbn: "9780133439274",
+                publisher: "Pearson",
+                year: 2014,
+                pages: 768,
+                category: "engineering",
+                location: "Shelf E-30",
+                status: "available",
+                description: "A comprehensive introduction to engineering economy with an emphasis on decision-making.",
+                image: "https://m.media-amazon.com/images/I/71cY-abd5aL._SL1500_.jpg",
+                popularity: 74
+            }
+        ];
+
+        // Get user data from localStorage (set during login)
+        const userType = localStorage.getItem('userType') || 'student';
+        const session = localStorage.getItem('session') || '2023-24';
+        const username = localStorage.getItem('username') || 'Guest User';
+
+        // Enhanced JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user information from login
+            document.getElementById('user-display-name').textContent = username;
+            document.getElementById('welcomeUserName').textContent = username;
+            
+            // Set file number and session from login data
+            document.getElementById('fileNumberDisplay').textContent = username;
+            document.getElementById('sessionDisplay').textContent = session;
+            
+            // Menu item click handling
+            const menuItems = document.querySelectorAll('.menu li');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Check menu items for redirection
+                    const menuText = this.querySelector('a').textContent.trim();
+                    
+                    // Define page mappings
+                    const pageMappings = {
+                        "Student Dashboard": "Student Dashboard.html",
+                        "Student Due":"Studentdues.html",
+                        "Bus-Hosted Opt":"Bus-Hosted Opt.html",
+                        "Student Profile":"Student Profile.html",
+                        "Question Paper":"Questionpaper.html",
+                        "Test Result": "Test Result.html",
+                        "Book Search": "Book Search.html",
+                        "Soft Skills": "Soft Skills.html",
+                        "Technical Stuff": "Technical Stuff.html",
+                        "Change Password": "Change Password.html",
+                        "Logout": "Logout.html"
+                    };
+                    
+                    // Redirect if the menu item has a mapping
+                    if (pageMappings[menuText]) {
+                        window.location.href = pageMappings[menuText];
+                        return;
+                    }
+                    
+                    // For other menu items, update the header title
+                    document.querySelector('.header h1').textContent = menuText + ' - Welcome, ' + username;
+                    console.log(`Loading ${menuText} content...`);
+                });
+            });
+            
+            // Sidebar toggle
+            const toggleBtn = document.querySelector('.toggle-btn');
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('.header');
+            const mainContent = document.querySelector('.main-content');
+
+            toggleBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('closed');
+                
+                // Adjust main content and header when sidebar is toggled
+                if (sidebar.classList.contains('closed')) {
+                    mainContent.style.marginLeft = '0';
+                    mainContent.style.width = '100%';
+                    header.style.left = '0';
+                } else {
+                    mainContent.style.marginLeft = '250px';
+                    mainContent.style.width = 'calc(100% - 250px)';
+                    header.style.left = '250px';
+                }
+            });
+            
+            // Book Search Functionality
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const searchButton = document.getElementById('searchButton');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const sortBy = document.getElementById('sortBy');
+            const booksGrid = document.getElementById('booksGrid');
+            const resultsCount = document.getElementById('resultsCount');
+            const pagination = document.getElementById('pagination');
+            const bookModal = document.getElementById('bookModal');
+            const closeModal = document.getElementById('closeModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const borrowBookBtn = document.getElementById('borrowBookBtn');
+            
+            let currentFilter = 'all';
+            let currentPage = 1;
+            const booksPerPage = 6;
+            
+            // Initialize book display
+            displayBooks(books);
+            setupPagination(books.length);
+            
+            // Search functionality
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    performSearch();
+                });
+            });
+            
+            // Sort functionality
+            sortBy.addEventListener('change', performSearch);
+            
+            // Modal functionality
+            closeModal.addEventListener('click', () => {
+                bookModal.style.display = 'none';
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                bookModal.style.display = 'none';
+            });
+            
+            // Borrow book functionality
+            borrowBookBtn.addEventListener('click', function() {
+                const bookId = this.getAttribute('data-book-id');
+                if (bookId) {
+                    borrowBook(parseInt(bookId));
+                }
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (event) => {
+                if (event.target === bookModal) {
+                    bookModal.style.display = 'none';
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const category = categoryFilter.value;
+                const sortValue = sortBy.value;
+                
+                let filteredBooks = books.filter(book => {
+                    // Text search
+                    const matchesSearch = searchTerm === '' || 
+                        book.title.toLowerCase().includes(searchTerm) ||
+                        book.author.toLowerCase().includes(searchTerm) ||
+                        book.isbn.includes(searchTerm);
+                    
+                    // Category filter
+                    const matchesCategory = category === '' || book.category === category;
+                    
+                    // Status filter
+                    let matchesFilter = true;
+                    if (currentFilter === 'available') {
+                        matchesFilter = book.status === 'available';
+                    } else if (currentFilter === 'borrowed') {
+                        matchesFilter = book.status === 'borrowed';
+                    } else if (currentFilter === 'new') {
+                        // For demo, consider books from 2020 onwards as new
+                        matchesFilter = book.year >= 2020;
+                    } else if (currentFilter === 'popular') {
+                        // For demo, consider books with popularity > 80 as popular
+                        matchesFilter = book.popularity > 80;
+                    }
+                    
+                    return matchesSearch && matchesCategory && matchesFilter;
+                });
+                
+                // Sort books
+                filteredBooks.sort((a, b) => {
+                    if (sortValue === 'title') {
+                        return a.title.localeCompare(b.title);
+                    } else if (sortValue === 'author') {
+                        return a.author.localeCompare(b.author);
+                    } else if (sortValue === 'year') {
+                        return b.year - a.year;
+                    } else if (sortValue === 'popularity') {
+                        return b.popularity - a.popularity;
+                    }
+                    return 0;
+                });
+                
+                displayBooks(filteredBooks);
+                setupPagination(filteredBooks.length);
+                currentPage = 1;
+            }
+            
+            function displayBooks(booksToDisplay) {
+                // Calculate pagination
+                const startIndex = (currentPage - 1) * booksPerPage;
+                const endIndex = startIndex + booksPerPage;
+                const paginatedBooks = booksToDisplay.slice(startIndex, endIndex);
+                
+                // Update results count
+                resultsCount.textContent = booksToDisplay.length;
+                
+                // Clear current books
+                booksGrid.innerHTML = '';
+                
+                // Display books
+                if (paginatedBooks.length === 0) {
+                    booksGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #777;">No books found matching your criteria.</p>';
+                    return;
+                }
+                
+                paginatedBooks.forEach(book => {
+                    const bookCard = document.createElement('div');
+                    bookCard.className = 'book-card';
+                    bookCard.innerHTML = `
+                        <div class="book-image">
+                            <img src="${book.image}" alt="${book.title}">
+                        </div>
+                        <div class="book-details">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">${book.author}</p>
+                            <div class="book-meta">
+                                <span>${book.year}</span>
+                                <span>${book.pages} pages</span>
+                            </div>
+                            <div class="book-status ${book.status === 'available' ? 'status-available' : 'status-borrowed'}">
+                                ${book.status === 'available' ? 'Available' : 'Borrowed'}
+                            </div>
+                            <div class="book-actions">
+                                <button class="action-btn details-btn" data-book-id="${book.id}">Details</button>
+                                <button class="action-btn borrow-btn ${book.status === 'borrowed' ? 'disabled' : ''}" 
+                                        data-book-id="${book.id}" ${book.status === 'borrowed' ? 'disabled' : ''}>
+                                    ${book.status === 'available' ? 'Borrow' : 'Borrowed'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    booksGrid.appendChild(bookCard);
+                });
+                
+                // Add event listeners to buttons
+                document.querySelectorAll('.details-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const bookId = parseInt(this.getAttribute('data-book-id'));
+                        showBookDetails(bookId);
+                    });
+                });
+                
+                document.querySelectorAll('.borrow-btn:not(.disabled)').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const bookId = parseInt(this.getAttribute('data-book-id'));
+                        borrowBook(bookId);
+                    });
+                });
+            }
+            
+            function setupPagination(totalBooks) {
+                const totalPages = Math.ceil(totalBooks / booksPerPage);
+                pagination.innerHTML = '';
+                
+                if (totalPages <= 1) return;
+                
+                // Previous button
+                if (currentPage > 1) {
+                    const prevButton = document.createElement('div');
+                    prevButton.className = 'page-btn';
+                    prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                    prevButton.addEventListener('click', () => {
+                        currentPage--;
+                        performSearch();
+                    });
+                    pagination.appendChild(prevButton);
+                }
+                
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageButton = document.createElement('div');
+                    pageButton.className = 'page-btn';
+                    if (i === currentPage) pageButton.classList.add('active');
+                    pageButton.textContent = i;
+                    pageButton.addEventListener('click', () => {
+                        currentPage = i;
+                        performSearch();
+                    });
+                    pagination.appendChild(pageButton);
+                }
+                
+                // Next button
+                if (currentPage < totalPages) {
+                    const nextButton = document.createElement('div');
+                    nextButton.className = 'page-btn';
+                    nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                    nextButton.addEventListener('click', () => {
+                        currentPage++;
+                        performSearch();
+                    });
+                    pagination.appendChild(nextButton);
+                }
+            }
+            
+            function showBookDetails(bookId) {
+                const book = books.find(b => b.id === bookId);
+                if (!book) return;
+                
+                // Populate modal with book details
+                document.getElementById('modalBookTitle').textContent = book.title;
+                document.getElementById('modalBookAuthor').textContent = book.author;
+                document.getElementById('modalBookIsbn').textContent = book.isbn;
+                document.getElementById('modalBookPublisher').textContent = book.publisher;
+                document.getElementById('modalBookYear').textContent = book.year;
+                document.getElementById('modalBookPages').textContent = book.pages;
+                document.getElementById('modalBookCategory').textContent = getCategoryName(book.category);
+                document.getElementById('modalBookLocation').textContent = book.location;
+                document.getElementById('modalBookDescription').textContent = book.description;
+                
+                // Set book image
+                const bookImage = document.getElementById('modalBookImage');
+                bookImage.src = book.image;
+                bookImage.alt = book.title;
+                
+                // Set status
+                const statusElement = document.getElementById('modalBookStatus');
+                statusElement.textContent = book.status === 'available' ? 'Available' : 'Borrowed';
+                statusElement.className = `availability-status ${book.status === 'available' ? 'status-available' : 'status-borrowed'}`;
+                
+                // Set due date if borrowed
+                const dueDateElement = document.getElementById('modalBookDueDate');
+                if (book.status === 'borrowed' && book.dueDate) {
+                    dueDateElement.textContent = `Due date: ${formatDate(book.dueDate)}`;
+                } else {
+                    dueDateElement.textContent = '';
+                }
+                
+                // Set borrow button
+                borrowBookBtn.textContent = book.status === 'available' ? 'Borrow This Book' : 'Already Borrowed';
+                borrowBookBtn.disabled = book.status === 'borrowed';
+                borrowBookBtn.setAttribute('data-book-id', book.id);
+                
+                // Show modal
+                bookModal.style.display = 'flex';
+            }
+            
+            function borrowBook(bookId) {
+                const book = books.find(b => b.id === bookId);
+                if (!book || book.status === 'borrowed') return;
+                
+                // In a real application, this would make an API call
+                // For demo, we'll just update the local data
+                book.status = 'borrowed';
+                
+                // Set due date to 14 days from now
+                const dueDate = new Date();
+                dueDate.setDate(dueDate.getDate() + 14);
+                book.dueDate = dueDate.toISOString().split('T')[0];
+                
+                // Show success message
+                alert(`You have successfully borrowed "${book.title}". Please return it by ${formatDate(book.dueDate)}.`);
+                
+                // Refresh the display
+                performSearch();
+                
+                // Close modal if open
+                bookModal.style.display = 'none';
+            }
+            
+            function getCategoryName(categoryCode) {
+                const categories = {
+                    'computer': 'Computer Science',
+                    'mathematics': 'Mathematics',
+                    'physics': 'Physics',
+                    'chemistry': 'Chemistry',
+                    'engineering': 'Engineering',
+                    'literature': 'Literature',
+                    'history': 'History',
+                    'management': 'Management',
+                    'biology': 'Biology',
+                    'economics': 'Economics',
+                    'programming': 'Programming',
+                    'school': 'School Textbooks'
+                };
+                
+                return categories[categoryCode] || categoryCode;
+            }
+            
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            }
+            
+            // Simulate loading data
+            console.log('Book Search loaded successfully');
+            console.log('User Type:', userType);
+            console.log('Session:', session);
+            console.log('Username/FileNo:', username);
+        });
+    </script>
+</body>
+</html>

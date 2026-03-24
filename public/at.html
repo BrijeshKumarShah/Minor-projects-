@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Include QR Scanner Library -->
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eef2f7;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card .count {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .trend {
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend.up {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+
+        .trend.down {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+        }
+
+        .card-footer {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .breakdown {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.medical {
+            background: #ffeaa7;
+            color: #d35400;
+        }
+
+        .badge.leave {
+            background: #a29bfe;
+            color: #2d3436;
+        }
+
+        .badge.unexplained {
+            background: #fab1a0;
+            color: #d63031;
+        }
+
+        /* Mini Cards */
+        .mini-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3498db;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .mini-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .mini-card.warning {
+            border-left-color: #e74c3c;
+        }
+
+        .mini-card i {
+            font-size: 28px;
+            color: #3498db;
+            margin-bottom: 12px;
+        }
+
+        .mini-card.warning i {
+            color: #e74c3c;
+        }
+
+        .mini-card strong {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+
+        .mini-card span {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            overflow-x: auto;
+            margin-bottom: 0;
+            border-bottom: 2px solid #f1f1f1;
+        }
+
+        .tab {
+            padding: 18px 30px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #3498db;
+            background-color: #f8fafc;
+        }
+
+        .tab.active {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            background-color: #f8fafc;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f1f1;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .primary-btn, .secondary-btn, .action-btn, .bulk-btn, .status-btn, .export-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .secondary-btn {
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+        }
+
+        .secondary-btn:hover {
+            background: #e9ecef;
+        }
+
+        .export-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .export-btn:hover {
+            background: #219653;
+            transform: translateY(-2px);
+        }
+
+        /* Attendance Controls */
+        .attendance-controls {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #eef2f7;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-control {
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 220px;
+            font-size: 15px;
+            background-color: white;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .bulk-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: white;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+            padding: 10px 18px;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+            border-color: #3498db;
+        }
+
+        /* Attendance Method Selector */
+        .attendance-method-selector {
+            display: flex;
+            gap: 10px;
+            margin-right: 20px;
+            flex-wrap: wrap;
+        }
+
+        .method-btn {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .method-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .method-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .table-header-info {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            gap: 25px;
+            font-size: 15px;
+            color: #2c3e50;
+            font-weight: 500;
+            border-bottom: 1px solid #eef2f7;
+            flex-wrap: wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 1000px;
+        }
+
+        thead {
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 18px 16px;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eef2f7;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 16px;
+            color: #2c3e50;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .status-badge.present {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-badge.absent {
+            background: rgba(231, 76, 60, 0.15);
+            color: #c0392b;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .status-badge.late {
+            background: rgba(241, 196, 15, 0.15);
+            color: #d35400;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .status-badge.leave {
+            background: rgba(52, 152, 219, 0.15);
+            color: #2980b9;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .status-badge.halfday {
+            background: rgba(155, 89, 182, 0.15);
+            color: #8e44ad;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        /* Attendance Legend */
+        .attendance-legend {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .legend-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-present .legend-color { background: #2ecc71; }
+        .legend-absent .legend-color { background: #e74c3c; }
+        .legend-late .legend-color { background: #f39c12; }
+        .legend-leave .legend-color { background: #3498db; }
+        .legend-halfday .legend-color { background: #9b59b6; }
+
+        /* Quick Status Buttons */
+        .quick-status-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 12px;
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            flex-wrap: wrap;
+            max-width: 400px;
+        }
+
+        .status-btn {
+            padding: 12px 20px;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .status-btn.present { background: #2ecc71; }
+        .status-btn.absent { background: #e74c3c; }
+        .status-btn.late { background: #f39c12; }
+        .status-btn.leave { background: #3498db; }
+        .status-btn.halfday { background: #9b59b6; }
+
+        .status-btn:hover {
+            filter: brightness(110%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scanner Container */
+        .scanner-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #eef2f7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .scanner-view {
+            width: 100%;
+            height: 300px;
+            background: #2c3e50;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #qr-reader {
+            width: 100% !important;
+            max-width: 500px;
+        }
+
+        #qr-reader__dashboard_section {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        #qr-reader__dashboard_section_csr button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Biometric Scanner */
+        .biometric-scanner {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            margin: 20px auto;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* NFC/RFID Scanner */
+        .nfc-scanner {
+            width: 250px;
+            height: 150px;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nfc-scanner:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #2ecc71;
+        }
+
+        .toast.warning {
+            border-left: 4px solid #f39c12;
+        }
+
+        .toast.error {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toast.info {
+            border-left: 4px solid #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .control-group {
+                flex-direction: column;
+            }
+            
+            .form-control {
+                min-width: 100%;
+            }
+            
+            .quick-status-buttons {
+                bottom: 20px;
+                right: 20px;
+                flex-direction: column;
+                padding: 15px;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Attendance System Content -->
+        <div id="attendanceSystemContent" class="content-section">
+            <div class="header">
+                <h1><i class="fas fa-calendar-check"></i> Attendance Management System</h1>
+                <p>Comprehensive attendance tracking with Biometric, QR Code, and NFC/RFID support</p>
+            </div>
+            
+            <!-- Quick Stats Dashboard -->
+            <div class="dashboard-cards">
+                <div class="card" id="presentCard">
+                    <div class="card-icon" style="background-color: #2ecc71;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Present Today</h3>
+                    <div class="count" id="presentCount">0</div>
+                    <div class="card-footer">
+                        <span id="attendanceRate">0% Attendance Rate</span>
+                    </div>
+                </div>
+                
+                <div class="card" id="absentCard">
+                    <div class="card-icon" style="background-color: #e74c3c;">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <h3>Absent Today</h3>
+                    <div class="count" id="absentCount">0</div>
+                </div>
+                
+                <div class="card" id="lateCard">
+                    <div class="card-icon" style="background-color: #f39c12;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Late Today</h3>
+                    <div class="count" id="lateCount">0</div>
+                </div>
+                
+                <div class="card" id="analyticsCard">
+                    <div class="card-icon" style="background-color: #3498db;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Total Check-ins</h3>
+                    <div class="count" id="totalCheckins">0</div>
+                    <div class="card-footer">
+                        <small>Biometric: <span id="biometricCount">0</span> | QR: <span id="qrCount">0</span> | NFC: <span id="nfcCount">0</span></small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab active" data-tab="takeAttendance">
+                    <i class="fas fa-clipboard-check"></i> Take Attendance
+                </button>
+                <button class="tab" data-tab="scanLogs">
+                    <i class="fas fa-history"></i> Scan Logs
+                </button>
+                <button class="tab" data-tab="deviceManager">
+                    <i class="fas fa-cog"></i> Device Manager
+                </button>
+            </div>
+            
+            <!-- Take Attendance Tab -->
+            <div class="tab-content active" id="takeAttendance">
+                <div class="section-title">
+                    <h2><i class="fas fa-clipboard-list"></i> Take Attendance</h2>
+                    <div class="action-buttons">
+                        <div class="attendance-method-selector">
+                            <button class="method-btn" data-method="manual">
+                                <i class="fas fa-edit"></i> Manual
+                            </button>
+                            <button class="method-btn active" data-method="qr">
+                                <i class="fas fa-qrcode"></i> QR Code
+                            </button>
+                            <button class="method-btn" data-method="nfc">
+                                <i class="fas fa-id-card"></i> NFC/RFID
+                            </button>
+                            <button class="method-btn" data-method="biometric">
+                                <i class="fas fa-fingerprint"></i> Biometric
+                            </button>
+                        </div>
+                        <button class="primary-btn" id="manualEntryBtn" style="display: none;">
+                            <i class="fas fa-save"></i> Save Manual Entry
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- QR Code Scanner -->
+                <div id="qrScannerContainer" class="scanner-container">
+                    <div class="scanner-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-qrcode"></i> QR Code Scanner</h3>
+                        <div>
+                            <button class="secondary-btn" id="startQRScanner">
+                                <i class="fas fa-play"></i> Start Scanner
+                            </button>
+                            <button class="secondary-btn" id="stopQRScanner" style="display: none;">
+                                <i class="fas fa-stop"></i> Stop Scanner
+                            </button>
+                        </div>
+                    </div>
+                    <div class="scanner-view" id="qrReaderContainer">
+                        <div id="qr-reader"></div>
+                    </div>
+                    <div class="scanner-results">
+                        <h4><i class="fas fa-history"></i> Recent QR Scans</h4>
+                        <div class="scan-log" id="qrScanLog" style="margin-top: 15px; max-height: 150px; overflow-y: auto;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-qrcode"></i>
+                                <p>No QR scans yet. Start scanner to begin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Biometric Scanner -->
+                <div id="biometricScannerContainer" class="scanner-container" style="display: none;">
+                    <div class="scanner-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-fingerprint"></i> Biometric Scanner</h3>
+                        <button class="primary-btn" id="startBiometricScan">
+                            <i class="fas fa-fingerprint"></i> Start Fingerprint Scan
+                        </button>
+                    </div>
+                    <div class="scanner-view">
+                        <div class="biometric-scanner" id="biometricScanner">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <p style="text-align: center; color: white; margin-top: 20px;">Place your finger on the scanner</p>
+                    </div>
+                    <div class="scanner-results">
+                        <h4><i class="fas fa-history"></i> Recent Biometric Scans</h4>
+                        <div class="scan-log" id="biometricScanLog" style="margin-top: 15px; max-height: 150px; overflow-y: auto;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-fingerprint"></i>
+                                <p>No biometric scans yet. Click start to begin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NFC/RFID Scanner -->
+                <div id="nfcScannerContainer" class="scanner-container" style="display: none;">
+                    <div class="scanner-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-id-card"></i> NFC/RFID Scanner</h3>
+                        <button class="primary-btn" id="startNFCScan">
+                            <i class="fas fa-id-card"></i> Start NFC Scan
+                        </button>
+                    </div>
+                    <div class="scanner-view">
+                        <div class="nfc-scanner">
+                            <i class="fas fa-id-card" style="font-size: 48px;"></i>
+                        </div>
+                        <p style="text-align: center; color: white; margin-top: 20px;">Tap NFC/RFID card on the scanner</p>
+                    </div>
+                    <div class="scanner-results">
+                        <h4><i class="fas fa-history"></i> Recent NFC Scans</h4>
+                        <div class="scan-log" id="nfcScanLog" style="margin-top: 15px; max-height: 150px; overflow-y: auto;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-id-card"></i>
+                                <p>No NFC scans yet. Click start to begin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Manual Entry Interface -->
+                <div id="manualEntryContainer" class="scanner-container" style="display: none;">
+                    <div class="scanner-header" style="margin-bottom: 20px;">
+                        <h3><i class="fas fa-edit"></i> Manual Attendance Entry</h3>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Student ID</label>
+                            <input type="text" id="manualStudentId" class="form-control" placeholder="Enter Student ID">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Status</label>
+                            <select id="manualStatus" class="form-control">
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                                <option value="leave">On Leave</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Time</label>
+                            <input type="time" id="manualTime" class="form-control" value="">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Remarks</label>
+                            <input type="text" id="manualRemarks" class="form-control" placeholder="Enter remarks (optional)">
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="primary-btn" id="addManualEntry">
+                            <i class="fas fa-plus"></i> Add Entry
+                        </button>
+                        <button class="secondary-btn" id="clearManualEntries">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    <div class="scanner-results" style="margin-top: 30px;">
+                        <h4><i class="fas fa-list"></i> Manual Entries</h4>
+                        <div class="scan-log" id="manualEntriesLog" style="margin-top: 15px; max-height: 200px; overflow-y: auto;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-edit"></i>
+                                <p>No manual entries yet. Add entries above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scan Logs Tab -->
+            <div class="tab-content" id="scanLogs">
+                <div class="section-title">
+                    <h2><i class="fas fa-history"></i> Scan Logs & History</h2>
+                    <div class="action-buttons">
+                        <select id="logFilter" class="form-control">
+                            <option value="all">All Methods</option>
+                            <option value="qr">QR Code Only</option>
+                            <option value="biometric">Biometric Only</option>
+                            <option value="nfc">NFC/RFID Only</option>
+                            <option value="manual">Manual Only</option>
+                        </select>
+                        <button class="secondary-btn" id="clearLogsBtn">
+                            <i class="fas fa-trash"></i> Clear Logs
+                        </button>
+                        <button class="export-btn" id="exportLogsBtn">
+                            <i class="fas fa-file-export"></i> Export Logs
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="scanLogsTable">
+                        <thead>
+                            <tr>
+                                <th width="150px">Timestamp</th>
+                                <th width="100px">Method</th>
+                                <th width="100px">Student ID</th>
+                                <th>Student Name</th>
+                                <th width="100px">Status</th>
+                                <th width="120px">Time</th>
+                                <th>Device/Scanner</th>
+                                <th width="100px">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scanLogsBody">
+                            <!-- Scan logs will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Device Manager Tab -->
+            <div class="tab-content" id="deviceManager">
+                <div class="section-title">
+                    <h2><i class="fas fa-cogs"></i> Device & Scanner Manager</h2>
+                    <button class="primary-btn" id="refreshDevicesBtn">
+                        <i class="fas fa-sync"></i> Refresh Devices
+                    </button>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #9b59b6;">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Camera Status</h3>
+                        <div class="count" id="cameraStatus">Checking...</div>
+                        <div class="card-footer">
+                            <button class="action-btn" id="testCameraBtn" style="width: 100%; margin-top: 10px;">
+                                <i class="fas fa-video"></i> Test Camera
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #e74c3c;">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <h3>Biometric Device</h3>
+                        <div class="count" id="biometricStatus">Not Connected</div>
+                        <div class="card-footer">
+                            <button class="action-btn" id="connectBiometricBtn" style="width: 100%; margin-top: 10px;">
+                                <i class="fas fa-plug"></i> Connect Device
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #3498db;">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h3>NFC/RFID Reader</h3>
+                        <div class="count" id="nfcStatus">Not Connected</div>
+                        <div class="card-footer">
+                            <button class="action-btn" id="connectNFCBtn" style="width: 100%; margin-top: 10px;">
+                                <i class="fas fa-plug"></i> Connect Reader
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon" style="background-color: #27ae60;">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>API Connection</h3>
+                        <div class="count" id="apiStatus">Online</div>
+                        <div class="card-footer">
+                            <button class="action-btn" id="testApiBtn" style="width: 100%; margin-top: 10px;">
+                                <i class="fas fa-signal"></i> Test Connection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Device Settings -->
+                <div class="scanner-container" style="margin-top: 30px;">
+                    <h3><i class="fas fa-sliders-h"></i> Device Settings</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">QR Scanner Camera</label>
+                            <select id="cameraSelect" class="form-control">
+                                <option value="">Auto-select</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Scan Duration (seconds)</label>
+                            <input type="number" id="scanDuration" class="form-control" min="1" max="60" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Beep on Scan</label>
+                            <select id="beepOnScan" class="form-control">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Auto-save Scans</label>
+                            <select id="autoSaveScans" class="form-control">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="primary-btn" id="saveDeviceSettings">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <strong id="toastTitle">Success</strong>
+            <p id="toastMessage">Operation completed successfully</p>
+        </div>
+    </div>
+
+    <script>
+        // ======================
+        // GLOBAL VARIABLES
+        // ======================
+        
+        let qrScanner = null;
+        let isQRScanning = false;
+        let biometricInterval = null;
+        let nfcInterval = null;
+        
+        // Sample student database
+        const studentsDatabase = {
+            'S001': { name: 'John Doe', class: 'CS 101', department: 'Computer Science' },
+            'S002': { name: 'Jane Smith', class: 'MAT 202', department: 'Mathematics' },
+            'S003': { name: 'Bob Johnson', class: 'PHY 301', department: 'Physics' },
+            'S004': { name: 'Alice Brown', class: 'ENG 101', department: 'English' },
+            'S005': { name: 'Charlie Wilson', class: 'BIO 201', department: 'Biology' },
+            'QR001': { name: 'Test Student 1', class: 'Test Class', department: 'Testing' },
+            'QR002': { name: 'Test Student 2', class: 'Test Class', department: 'Testing' },
+            'BIO001': { name: 'Biometric User', class: 'CS 101', department: 'Computer Science' },
+            'NFC001': { name: 'NFC Card Holder', class: 'MAT 202', department: 'Mathematics' }
+        };
+        
+        // Attendance logs
+        let attendanceLogs = [];
+        let manualEntries = [];
+        
+        // Device states
+        let deviceStates = {
+            camera: false,
+            biometric: false,
+            nfc: false,
+            api: true
+        };
+
+        // ======================
+        // INITIALIZATION
+        // ======================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadExistingData();
+            checkDevices();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showToast('Attendance System Ready', 'System initialized with Biometric, QR, and NFC support', 'success');
+            }, 1000);
+        });
+
+        function initializeApp() {
+            // Set current time for manual entry
+            const now = new Date();
+            const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                              now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('manualTime').value = timeString;
+            
+            // Initialize QR Scanner
+            initializeQRScanner();
+            
+            // Load existing logs from localStorage
+            loadLogsFromStorage();
+            
+            // Update dashboard
+            updateDashboard();
+        }
+
+        function setupEventListeners() {
+            // Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+
+            // Attendance method switching
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchAttendanceMethod(this.dataset.method);
+                });
+            });
+
+            // QR Scanner controls
+            document.getElementById('startQRScanner').addEventListener('click', startQRScanner);
+            document.getElementById('stopQRScanner').addEventListener('click', stopQRScanner);
+
+            // Biometric Scanner
+            document.getElementById('startBiometricScan').addEventListener('click', startBiometricScan);
+            document.getElementById('biometricScanner').addEventListener('click', simulateBiometricScan);
+
+            // NFC Scanner
+            document.getElementById('startNFCScan').addEventListener('click', startNFCScan);
+
+            // Manual entry
+            document.getElementById('addManualEntry').addEventListener('click', addManualEntry);
+            document.getElementById('clearManualEntries').addEventListener('click', clearManualEntries);
+            document.getElementById('manualEntryBtn').addEventListener('click', saveManualEntries);
+
+            // Logs tab
+            document.getElementById('logFilter').addEventListener('change', filterLogs);
+            document.getElementById('clearLogsBtn').addEventListener('click', clearAllLogs);
+            document.getElementById('exportLogsBtn').addEventListener('click', exportLogs);
+
+            // Device manager
+            document.getElementById('testCameraBtn').addEventListener('click', testCamera);
+            document.getElementById('connectBiometricBtn').addEventListener('click', connectBiometricDevice);
+            document.getElementById('connectNFCBtn').addEventListener('click', connectNFCReader);
+            document.getElementById('testApiBtn').addEventListener('click', testApiConnection);
+            document.getElementById('refreshDevicesBtn').addEventListener('click', checkDevices);
+            document.getElementById('saveDeviceSettings').addEventListener('click', saveDeviceSettings);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+        }
+
+        // ======================
+        // ATTENDANCE METHODS
+        // ======================
+
+        function switchAttendanceMethod(method) {
+            // Update active method button
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.method-btn[data-method="${method}"]`).classList.add('active');
+
+            // Hide all scanner containers
+            document.getElementById('qrScannerContainer').style.display = 'none';
+            document.getElementById('biometricScannerContainer').style.display = 'none';
+            document.getElementById('nfcScannerContainer').style.display = 'none';
+            document.getElementById('manualEntryContainer').style.display = 'none';
+            document.getElementById('manualEntryBtn').style.display = 'none';
+
+            // Show selected scanner
+            switch(method) {
+                case 'qr':
+                    document.getElementById('qrScannerContainer').style.display = 'block';
+                    break;
+                case 'biometric':
+                    document.getElementById('biometricScannerContainer').style.display = 'block';
+                    break;
+                case 'nfc':
+                    document.getElementById('nfcScannerContainer').style.display = 'block';
+                    break;
+                case 'manual':
+                    document.getElementById('manualEntryContainer').style.display = 'block';
+                    document.getElementById('manualEntryBtn').style.display = 'inline-flex';
+                    break;
+            }
+
+            // Stop any running scanners
+            stopQRScanner();
+            stopBiometricScan();
+            stopNFCScan();
+
+            showToast(`${method.charAt(0).toUpperCase() + method.slice(1)} mode activated`, 'info');
+        }
+
+        function switchTab(tabId) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Show active content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+
+            // Refresh data if needed
+            if (tabId === 'scanLogs') {
+                loadScanLogsTable();
+            }
+        }
+
+        // ======================
+        // QR CODE SCANNER
+        // ======================
+
+        function initializeQRScanner() {
+            // Create QR Scanner instance
+            const qrReaderContainer = document.getElementById('qrReaderContainer');
+            qrReaderContainer.innerHTML = '<div id="qr-reader"></div>';
+            
+            try {
+                const html5QrCode = new Html5Qrcode("qr-reader");
+                qrScanner = html5QrCode;
+            } catch (error) {
+                console.error('Failed to initialize QR scanner:', error);
+                showToast('QR Scanner initialization failed', 'error');
+            }
+        }
+
+        function startQRScanner() {
+            if (!qrScanner) {
+                showToast('QR Scanner not initialized', 'error');
+                return;
+            }
+
+            // Request camera permission and start scanning
+            Html5Qrcode.getCameras().then(devices => {
+                if (devices && devices.length) {
+                    const cameraId = devices[0].id;
+                    
+                    qrScanner.start(
+                        cameraId,
+                        {
+                            fps: 10,
+                            qrbox: { width: 250, height: 250 }
+                        },
+                        onQRScanSuccess,
+                        onQRScanError
+                    ).then(() => {
+                        isQRScanning = true;
+                        document.getElementById('startQRScanner').style.display = 'none';
+                        document.getElementById('stopQRScanner').style.display = 'inline-flex';
+                        showToast('QR Scanner started', 'success');
+                    }).catch(err => {
+                        console.error('Failed to start QR scanner:', err);
+                        showToast('Failed to start QR scanner', 'error');
+                    });
+                } else {
+                    showToast('No camera found', 'error');
+                }
+            }).catch(err => {
+                console.error('Failed to get cameras:', err);
+                showToast('Camera access denied', 'error');
+            });
+        }
+
+        function stopQRScanner() {
+            if (qrScanner && isQRScanning) {
+                qrScanner.stop().then(() => {
+                    isQRScanning = false;
+                    document.getElementById('startQRScanner').style.display = 'inline-flex';
+                    document.getElementById('stopQRScanner').style.display = 'none';
+                    showToast('QR Scanner stopped', 'info');
+                }).catch(err => {
+                    console.error('Failed to stop QR scanner:', err);
+                });
+            }
+        }
+
+        function onQRScanSuccess(decodedText) {
+            console.log('QR Code scanned:', decodedText);
+            
+            // Process the scanned QR code
+            processQRCode(decodedText);
+            
+            // Play success sound
+            playScanSound();
+            
+            // Add to scan log
+            addToQRScanLog(decodedText);
+        }
+
+        function onQRScanError(error) {
+            // Suppress frequent error logs
+            console.debug('QR Scan error:', error);
+        }
+
+        function processQRCode(qrData) {
+            try {
+                // Parse QR data (assuming format: studentId:timestamp or just studentId)
+                let studentId = qrData;
+                
+                // Check if it's a known student
+                if (studentsDatabase[studentId]) {
+                    const student = studentsDatabase[studentId];
+                    const timestamp = new Date().toLocaleTimeString();
+                    
+                    // Create attendance record
+                    const attendanceRecord = {
+                        id: generateId(),
+                        timestamp: new Date().toISOString(),
+                        method: 'qr',
+                        studentId: studentId,
+                        studentName: student.name,
+                        status: 'present',
+                        time: timestamp,
+                        device: 'QR Scanner',
+                        remarks: 'Scanned via QR Code'
+                    };
+                    
+                    // Add to logs
+                    attendanceLogs.unshift(attendanceRecord);
+                    saveLogsToStorage();
+                    
+                    // Update dashboard
+                    updateDashboard();
+                    
+                    // Show success message
+                    showToast(`QR Scan successful: ${student.name} marked present`, 'success');
+                    
+                    // Update scan log display
+                    updateQRScanLogDisplay();
+                    
+                } else {
+                    // Unknown QR code
+                    showToast(`Unknown QR Code: ${qrData}`, 'warning');
+                    
+                    // Still log it
+                    const unknownRecord = {
+                        id: generateId(),
+                        timestamp: new Date().toISOString(),
+                        method: 'qr',
+                        studentId: qrData,
+                        studentName: 'Unknown Student',
+                        status: 'unknown',
+                        time: new Date().toLocaleTimeString(),
+                        device: 'QR Scanner',
+                        remarks: 'Unknown QR Code'
+                    };
+                    
+                    attendanceLogs.unshift(unknownRecord);
+                    saveLogsToStorage();
+                    updateQRScanLogDisplay();
+                }
+                
+            } catch (error) {
+                console.error('Error processing QR code:', error);
+                showToast('Error processing QR code', 'error');
+            }
+        }
+
+        function addToQRScanLog(qrData) {
+            const scanLog = document.getElementById('qrScanLog');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            
+            let logEntry = document.createElement('div');
+            logEntry.className = 'scan-entry';
+            logEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+            
+            // Try to identify student
+            let studentName = 'Unknown';
+            if (studentsDatabase[qrData]) {
+                studentName = studentsDatabase[qrData].name;
+            }
+            
+            logEntry.innerHTML = `
+                <div>
+                    <strong>${studentName}</strong><br>
+                    <small>ID: ${qrData}</small>
+                </div>
+                <div>
+                    <span class="status-badge present" style="font-size: 12px;">Present</span><br>
+                    <small>${timeString}</small>
+                </div>
+            `;
+            
+            // Remove empty state if present
+            const emptyState = scanLog.querySelector('.empty-state');
+            if (emptyState) {
+                emptyState.remove();
+            }
+            
+            // Add new entry at the top
+            if (scanLog.firstChild) {
+                scanLog.insertBefore(logEntry, scanLog.firstChild);
+            } else {
+                scanLog.appendChild(logEntry);
+            }
+            
+            // Limit to 10 entries
+            const entries = scanLog.querySelectorAll('.scan-entry');
+            if (entries.length > 10) {
+                entries[entries.length - 1].remove();
+            }
+        }
+
+        function updateQRScanLogDisplay() {
+            // This function updates the QR scan log display
+            const recentQRScans = attendanceLogs.filter(log => log.method === 'qr').slice(0, 10);
+            const scanLog = document.getElementById('qrScanLog');
+            
+            if (recentQRScans.length === 0) {
+                scanLog.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-qrcode"></i>
+                        <p>No QR scans yet. Start scanner to begin.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            scanLog.innerHTML = '';
+            recentQRScans.forEach(scan => {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'scan-entry';
+                logEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+                
+                logEntry.innerHTML = `
+                    <div>
+                        <strong>${scan.studentName}</strong><br>
+                        <small>ID: ${scan.studentId}</small>
+                    </div>
+                    <div>
+                        <span class="status-badge ${scan.status}" style="font-size: 12px;">${scan.status}</span><br>
+                        <small>${new Date(scan.timestamp).toLocaleTimeString()}</small>
+                    </div>
+                `;
+                
+                scanLog.appendChild(logEntry);
+            });
+        }
+
+        // ======================
+        // BIOMETRIC SCANNER
+        // ======================
+
+        function startBiometricScan() {
+            showToast('Biometric scanner activated. Place finger on scanner.', 'info');
+            
+            // Start scanning animation
+            const scanner = document.getElementById('biometricScanner');
+            scanner.style.animation = 'pulse 1s infinite';
+            
+            // Simulate biometric scan (in real app, this would connect to hardware)
+            biometricInterval = setInterval(() => {
+                simulateBiometricScan();
+            }, 3000); // Simulate scan every 3 seconds
+        }
+
+        function stopBiometricScan() {
+            if (biometricInterval) {
+                clearInterval(biometricInterval);
+                biometricInterval = null;
+            }
+            
+            const scanner = document.getElementById('biometricScanner');
+            scanner.style.animation = 'none';
+        }
+
+        function simulateBiometricScan() {
+            // Simulate biometric fingerprint scan
+            const fingerprintId = 'BIO001'; // Simulated fingerprint ID
+            const student = studentsDatabase[fingerprintId];
+            
+            if (!student) {
+                showToast('Fingerprint not recognized', 'error');
+                return;
+            }
+            
+            const timestamp = new Date().toLocaleTimeString();
+            
+            // Create attendance record
+            const attendanceRecord = {
+                id: generateId(),
+                timestamp: new Date().toISOString(),
+                method: 'biometric',
+                studentId: fingerprintId,
+                studentName: student.name,
+                status: 'present',
+                time: timestamp,
+                device: 'Biometric Scanner',
+                remarks: 'Fingerprint verified'
+            };
+            
+            // Add to logs
+            attendanceLogs.unshift(attendanceRecord);
+            saveLogsToStorage();
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Show success
+            showToast(`Biometric scan successful: ${student.name} verified`, 'success');
+            
+            // Update biometric scan log
+            updateBiometricScanLog();
+            
+            // Play sound
+            playScanSound();
+        }
+
+        function updateBiometricScanLog() {
+            const recentScans = attendanceLogs.filter(log => log.method === 'biometric').slice(0, 10);
+            const scanLog = document.getElementById('biometricScanLog');
+            
+            if (recentScans.length === 0) {
+                scanLog.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-fingerprint"></i>
+                        <p>No biometric scans yet. Click start to begin.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            scanLog.innerHTML = '';
+            recentScans.forEach(scan => {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'scan-entry';
+                logEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+                
+                logEntry.innerHTML = `
+                    <div>
+                        <strong>${scan.studentName}</strong><br>
+                        <small>Fingerprint ID: ${scan.studentId}</small>
+                    </div>
+                    <div>
+                        <span class="status-badge ${scan.status}" style="font-size: 12px;">${scan.status}</span><br>
+                        <small>${new Date(scan.timestamp).toLocaleTimeString()}</small>
+                    </div>
+                `;
+                
+                scanLog.appendChild(logEntry);
+            });
+        }
+
+        // ======================
+        // NFC/RFID SCANNER
+        // ======================
+
+        function startNFCScan() {
+            showToast('NFC/RFID scanner activated. Tap card to register.', 'info');
+            
+            // Start scanning animation
+            const scanner = document.querySelector('.nfc-scanner');
+            scanner.style.animation = 'scan 1.5s linear infinite';
+            
+            // Simulate NFC scan (in real app, this would connect to hardware)
+            nfcInterval = setInterval(() => {
+                simulateNFCScan();
+            }, 4000); // Simulate scan every 4 seconds
+        }
+
+        function stopNFCScan() {
+            if (nfcInterval) {
+                clearInterval(nfcInterval);
+                nfcInterval = null;
+            }
+            
+            const scanner = document.querySelector('.nfc-scanner');
+            scanner.style.animation = 'none';
+        }
+
+        function simulateNFCScan() {
+            // Simulate NFC/RFID card scan
+            const cardId = 'NFC001'; // Simulated card ID
+            const student = studentsDatabase[cardId];
+            
+            if (!student) {
+                showToast('Card not recognized', 'error');
+                return;
+            }
+            
+            const timestamp = new Date().toLocaleTimeString();
+            
+            // Create attendance record
+            const attendanceRecord = {
+                id: generateId(),
+                timestamp: new Date().toISOString(),
+                method: 'nfc',
+                studentId: cardId,
+                studentName: student.name,
+                status: 'present',
+                time: timestamp,
+                device: 'NFC/RFID Reader',
+                remarks: 'Card tapped'
+            };
+            
+            // Add to logs
+            attendanceLogs.unshift(attendanceRecord);
+            saveLogsToStorage();
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Show success
+            showToast(`NFC scan successful: ${student.name} registered`, 'success');
+            
+            // Update NFC scan log
+            updateNFCScanLog();
+            
+            // Play sound
+            playScanSound();
+        }
+
+        function updateNFCScanLog() {
+            const recentScans = attendanceLogs.filter(log => log.method === 'nfc').slice(0, 10);
+            const scanLog = document.getElementById('nfcScanLog');
+            
+            if (recentScans.length === 0) {
+                scanLog.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-id-card"></i>
+                        <p>No NFC scans yet. Click start to begin.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            scanLog.innerHTML = '';
+            recentScans.forEach(scan => {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'scan-entry';
+                logEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+                
+                logEntry.innerHTML = `
+                    <div>
+                        <strong>${scan.studentName}</strong><br>
+                        <small>Card ID: ${scan.studentId}</small>
+                    </div>
+                    <div>
+                        <span class="status-badge ${scan.status}" style="font-size: 12px;">${scan.status}</span><br>
+                        <small>${new Date(scan.timestamp).toLocaleTimeString()}</small>
+                    </div>
+                `;
+                
+                scanLog.appendChild(logEntry);
+            });
+        }
+
+        // ======================
+        // MANUAL ENTRY
+        // ======================
+
+        function addManualEntry() {
+            const studentId = document.getElementById('manualStudentId').value.trim();
+            const status = document.getElementById('manualStatus').value;
+            const time = document.getElementById('manualTime').value;
+            const remarks = document.getElementById('manualRemarks').value.trim();
+            
+            if (!studentId) {
+                showToast('Please enter Student ID', 'warning');
+                return;
+            }
+            
+            // Check if student exists in database
+            let studentName = 'Unknown Student';
+            if (studentsDatabase[studentId]) {
+                studentName = studentsDatabase[studentId].name;
+            }
+            
+            // Create manual entry
+            const manualEntry = {
+                id: generateId(),
+                timestamp: new Date().toISOString(),
+                method: 'manual',
+                studentId: studentId,
+                studentName: studentName,
+                status: status,
+                time: time,
+                remarks: remarks || 'Manual entry'
+            };
+            
+            // Add to manual entries
+            manualEntries.unshift(manualEntry);
+            
+            // Update display
+            updateManualEntriesLog();
+            
+            // Clear form
+            document.getElementById('manualStudentId').value = '';
+            document.getElementById('manualRemarks').value = '';
+            
+            showToast(`Manual entry added for ${studentName}`, 'success');
+        }
+
+        function saveManualEntries() {
+            if (manualEntries.length === 0) {
+                showToast('No manual entries to save', 'warning');
+                return;
+            }
+            
+            // Add all manual entries to attendance logs
+            manualEntries.forEach(entry => {
+                attendanceLogs.unshift(entry);
+            });
+            
+            // Save to storage
+            saveLogsToStorage();
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Clear manual entries
+            manualEntries = [];
+            updateManualEntriesLog();
+            
+            showToast(`${manualEntries.length} manual entries saved successfully`, 'success');
+        }
+
+        function clearManualEntries() {
+            if (manualEntries.length === 0) {
+                showToast('No entries to clear', 'info');
+                return;
+            }
+            
+            if (confirm(`Clear all ${manualEntries.length} manual entries?`)) {
+                manualEntries = [];
+                updateManualEntriesLog();
+                showToast('Manual entries cleared', 'success');
+            }
+        }
+
+        function updateManualEntriesLog() {
+            const logContainer = document.getElementById('manualEntriesLog');
+            
+            if (manualEntries.length === 0) {
+                logContainer.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-edit"></i>
+                        <p>No manual entries yet. Add entries above.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            logContainer.innerHTML = '';
+            manualEntries.forEach(entry => {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'scan-entry';
+                logEntry.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;';
+                
+                logEntry.innerHTML = `
+                    <div>
+                        <strong>${entry.studentName}</strong><br>
+                        <small>ID: ${entry.studentId} | Status: ${entry.status}</small>
+                    </div>
+                    <div>
+                        <small>${entry.time}</small><br>
+                        <small style="color: #7f8c8d;">${entry.remarks}</small>
+                    </div>
+                `;
+                
+                logContainer.appendChild(logEntry);
+            });
+        }
+
+        // ======================
+        // SCAN LOGS MANAGEMENT
+        // ======================
+
+        function loadScanLogsTable() {
+            const tbody = document.getElementById('scanLogsBody');
+            const filter = document.getElementById('logFilter').value;
+            
+            // Filter logs
+            let filteredLogs = [...attendanceLogs];
+            if (filter !== 'all') {
+                filteredLogs = filteredLogs.filter(log => log.method === filter);
+            }
+            
+            // Clear table
+            tbody.innerHTML = '';
+            
+            if (filteredLogs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px;">
+                            <div class="empty-state" style="padding: 20px;">
+                                <i class="fas fa-history"></i>
+                                <p>No scan logs found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Add log entries
+            filteredLogs.forEach(log => {
+                const row = document.createElement('tr');
+                
+                const date = new Date(log.timestamp);
+                const timeString = date.toLocaleTimeString();
+                const dateString = date.toLocaleDateString();
+                
+                // Get method icon
+                let methodIcon = 'fas fa-qrcode';
+                let methodColor = '#9b59b6';
+                if (log.method === 'biometric') {
+                    methodIcon = 'fas fa-fingerprint';
+                    methodColor = '#e74c3c';
+                } else if (log.method === 'nfc') {
+                    methodIcon = 'fas fa-id-card';
+                    methodColor = '#3498db';
+                } else if (log.method === 'manual') {
+                    methodIcon = 'fas fa-edit';
+                    methodColor = '#f39c12';
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        ${dateString}<br>
+                        <small style="color: #7f8c8d;">${timeString}</small>
+                    </td>
+                    <td>
+                        <span style="display: flex; align-items: center; gap: 5px;">
+                            <i class="${methodIcon}" style="color: ${methodColor};"></i>
+                            ${log.method.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>${log.studentId}</td>
+                    <td>${log.studentName}</td>
+                    <td><span class="status-badge ${log.status}">${log.status}</span></td>
+                    <td>${log.time}</td>
+                    <td>${log.device}</td>
+                    <td>
+                        <button class="action-btn view-log" data-log-id="${log.id}" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn delete-log" data-log-id="${log.id}" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add event listeners for action buttons
+            document.querySelectorAll('.view-log').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const logId = this.dataset.logId;
+                    viewLogDetails(logId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-log').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const logId = this.dataset.logId;
+                    deleteLog(logId);
+                });
+            });
+        }
+
+        function viewLogDetails(logId) {
+            const log = attendanceLogs.find(l => l.id === logId);
+            if (!log) return;
+            
+            const date = new Date(log.timestamp);
+            const details = `
+                <div style="padding: 20px;">
+                    <h3 style="margin-bottom: 20px;">Attendance Record Details</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div><strong>Student ID:</strong><br>${log.studentId}</div>
+                        <div><strong>Student Name:</strong><br>${log.studentName}</div>
+                        <div><strong>Method:</strong><br>${log.method.toUpperCase()}</div>
+                        <div><strong>Status:</strong><br><span class="status-badge ${log.status}">${log.status}</span></div>
+                        <div><strong>Time:</strong><br>${log.time}</div>
+                        <div><strong>Date:</strong><br>${date.toLocaleDateString()}</div>
+                        <div><strong>Device:</strong><br>${log.device}</div>
+                        <div><strong>Remarks:</strong><br>${log.remarks}</div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>Raw Data:</strong><br>
+                        <pre style="background: white; padding: 10px; border-radius: 5px; margin-top: 10px; overflow: auto;">${JSON.stringify(log, null, 2)}</pre>
+                    </div>
+                </div>
+            `;
+            
+            // Show in modal (simplified version)
+            alert(`Attendance Record:\n\nStudent: ${log.studentName}\nID: ${log.studentId}\nMethod: ${log.method}\nStatus: ${log.status}\nTime: ${log.time}\nDate: ${date.toLocaleDateString()}`);
+        }
+
+        function deleteLog(logId) {
+            if (!confirm('Are you sure you want to delete this log entry?')) return;
+            
+            const index = attendanceLogs.findIndex(l => l.id === logId);
+            if (index !== -1) {
+                attendanceLogs.splice(index, 1);
+                saveLogsToStorage();
+                loadScanLogsTable();
+                updateDashboard();
+                showToast('Log entry deleted', 'success');
+            }
+        }
+
+        function filterLogs() {
+            loadScanLogsTable();
+        }
+
+        function clearAllLogs() {
+            if (attendanceLogs.length === 0) {
+                showToast('No logs to clear', 'info');
+                return;
+            }
+            
+            if (confirm(`Clear all ${attendanceLogs.length} attendance logs? This action cannot be undone.`)) {
+                attendanceLogs = [];
+                saveLogsToStorage();
+                loadScanLogsTable();
+                updateDashboard();
+                showToast('All logs cleared', 'success');
+            }
+        }
+
+        function exportLogs() {
+            if (attendanceLogs.length === 0) {
+                showToast('No logs to export', 'warning');
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "Timestamp,Method,Student ID,Student Name,Status,Time,Device,Remarks\n";
+            
+            attendanceLogs.forEach(log => {
+                const row = [
+                    new Date(log.timestamp).toLocaleString(),
+                    log.method,
+                    log.studentId,
+                    log.studentName,
+                    log.status,
+                    log.time,
+                    log.device,
+                    log.remarks
+                ].map(field => `"${field}"`).join(',');
+                
+                csvContent += row + "\n";
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `attendance_logs_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showToast('Logs exported successfully', 'success');
+        }
+
+        // ======================
+        // DEVICE MANAGEMENT
+        // ======================
+
+        function checkDevices() {
+            showToast('Checking devices...', 'info');
+            
+            // Check camera
+            checkCameraStatus();
+            
+            // Update device status displays
+            updateDeviceStatusDisplays();
+        }
+
+        function checkCameraStatus() {
+            navigator.mediaDevices.enumerateDevices()
+                .then(devices => {
+                    const videoDevices = devices.filter(device => device.kind === 'videoinput');
+                    
+                    if (videoDevices.length > 0) {
+                        deviceStates.camera = true;
+                        document.getElementById('cameraStatus').textContent = 'Available';
+                        document.getElementById('cameraStatus').style.color = '#27ae60';
+                        
+                        // Populate camera select
+                        const cameraSelect = document.getElementById('cameraSelect');
+                        cameraSelect.innerHTML = '<option value="">Auto-select</option>';
+                        videoDevices.forEach(device => {
+                            const option = document.createElement('option');
+                            option.value = device.deviceId;
+                            option.text = device.label || `Camera ${cameraSelect.options.length}`;
+                            cameraSelect.appendChild(option);
+                        });
+                    } else {
+                        deviceStates.camera = false;
+                        document.getElementById('cameraStatus').textContent = 'Not Found';
+                        document.getElementById('cameraStatus').style.color = '#e74c3c';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error checking cameras:', err);
+                    deviceStates.camera = false;
+                    document.getElementById('cameraStatus').textContent = 'Error';
+                    document.getElementById('cameraStatus').style.color = '#e74c3c';
+                });
+        }
+
+        function testCamera() {
+            showToast('Testing camera...', 'info');
+            
+            // Request camera access
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    showToast('Camera test successful', 'success');
+                    deviceStates.camera = true;
+                    document.getElementById('cameraStatus').textContent = 'Working';
+                    document.getElementById('cameraStatus').style.color = '#27ae60';
+                    
+                    // Stop all tracks
+                    stream.getTracks().forEach(track => track.stop());
+                })
+                .catch(err => {
+                    console.error('Camera test failed:', err);
+                    showToast('Camera test failed: ' + err.message, 'error');
+                    deviceStates.camera = false;
+                    document.getElementById('cameraStatus').textContent = 'Failed';
+                    document.getElementById('cameraStatus').style.color = '#e74c3c';
+                });
+        }
+
+        function connectBiometricDevice() {
+            showToast('Connecting to biometric device...', 'info');
+            
+            // Simulate biometric device connection
+            setTimeout(() => {
+                const success = Math.random() > 0.3; // 70% success rate for demo
+                
+                if (success) {
+                    deviceStates.biometric = true;
+                    document.getElementById('biometricStatus').textContent = 'Connected';
+                    document.getElementById('biometricStatus').style.color = '#27ae60';
+                    document.getElementById('connectBiometricBtn').innerHTML = '<i class="fas fa-plug"></i> Disconnect';
+                    showToast('Biometric device connected successfully', 'success');
+                } else {
+                    deviceStates.biometric = false;
+                    document.getElementById('biometricStatus').textContent = 'Connection Failed';
+                    document.getElementById('biometricStatus').style.color = '#e74c3c';
+                    showToast('Failed to connect biometric device', 'error');
+                }
+            }, 2000);
+        }
+
+        function connectNFCReader() {
+            showToast('Connecting to NFC/RFID reader...', 'info');
+            
+            // Simulate NFC device connection
+            setTimeout(() => {
+                const success = Math.random() > 0.3; // 70% success rate for demo
+                
+                if (success) {
+                    deviceStates.nfc = true;
+                    document.getElementById('nfcStatus').textContent = 'Connected';
+                    document.getElementById('nfcStatus').style.color = '#27ae60';
+                    document.getElementById('connectNFCBtn').innerHTML = '<i class="fas fa-plug"></i> Disconnect';
+                    showToast('NFC/RFID reader connected successfully', 'success');
+                } else {
+                    deviceStates.nfc = false;
+                    document.getElementById('nfcStatus').textContent = 'Connection Failed';
+                    document.getElementById('nfcStatus').style.color = '#e74c3c';
+                    showToast('Failed to connect NFC/RFID reader', 'error');
+                }
+            }, 2000);
+        }
+
+        function testApiConnection() {
+            showToast('Testing API connection...', 'info');
+            
+            // Simulate API connection test
+            setTimeout(() => {
+                const success = Math.random() > 0.2; // 80% success rate for demo
+                
+                if (success) {
+                    deviceStates.api = true;
+                    document.getElementById('apiStatus').textContent = 'Online';
+                    document.getElementById('apiStatus').style.color = '#27ae60';
+                    showToast('API connection successful', 'success');
+                } else {
+                    deviceStates.api = false;
+                    document.getElementById('apiStatus').textContent = 'Offline';
+                    document.getElementById('apiStatus').style.color = '#e74c3c';
+                    showToast('API connection failed', 'error');
+                }
+            }, 1500);
+        }
+
+        function updateDeviceStatusDisplays() {
+            // Update status based on deviceStates
+            if (deviceStates.camera) {
+                document.getElementById('cameraStatus').textContent = 'Available';
+                document.getElementById('cameraStatus').style.color = '#27ae60';
+            }
+            
+            if (deviceStates.biometric) {
+                document.getElementById('biometricStatus').textContent = 'Connected';
+                document.getElementById('biometricStatus').style.color = '#27ae60';
+            }
+            
+            if (deviceStates.nfc) {
+                document.getElementById('nfcStatus').textContent = 'Connected';
+                document.getElementById('nfcStatus').style.color = '#27ae60';
+            }
+            
+            if (deviceStates.api) {
+                document.getElementById('apiStatus').textContent = 'Online';
+                document.getElementById('apiStatus').style.color = '#27ae60';
+            }
+        }
+
+        function saveDeviceSettings() {
+            const settings = {
+                camera: document.getElementById('cameraSelect').value,
+                scanDuration: document.getElementById('scanDuration').value,
+                beepOnScan: document.getElementById('beepOnScan').value,
+                autoSaveScans: document.getElementById('autoSaveScans').value
+            };
+            
+            localStorage.setItem('deviceSettings', JSON.stringify(settings));
+            showToast('Device settings saved', 'success');
+        }
+
+        function loadDeviceSettings() {
+            const savedSettings = localStorage.getItem('deviceSettings');
+            if (savedSettings) {
+                try {
+                    const settings = JSON.parse(savedSettings);
+                    document.getElementById('cameraSelect').value = settings.camera || '';
+                    document.getElementById('scanDuration').value = settings.scanDuration || 30;
+                    document.getElementById('beepOnScan').value = settings.beepOnScan || 'yes';
+                    document.getElementById('autoSaveScans').value = settings.autoSaveScans || 'yes';
+                } catch (e) {
+                    console.error('Error loading device settings:', e);
+                }
+            }
+        }
+
+        // ======================
+        // UTILITY FUNCTIONS
+        // ======================
+
+        function updateDashboard() {
+            // Calculate statistics
+            const today = new Date().toISOString().split('T')[0];
+            const todayLogs = attendanceLogs.filter(log => 
+                new Date(log.timestamp).toISOString().split('T')[0] === today
+            );
+            
+            const presentCount = todayLogs.filter(log => log.status === 'present').length;
+            const absentCount = 0; // Would need absence data
+            const lateCount = 0; // Would need time comparison
+            
+            // Method counts
+            const qrCount = todayLogs.filter(log => log.method === 'qr').length;
+            const bioCount = todayLogs.filter(log => log.method === 'biometric').length;
+            const nfcCount = todayLogs.filter(log => log.method === 'nfc').length;
+            const manualCount = todayLogs.filter(log => log.method === 'manual').length;
+            const totalCheckins = qrCount + bioCount + nfcCount + manualCount;
+            
+            // Update dashboard cards
+            document.getElementById('presentCount').textContent = presentCount;
+            document.getElementById('absentCount').textContent = absentCount;
+            document.getElementById('lateCount').textContent = lateCount;
+            document.getElementById('totalCheckins').textContent = totalCheckins;
+            
+            // Update method breakdown
+            document.getElementById('biometricCount').textContent = bioCount;
+            document.getElementById('qrCount').textContent = qrCount;
+            document.getElementById('nfcCount').textContent = nfcCount;
+            
+            // Update attendance rate
+            const attendanceRate = totalCheckins > 0 ? Math.round((presentCount / totalCheckins) * 100) : 0;
+            document.getElementById('attendanceRate').textContent = `${attendanceRate}% Attendance Rate`;
+        }
+
+        function playScanSound() {
+            // Create and play a scan success sound
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 1000;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                // Audio not supported, continue silently
+            }
+        }
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = toast.querySelector('.toast-icon i');
+            
+            // Set content
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            // Set icon
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            toastIcon.className = `fas ${icons[type] || icons.info}`;
+            
+            // Set class
+            toast.className = `toast ${type}`;
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function generateId() {
+            return 'id_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+        }
+
+        function saveLogsToStorage() {
+            try {
+                localStorage.setItem('attendanceLogs', JSON.stringify(attendanceLogs));
+            } catch (e) {
+                console.error('Error saving logs to localStorage:', e);
+                showToast('Error saving logs to storage', 'error');
+            }
+        }
+
+        function loadLogsFromStorage() {
+            try {
+                const savedLogs = localStorage.getItem('attendanceLogs');
+                if (savedLogs) {
+                    attendanceLogs = JSON.parse(savedLogs);
+                    updateDashboard();
+                }
+            } catch (e) {
+                console.error('Error loading logs from localStorage:', e);
+            }
+        }
+
+        function loadExistingData() {
+            loadLogsFromStorage();
+            loadDeviceSettings();
+        }
+
+        function handleKeyboardShortcuts(e) {
+            // Ctrl/Cmd + S to save
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                const activeMethod = document.querySelector('.method-btn.active').dataset.method;
+                if (activeMethod === 'manual') {
+                    saveManualEntries();
+                }
+            }
+            
+            // Ctrl/Cmd + 1-4 for method switching
+            if (e.ctrlKey || e.metaKey) {
+                const key = parseInt(e.key);
+                if (key >= 1 && key <= 4) {
+                    e.preventDefault();
+                    const methods = ['manual', 'qr', 'nfc', 'biometric'];
+                    if (methods[key - 1]) {
+                        switchAttendanceMethod(methods[key - 1]);
+                    }
+                }
+            }
+            
+            // Escape to stop scanners
+            if (e.key === 'Escape') {
+                stopQRScanner();
+                stopBiometricScan();
+                stopNFCScan();
+            }
+        }
+
+        // Initialize with QR scanner active
+        setTimeout(() => {
+            switchAttendanceMethod('qr');
+        }, 500);
+    </script>
+</body>
+</html>
