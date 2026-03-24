@@ -4608,11 +4608,6 @@
             printBtn.addEventListener('click', printAttendance);
             document.body.appendChild(printBtn);
         });
-
-        // ======================
-        // INITIALIZE DEMO DATA
-        // ======================
-
         // Add some demo notifications
         setTimeout(() => {
             addNotification('Welcome to Attendance System', 'Start taking attendance by selecting a class and session', 'info');
@@ -4625,7 +4620,6 @@
             document.getElementById('monthlyAttendance').textContent = '87%';
             document.getElementById('attendanceProgress').style.width = '87%';
         }, 1000);
-
         // Show initial instructions
         setTimeout(() => {
             const instructions = `
